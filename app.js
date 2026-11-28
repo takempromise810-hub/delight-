@@ -11,7 +11,7 @@ const firebaseConfig = {
   measurementId: "G-9DRPWW3HEN"
 };
 
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = "gemini-3.8-flash";
 const DEFAULT_BUBBLE_PROMPT =
   "Let's discuss nursing concepts—what lecture topic, drug, or clinical scenario would you like to explore right now?";
 
