@@ -52,16 +52,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function initFirebaseAI() {
     try {
-      const app = initializeApp(firebaseConfig);
-      const ai = getAI(app, { backend: new GoogleAIBackend() });
-      const model = getGenerativeModel(ai, {
-        model: GEMINI_MODEL,
-        systemInstruction: SYSTEM_PROMPT,
-        generationConfig: {
-          temperature: 0.5,
-          maxOutputTokens: 1024
-        }
-      });
+         const model = getGenerativeModel(ai, {
+     model: GEMINI_MODEL,
+     systemInstruction: SYSTEM_PROMPT,
+     generationConfig: {
+       maxOutputTokens: 1024
+     }
+   });
       chatSession = model.startChat();
       firebaseReady = true;
       refreshStatus();
