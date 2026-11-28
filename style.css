@@ -95,6 +95,8 @@ body {
   width: 40px;
   height: 40px;
   border-radius: 12px;
+  object-fit: cover;
+  background: #ffffff;
   animation: bulbSuper 1.8s infinite;
 }
 
@@ -127,13 +129,12 @@ body {
 }
 
 .bigBulb {
-  width: 140px;
-  height: 140px;
-  border-radius: 34px;
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
   margin: 0 auto;
   position: relative;
   cursor: pointer;
-  background: linear-gradient(135deg, #fbbf24, #f59e0b);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -143,23 +144,10 @@ body {
 .bigBulb img {
   width: 100%;
   height: 100%;
-  border-radius: 34px;
+  border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 18px 36px rgba(245, 158, 11, 0.45);
-}
-
-.bigBulb::after {
-  content: "💡";
-  font-size: 62px;
-  line-height: 1;
-}
-
-.bigBulb img[style*="display: none"] + * {
-  display: block;
-}
-
-.bigBulb img:not([style*="display: none"]) ~ * {
-  display: none;
+  background: #ffffff;
+  box-shadow: 0 18px 36px rgba(56, 189, 248, 0.35);
 }
 
 @keyframes fly {
@@ -355,7 +343,6 @@ body {
   background: #fbbf24;
 }
 
-/* Login & SSO Card */
 .login {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -622,7 +609,6 @@ body {
   margin-bottom: 0 !important;
 }
 
-/* Hub Navbar & Main Container */
 .navbar {
   display: flex;
   justify-content: space-between;
