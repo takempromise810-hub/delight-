@@ -47,23 +47,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const EDGE_MARGIN = 10;
 
+  let firebaseApp = null;
+  let generativeModel = null;
   let chatSession = null;
   let firebaseReady = false;
+  let lastInitError = "";
 
   function initFirebaseAI() {
     try {
-         const model = getGenerativeModel(ai, {
-     model: GEMINI_MODEL,
-     systemInstruction: SYSTEM_PROMPT,
-     generationConfig: {
-       maxOutputTokens: 1024
-     }
-   });
-      chatSession = model.startChat();
+      if (!firebaseApp) {
+        firebaseApp = initializeApp(firebaseConfig);
+        const ai = getAI(firebaseApp, { backend: new GoogleAIBackend() });
+        generativeModel = getGenerativeModel(ai, {
+          model: GEMINI_MODEL,
+          systemInstruction: SYSTEM_PROMPT,
+          generationConfig: {
+            maxOutputTokens: 1024
+          }
+        });
+      }
+      chatSession = generativeModel.startChat();
       firebaseReady = true;
+      lastInitError = "";
       refreshStatus();
     } catch (err) {
       firebaseReady = false;
+      lastInitError = err && err.message ? err.message : String(err);
       console.error("Firebase AI Init Error:", err);
       aiStatusText.textContent = "Firebase AI unavailable";
     }
@@ -318,7 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!firebaseReady || !chatSession) {
       appendMessage(
-        "Firebase AI isn't ready yet. Make sure AI Logic is enabled in your delight-nursing Firebase project.",
+        `Firebase AI isn't ready yet: ${lastInitError || "Check your Firebase config."}`,
         "bot",
         true
       );
