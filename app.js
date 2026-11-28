@@ -12,8 +12,7 @@ const firebaseConfig = {
 };
 
 const GEMINI_MODEL = "gemini-3.8-flash";
-const DEFAULT_BUBBLE_PROMPT =
-  "Let's discuss nursing concepts—what lecture topic, drug, or clinical scenario would you like to explore right now?";
+const CHAT_STORAGE_KEY = "delight_ai_chat_history_v1";
 
 const SYSTEM_PROMPT = `You are Delight AI, an expert, supportive nursing and biomedical lecture tutor.
 Help the student understand anatomy, physiology, pathophysiology, pharmacology, clinical reporting (SBAR), and NCLEX-style reasoning.
@@ -52,6 +51,39 @@ document.addEventListener("DOMContentLoaded", () => {
   let chatSession = null;
   let firebaseReady = false;
   let lastInitError = "";
+  let savedMessages = loadSavedMessages();
+
+  function formatTimestamp(dateObj = new Date()) {
+    return dateObj.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+
+  function loadSavedMessages() {
+    try {
+      return JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function persistMessages() {
+    try {
+      localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(savedMessages));
+    } catch (e) {
+      console.warn("Could not save chat history:", e);
+    }
+  }
+
+  function buildSdkHistory() {
+    return savedMessages
+      .filter((m) => !m.isError)
+      .map((m) => ({
+        role: m.sender === "user" ? "user" : "model",
+        parts: [{ text: m.text }]
+      }));
+  }
 
   function initFirebaseAI() {
     try {
@@ -66,7 +98,9 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       }
-      chatSession = generativeModel.startChat();
+      chatSession = generativeModel.startChat({
+        history: buildSdkHistory()
+      });
       firebaseReady = true;
       lastInitError = "";
       refreshStatus();
@@ -85,6 +119,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   initFirebaseAI();
+
+  if (savedMessages.length > 0) {
+    savedMessages.forEach((item) => {
+      renderMessageBubble(item.text, item.sender, item.timestamp, item.isError);
+    });
+  }
 
   const savedPos = JSON.parse(localStorage.getItem("delight_ai_bubble_pos") || "null");
   if (savedPos) {
@@ -128,8 +168,8 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
-  function triggerDiscussion(promptText) {
-    const resolvedPrompt = (promptText || DEFAULT_BUBBLE_PROMPT).trim();
+  function triggerDiscussion(promptText = "") {
+    const resolvedPrompt = (promptText || "").trim();
     openDrawer(resolvedPrompt);
   }
 
@@ -178,13 +218,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const rect = bubble.getBoundingClientRect();
       snapToEdge(rect.left, rect.top);
     } else {
-      triggerDiscussion(bubble.dataset.prompt);
+      // Tapping the yellow AI bubble opens the AI dashboard directly
+      openDrawer("");
     }
   });
 
   bubble.addEventListener("click", (e) => {
     if (e.detail === 0 && !hasMoved) {
-      triggerDiscussion(bubble.dataset.prompt);
+      openDrawer("");
     }
   });
 
@@ -196,6 +237,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function openDrawer(prefillPrompt = "") {
     drawer.classList.remove("hidden");
     backdrop.classList.remove("hidden");
+    aiChatBody.scrollTop = aiChatBody.scrollHeight;
     if (prefillPrompt) {
       submitQuestion(prefillPrompt);
     } else {
@@ -237,8 +279,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   clearChatBtn.addEventListener("click", () => {
     if (isGenerating) return;
-    aiChatBody.querySelectorAll(".msg").forEach((m) => m.remove());
+    aiChatBody.querySelectorAll(".msg-group").forEach((m) => m.remove());
     promptSuggestions.classList.remove("hidden");
+    savedMessages = [];
+    localStorage.removeItem(CHAT_STORAGE_KEY);
     initFirebaseAI();
   });
 
@@ -284,8 +328,12 @@ document.addEventListener("DOMContentLoaded", () => {
     return out.join("").replace(/(<br>)+$/, "");
   }
 
-  function appendMessage(text, sender, isError = false) {
+  function renderMessageBubble(text, sender, timestamp, isError = false) {
     promptSuggestions.classList.add("hidden");
+
+    const group = document.createElement("div");
+    group.className = `msg-group ${sender}`;
+
     const div = document.createElement("div");
     div.className = `msg ${sender}${isError ? " error" : ""}`;
     if (sender === "bot" && !isError) {
@@ -293,19 +341,38 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       div.textContent = text;
     }
-    aiChatBody.appendChild(div);
+
+    const timeEl = document.createElement("span");
+    timeEl.className = "msg-time";
+    timeEl.textContent = timestamp;
+
+    group.appendChild(div);
+    group.appendChild(timeEl);
+    aiChatBody.appendChild(group);
     aiChatBody.scrollTop = aiChatBody.scrollHeight;
-    return div;
+    return group;
+  }
+
+  function appendMessage(text, sender, isError = false) {
+    const timestamp = formatTimestamp();
+    savedMessages.push({ text, sender, timestamp, isError });
+    persistMessages();
+    return renderMessageBubble(text, sender, timestamp, isError);
   }
 
   function showTypingIndicator() {
     promptSuggestions.classList.add("hidden");
+    const group = document.createElement("div");
+    group.className = "msg-group bot";
+
     const div = document.createElement("div");
     div.className = "msg bot";
     div.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
-    aiChatBody.appendChild(div);
+
+    group.appendChild(div);
+    aiChatBody.appendChild(group);
     aiChatBody.scrollTop = aiChatBody.scrollHeight;
-    return div;
+    return group;
   }
 
   function buildModePrompt(question) {
