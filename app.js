@@ -1,7 +1,18 @@
-const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
-const GROQ_MODEL = "openai/gpt-oss-120b";
-const STORAGE_KEY = "delight_groq_api_key";
-const DEFAULT_BUBBLE_PROMPT = "Let's discuss nursing concepts—what lecture topic, drug, or clinical scenario would you like to explore right now?";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_FIREBASE_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const GEMINI_MODEL = "gemini-2.5-flash";
+const DEFAULT_BUBBLE_PROMPT =
+  "Let's discuss nursing concepts—what lecture topic, drug, or clinical scenario would you like to explore right now?";
 
 const SYSTEM_PROMPT = `You are Delight AI, an expert, supportive nursing and biomedical lecture tutor.
 Help the student understand anatomy, physiology, pathophysiology, pharmacology, clinical reporting (SBAR), and NCLEX-style reasoning.
@@ -22,7 +33,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const modeChips = document.querySelectorAll(".mode-chip");
   const aiStatusDot = document.getElementById("aiStatusDot");
   const aiStatusText = document.getElementById("aiStatusText");
-  const headerActions = document.querySelector(".ai-header-actions");
 
   let activeMode = "explain";
   let isDragging = false;
@@ -33,48 +43,44 @@ document.addEventListener("DOMContentLoaded", () => {
   let initialTop = 0;
   let idleTimer = null;
   let isGenerating = false;
-  let conversationHistory = [];
 
   const EDGE_MARGIN = 10;
 
-  const keyBtn = document.createElement("button");
-  keyBtn.type = "button";
-  keyBtn.id = "setApiKeyBtn";
-  keyBtn.className = "icon-btn";
-  keyBtn.title = "Set Groq API Key";
-  keyBtn.textContent = "🔑";
-  headerActions.prepend(keyBtn);
+  let chatSession = null;
+  let firebaseReady = false;
 
-  function getApiKey() {
-    return (localStorage.getItem(STORAGE_KEY) || "").trim();
-  }
-
-  function refreshStatus() {
-    const hasKey = Boolean(getApiKey());
-    aiStatusText.textContent = hasKey
-      ? "Ready • Groq (This Device)"
-      : "Tap 🔑 to add Groq API key";
-  }
-
-  function promptForApiKey() {
-    const current = getApiKey();
-    const entered = window.prompt(
-      "Paste your Groq API key (gsk_...) — saved locally in this browser on your device:",
-      current
-    );
-    if (entered !== null) {
-      const cleaned = entered.trim();
-      if (cleaned) {
-        localStorage.setItem(STORAGE_KEY, cleaned);
-      } else {
-        localStorage.removeItem(STORAGE_KEY);
+  function initFirebaseAI() {
+    try {
+      if (!firebaseConfig.projectId || firebaseConfig.projectId === "YOUR_PROJECT_ID") {
+        throw new Error("Add your Firebase project config in app.js first.");
       }
+      const app = initializeApp(firebaseConfig);
+      const ai = getAI(app, { backend: new GoogleAIBackend() });
+      const model = getGenerativeModel(ai, {
+        model: GEMINI_MODEL,
+        systemInstruction: SYSTEM_PROMPT,
+        generationConfig: {
+          temperature: 0.5,
+          maxOutputTokens: 1024
+        }
+      });
+      chatSession = model.startChat();
+      firebaseReady = true;
       refreshStatus();
+    } catch (err) {
+      firebaseReady = false;
+      console.error("Firebase AI Init Error:", err);
+      aiStatusText.textContent = "Firebase config needed";
     }
   }
 
-  keyBtn.addEventListener("click", promptForApiKey);
-  refreshStatus();
+  function refreshStatus() {
+    aiStatusText.textContent = firebaseReady
+      ? "Ready • Firebase AI"
+      : "Firebase config needed";
+  }
+
+  initFirebaseAI();
 
   const savedPos = JSON.parse(localStorage.getItem("delight_ai_bubble_pos") || "null");
   if (savedPos) {
@@ -173,7 +179,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   bubble.addEventListener("click", (e) => {
-    // Fallback for keyboard activation or browsers without pointerup tap handling
     if (e.detail === 0 && !hasMoved) {
       triggerDiscussion(bubble.dataset.prompt);
     }
@@ -202,6 +207,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   closeAiBtn.addEventListener("click", closeDrawer);
   backdrop.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !drawer.classList.contains("hidden")) {
+      closeDrawer();
+    }
+  });
+
   openAiHeroBtn.addEventListener("click", () => {
     triggerDiscussion(openAiHeroBtn.dataset.prompt);
   });
@@ -216,8 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".prompt-pill, .module-ask-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const prompt = btn.dataset.prompt;
-      triggerDiscussion(prompt);
+      triggerDiscussion(btn.dataset.prompt);
     });
   });
 
@@ -225,7 +235,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (isGenerating) return;
     aiChatBody.querySelectorAll(".msg").forEach((m) => m.remove());
     promptSuggestions.classList.remove("hidden");
-    conversationHistory = [];
+    initFirebaseAI();
   });
 
   aiForm.addEventListener("submit", (e) => {
@@ -244,11 +254,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
     safe = safe.replace(/\*(.+?)\*/g, "<em>$1</em>");
-    safe = safe.replace(/^\s*[\*\-]\s+(.+)$/gm, "<li>$1</li>");
-    safe = safe.replace(/(<li>.*<\/li>)/gs, "<ul>$1</ul>");
-    safe = safe.replace(/\n/g, "<br>");
-    safe = safe.replace(/<\/ul><br>/g, "</ul>");
-    return safe;
+
+    const lines = safe.split("\n");
+    const out = [];
+    let inList = false;
+
+    for (const line of lines) {
+      const match = line.match(/^\s*[\*\-]\s+(.+)$/);
+      if (match) {
+        if (!inList) {
+          out.push("<ul>");
+          inList = true;
+        }
+        out.push(`<li>${match[1]}</li>`);
+      } else {
+        if (inList) {
+          out.push("</ul>");
+          inList = false;
+        }
+        out.push(line.trim() === "" ? "<br>" : `${line}<br>`);
+      }
+    }
+    if (inList) out.push("</ul>");
+
+    return out.join("").replace(/(<br>)+$/, "");
   }
 
   function appendMessage(text, sender, isError = false) {
@@ -288,9 +317,16 @@ document.addEventListener("DOMContentLoaded", () => {
   async function submitQuestion(question) {
     if (isGenerating) return;
 
-    const apiKey = getApiKey();
-    if (!apiKey) {
-      appendMessage("Tap the 🔑 icon at the top of Delight AI to enter your Groq API key first.", "bot", true);
+    if (!firebaseReady || !chatSession) {
+      initFirebaseAI();
+    }
+
+    if (!firebaseReady || !chatSession) {
+      appendMessage(
+        "Firebase AI isn't configured yet. Add your Firebase project config in app.js and run `npx -y firebase-tools@latest init ailogic` on your project.",
+        "bot",
+        true
+      );
       return;
     }
 
@@ -302,48 +338,18 @@ document.addEventListener("DOMContentLoaded", () => {
     appendMessage(question, "user");
     const loaderBubble = showTypingIndicator();
 
-    const promptToSend = buildModePrompt(question);
-    const nextMessages = [
-      ...conversationHistory,
-      { role: "user", content: promptToSend }
-    ];
-
     try {
-      const response = await fetch(GROQ_API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${apiKey}`
-        },
-        body: JSON.stringify({
-          model: GROQ_MODEL,
-          temperature: 0.5,
-          max_tokens: 1024,
-          messages: [
-            { role: "system", content: SYSTEM_PROMPT },
-            ...nextMessages
-          ]
-        })
-      });
+      const promptToSend = buildModePrompt(question);
+      const result = await chatSession.sendMessage(promptToSend);
+      const replyText = (result?.response?.text() || "").trim();
 
-      const data = await response.json();
-      if (!response.ok) {
-        const errDetail = data?.error?.message || `HTTP ${response.status}`;
-        throw new Error(errDetail);
-      }
-
-      const replyText = (data?.choices?.[0]?.message?.content || "").trim();
       loaderBubble.remove();
       appendMessage(replyText || "No response text returned.", "bot");
-
-      conversationHistory = nextMessages.concat([
-        { role: "assistant", content: replyText }
-      ]);
     } catch (err) {
       loaderBubble.remove();
-      console.error("Groq API Error:", err);
-      const msg = err && err.message ? err.message : "Check your Groq API key and connection.";
-      appendMessage(`⚠️ Could not reach Groq: ${msg}`, "bot", true);
+      console.error("Firebase AI Error:", err);
+      const msg = err && err.message ? err.message : "Check your Firebase AI setup and network connection.";
+      appendMessage(`⚠️ Could not reach Firebase AI: ${msg}`, "bot", true);
     } finally {
       isGenerating = false;
       sendBtn.disabled = false;
