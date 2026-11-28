@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
   <title>DELIGHT 💡 — Nursing & Biomedical Hub</title>
   <link rel="icon" href="icon.png" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
   <div class="bg"></div>
@@ -13,7 +13,7 @@
   <div class="wave wave2"></div>
   <div class="toast" id="toast">Welcome to DELIGHT! 💡</div>
 
-  <!-- INTRO & LOGIN VIEW -->
+  <!-- INTRO & GOOGLE LOGIN VIEW -->
   <div id="introPage">
     <header class="top">
       <div class="brand">
@@ -83,32 +83,27 @@
     <!-- LOGIN CARD -->
     <section class="login">
       <h3>👋 Welcome Back, Star!</h3>
-      <p>Login to enter your Delight study dashboard</p>
-      <div class="field">
-        <span>👤</span>
-        <input id="loginName" type="text" placeholder="Your Name — e.g. Jean" />
-      </div>
-      <div class="field">
-        <span>✉️</span>
-        <input id="loginEmail" type="text" placeholder="Email or Phone" />
-      </div>
-      <div class="field">
-        <span>🔒</span>
-        <input id="loginPass" type="password" placeholder="Password" />
-      </div>
+      <p>Sign in with your Google email or continue as Guest</p>
+
       <div class="field">
         <span>🎓</span>
-        <input id="loginSchool" type="text" placeholder="School / Class — e.g. RNUS 3111" />
+        <input id="loginSchool" type="text" placeholder="School / Class — e.g. RNUS 3111 (optional)" />
       </div>
-      <button type="button" class="btnMain" onclick="login()">✨ ENTER DELIGHT →</button>
-      <button type="button" class="btnGuest" onclick="guest()">Continue as Guest 👁️</button>
+
+      <button type="button" id="googleSignInBtn" class="btnGoogle">
+        <span class="g-badge">G</span>
+        <span>Continue with Google (Email)</span>
+      </button>
+
+      <button type="button" id="guestSignInBtn" class="btnGuest">Continue as Guest 👁️</button>
+
       <div class="login-msg" id="loginMsg"></div>
       <div class="emojiRow">💡 📚 🧠 💊 🎓 ✨</div>
       <p class="hint-note">👆 Tap the bulb, swipe cards, or double-tap anywhere!</p>
     </section>
   </div>
 
-  <!-- MAIN HUB VIEW (AFTER LOGIN / GUEST) -->
+  <!-- MAIN HUB VIEW (AFTER GOOGLE LOGIN / GUEST) -->
   <div id="hubPage" style="display: none;">
     <header class="navbar">
       <div class="brand">
@@ -122,7 +117,7 @@
         <button type="button" class="nav-pill-btn" id="openAiHeroBtn" data-prompt="Let's review a nursing or biomedical topic today—where should we start?">
           🤖 Ask AI
         </button>
-        <button type="button" class="nav-logout-btn" onclick="logout()">Logout</button>
+        <button type="button" id="logoutBtn" class="nav-logout-btn">Logout</button>
       </div>
     </header>
 
@@ -275,15 +270,15 @@
     })();
 
     // TOAST & CONFETTI
-    function showToast(msg) {
+    window.showToast = function showToast(msg) {
       const el = document.getElementById("toast");
       if (!el) return;
       el.textContent = msg;
       el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 2200);
-    }
+    };
 
-    function confettiRain() {
+    window.confettiRain = function confettiRain() {
       const colors = ["#FFC107", "#FF006E", "#8338EC", "#3A86FF", "#06D6A0", "#FF6B00"];
       for (let i = 0; i < 70; i++) {
         const c = document.createElement("div");
@@ -295,15 +290,15 @@
         document.body.appendChild(c);
         setTimeout(() => c.remove(), 2200);
       }
-    }
+    };
 
-    function bulbBoom(el) {
-      confettiRain();
+    window.bulbBoom = function bulbBoom(el) {
+      window.confettiRain();
       el.style.transform = "scale(1.25) rotate(360deg)";
       setTimeout(() => { el.style.transform = ""; }, 600);
-      showToast("💡 BOOM! Your idea lit up!");
+      window.showToast("💡 BOOM! Your idea lit up!");
       if (navigator.vibrate) navigator.vibrate(80);
-    }
+    };
 
     // CAROUSEL SWIPE
     (function initCarousel() {
@@ -335,7 +330,7 @@
         if (startX - endX > 50) cur = Math.min(3, cur + 1);
         if (endX - startX > 50) cur = Math.max(0, cur - 1);
         updateSlide();
-        if (cur === 3) confettiRain();
+        if (cur === 3) window.confettiRain();
       }, { passive: true });
 
       setInterval(() => {
@@ -343,50 +338,6 @@
         updateSlide();
       }, 4200);
     })();
-
-    // LOGIN / GUEST / LOGOUT
-    function login() {
-      const n = document.getElementById("loginName").value.trim();
-      const e = document.getElementById("loginEmail").value.trim();
-      const p = document.getElementById("loginPass").value.trim();
-      const s = document.getElementById("loginSchool").value.trim() || "Nursing & Bio Student";
-      const m = document.getElementById("loginMsg");
-
-      if (!n || !e || !p) {
-        m.textContent = "❌ Please fill Name, Email/Phone & Password";
-        m.style.color = "#ff6b6b";
-        return;
-      }
-      m.textContent = "";
-      localStorage.setItem("delight_user", JSON.stringify({ name: n, school: s, isGuest: false }));
-      goHub(n, s, false);
-    }
-
-    function guest() {
-      localStorage.setItem("delight_user", JSON.stringify({ name: "Guest Star", school: "Delight Explorer", isGuest: true }));
-      goHub("Guest Star", "Delight Explorer", true);
-    }
-
-    function goHub(name, school, isGuest) {
-      document.getElementById("introPage").style.display = "none";
-      document.getElementById("hubPage").style.display = "block";
-      document.getElementById("welcomeTitle").textContent = `Welcome, ${name}! 🎉`;
-      document.getElementById("welcomeSub").textContent = isGuest
-        ? "Exploring in Guest mode. Tap any module or the yellow AI bubble to start studying!"
-        : `Ready for your session, ${name} (${school}). Let's master your nursing & biomedical topics!`;
-      document.getElementById("studentBadge").textContent = `${name} • ${school}`;
-      confettiRain();
-      showToast(`Welcome ${name}! 💛`);
-      window.scrollTo(0, 0);
-    }
-
-    function logout() {
-      localStorage.removeItem("delight_user");
-      document.getElementById("hubPage").style.display = "none";
-      document.getElementById("introPage").style.display = "block";
-      showToast("Logged out — see you soon! 💡");
-      window.scrollTo(0, 0);
-    }
 
     // MAGIC TRAIL & DOUBLE TAP
     (function initTouchMagic() {
@@ -405,22 +356,14 @@
       document.addEventListener("touchend", () => {
         const now = Date.now();
         if (now - lastTap < 300) {
-          confettiRain();
-          showToast("Double Tap! ❤️❤️❤️");
+          window.confettiRain();
+          window.showToast("Double Tap! ❤️❤️❤️");
         }
         lastTap = now;
       }, { passive: true });
     })();
-
-    // AUTO LOGIN IF ALREADY SAVED
-    window.addEventListener("DOMContentLoaded", () => {
-      const saved = JSON.parse(localStorage.getItem("delight_user") || "null");
-      if (saved && saved.name) {
-        goHub(saved.name, saved.school || "Delight Student", Boolean(saved.isGuest));
-      }
-    });
   </script>
 
-  <script type="module" src="app.js?v=6"></script>
+  <script type="module" src="app.js?v=7"></script>
 </body>
 </html>
