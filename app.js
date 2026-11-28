@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js";
-<script type="module" src="app.js?v=2"></script>
+
 const firebaseConfig = {
   apiKey: "AIzaSyCdWYE_9cCzoEhmK4RjHnoccsvXodBq96E",
   authDomain: "delight-nursing.firebaseapp.com",
