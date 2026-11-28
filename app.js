@@ -1,13 +1,14 @@
-initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js";
 
 const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyCdWYE_9cCzoEhmK4RjHnoccsvXodBq96E",
+  authDomain: "delight-nursing.firebaseapp.com",
+  projectId: "delight-nursing",
+  storageBucket: "delight-nursing.firebasestorage.app",
+  messagingSenderId: "124143872414",
+  appId: "1:124143872414:web:d9d345bea133b20ff4ce8f",
+  measurementId: "G-9DRPWW3HEN"
 };
 
 const GEMINI_MODEL = "gemini-2.5-flash";
@@ -51,9 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function initFirebaseAI() {
     try {
-      if (!firebaseConfig.projectId || firebaseConfig.projectId === "YOUR_PROJECT_ID") {
-        throw new Error("Add your Firebase project config in app.js first.");
-      }
       const app = initializeApp(firebaseConfig);
       const ai = getAI(app, { backend: new GoogleAIBackend() });
       const model = getGenerativeModel(ai, {
@@ -70,14 +68,14 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (err) {
       firebaseReady = false;
       console.error("Firebase AI Init Error:", err);
-      aiStatusText.textContent = "Firebase config needed";
+      aiStatusText.textContent = "Firebase AI unavailable";
     }
   }
 
   function refreshStatus() {
     aiStatusText.textContent = firebaseReady
       ? "Ready • Firebase AI"
-      : "Firebase config needed";
+      : "Firebase AI unavailable";
   }
 
   initFirebaseAI();
@@ -323,7 +321,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!firebaseReady || !chatSession) {
       appendMessage(
-        "Firebase AI isn't configured yet. Add your Firebase project config in app.js and run `npx -y firebase-tools@latest init ailogic` on your project.",
+        "Firebase AI isn't ready yet. Make sure AI Logic is enabled in your delight-nursing Firebase project.",
         "bot",
         true
       );
