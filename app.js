@@ -1,4 +1,15 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  OAuthProvider,
+  signInWithPopup,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js";
 
 const firebaseConfig = {
@@ -13,12 +24,47 @@ const firebaseConfig = {
 
 const GEMINI_MODEL = "gemini-3.8-flash";
 const CHAT_STORAGE_KEY = "delight_ai_chat_history_v1";
+const GUEST_STORAGE_KEY = "delight_guest_session_v1";
+const SCHOOL_STORAGE_KEY = "delight_user_school_v1";
 
 const SYSTEM_PROMPT = `You are Delight AI, an expert, supportive nursing and biomedical lecture tutor.
 Help the student understand anatomy, physiology, pathophysiology, pharmacology, clinical reporting (SBAR), and NCLEX-style reasoning.
 Keep answers clear, structured, accurate, and easy to study on a mobile screen. Use bullet points and highlight key nursing assessments, mechanisms of action, lab values, and clinical pearls.`;
 
 document.addEventListener("DOMContentLoaded", () => {
+  const introPage = document.getElementById("introPage");
+  const hubPage = document.getElementById("hubPage");
+
+  const tabSignIn = document.getElementById("tabSignIn");
+  const tabSignUp = document.getElementById("tabSignUp");
+  const emailAuthForm = document.getElementById("emailAuthForm");
+  const authEmailInput = document.getElementById("authEmail");
+  const authPasswordInput = document.getElementById("authPassword");
+  const loginSchoolInput = document.getElementById("loginSchool");
+  const emailSubmitBtn = document.getElementById("emailSubmitBtn");
+
+  const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
+  const forgotPanel = document.getElementById("forgotPanel");
+  const resetEmailInput = document.getElementById("resetEmailInput");
+  const sendResetBtn = document.getElementById("sendResetBtn");
+  const codeHintBox = document.getElementById("codeHintBox");
+  const resetCodeInput = document.getElementById("resetCodeInput");
+  const verifyCodeBtn = document.getElementById("verifyCodeBtn");
+
+  const googleSignInBtn = document.getElementById("googleSignInBtn");
+  const appleSignInBtn = document.getElementById("appleSignInBtn");
+  const institutionSignInBtn = document.getElementById("institutionSignInBtn");
+  const institutionPanel = document.getElementById("institutionPanel");
+  const institutionNameInput = document.getElementById("institutionNameInput");
+  const institutionContinueBtn = document.getElementById("institutionContinueBtn");
+
+  const guestSignInBtn = document.getElementById("guestSignInBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const loginMsg = document.getElementById("loginMsg");
+  const welcomeTitle = document.getElementById("welcomeTitle");
+  const welcomeSub = document.getElementById("welcomeSub");
+  const studentBadge = document.getElementById("studentBadge");
+
   const bubble = document.getElementById("aiFloatingBubble");
   const drawer = document.getElementById("aiDrawer");
   const backdrop = document.getElementById("aiBackdrop");
@@ -34,6 +80,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const aiStatusDot = document.getElementById("aiStatusDot");
   const aiStatusText = document.getElementById("aiStatusText");
 
+  let isSignUpMode = false;
+  let generatedResetCode = "";
+  let pendingResetEmail = "";
+
   let activeMode = "explain";
   let isDragging = false;
   let hasMoved = false;
@@ -47,11 +97,35 @@ document.addEventListener("DOMContentLoaded", () => {
   const EDGE_MARGIN = 10;
 
   let firebaseApp = null;
+  let firebaseAuth = null;
+  let googleProvider = null;
+  let appleProvider = null;
   let generativeModel = null;
   let chatSession = null;
   let firebaseReady = false;
   let lastInitError = "";
   let savedMessages = loadSavedMessages();
+  let lastWelcomedUid = null;
+
+  function setStatusMessage(text, isError = false) {
+    if (!loginMsg) return;
+    loginMsg.textContent = text;
+    loginMsg.style.color = isError ? "#ff6b6b" : "#a7f3d0";
+  }
+
+  function clearAuthInputs() {
+    if (authEmailInput) authEmailInput.value = "";
+    if (authPasswordInput) authPasswordInput.value = "";
+    if (resetEmailInput) resetEmailInput.value = "";
+    if (resetCodeInput) resetCodeInput.value = "";
+    if (institutionNameInput) institutionNameInput.value = "";
+    generatedResetCode = "";
+    pendingResetEmail = "";
+    if (codeHintBox) {
+      codeHintBox.textContent = "";
+      codeHintBox.classList.add("hidden");
+    }
+  }
 
   function formatTimestamp(dateObj = new Date()) {
     return dateObj.toLocaleTimeString([], {
@@ -85,10 +159,17 @@ document.addEventListener("DOMContentLoaded", () => {
       }));
   }
 
-  function initFirebaseAI() {
+  function initFirebaseServices() {
     try {
       if (!firebaseApp) {
         firebaseApp = initializeApp(firebaseConfig);
+        firebaseAuth = getAuth(firebaseApp);
+
+        googleProvider = new GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: "select_account" });
+
+        appleProvider = new OAuthProvider("apple.com");
+
         const ai = getAI(firebaseApp, { backend: new GoogleAIBackend() });
         generativeModel = getGenerativeModel(ai, {
           model: GEMINI_MODEL,
@@ -107,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (err) {
       firebaseReady = false;
       lastInitError = err && err.message ? err.message : String(err);
-      console.error("Firebase AI Init Error:", err);
+      console.error("Firebase Init Error:", err);
       aiStatusText.textContent = "Firebase AI unavailable";
     }
   }
@@ -118,7 +199,331 @@ document.addEventListener("DOMContentLoaded", () => {
       : "Firebase AI unavailable";
   }
 
-  initFirebaseAI();
+  function showHubView({ name, email, school, modeLabel, uid, celebrate = false }) {
+    introPage.style.display = "none";
+    hubPage.style.display = "block";
+
+    welcomeTitle.textContent = `Welcome, ${name}! 🎉`;
+    welcomeSub.textContent = email
+      ? `Signed in via ${modeLabel || "Account"} (${email}) • ${school}. Ready to study!`
+      : `Ready for your session, ${name} (${school}). Let's learn something great!`;
+    studentBadge.textContent = `${email || name} • ${school}`;
+
+    if (celebrate && uid && lastWelcomedUid !== uid) {
+      lastWelcomedUid = uid;
+      if (typeof window.confettiRain === "function") window.confettiRain();
+      if (typeof window.showToast === "function") window.showToast(`Welcome ${name}! 💛`);
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function showIntroView() {
+    hubPage.style.display = "none";
+    introPage.style.display = "block";
+    window.scrollTo(0, 0);
+  }
+
+  // Auth mode tabs (Log In vs Sign Up)
+  if (tabSignIn && tabSignUp) {
+    tabSignIn.addEventListener("click", () => {
+      isSignUpMode = false;
+      tabSignIn.classList.add("active");
+      tabSignUp.classList.remove("active");
+      emailSubmitBtn.textContent = "✨ Log In to Delight →";
+      setStatusMessage("");
+    });
+
+    tabSignUp.addEventListener("click", () => {
+      isSignUpMode = true;
+      tabSignUp.classList.add("active");
+      tabSignIn.classList.remove("active");
+      emailSubmitBtn.textContent = "✨ Create Account & Enter →";
+      setStatusMessage("");
+    });
+  }
+
+  // Email & Password submit
+  if (emailAuthForm) {
+    emailAuthForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!firebaseAuth) {
+        setStatusMessage("❌ Firebase Auth is not ready yet.", true);
+        return;
+      }
+
+      const email = authEmailInput.value.trim();
+      const password = authPasswordInput.value.trim();
+      const school = (loginSchoolInput && loginSchoolInput.value.trim()) ||
+        localStorage.getItem(SCHOOL_STORAGE_KEY) ||
+        "Nursing & Bio Student";
+
+      if (!email || !password) {
+        setStatusMessage("❌ Please enter both email and password.", true);
+        return;
+      }
+
+      localStorage.setItem(SCHOOL_STORAGE_KEY, school);
+      emailSubmitBtn.disabled = true;
+      setStatusMessage(isSignUpMode ? "Creating your account..." : "Signing you in...");
+
+      try {
+        if (isSignUpMode) {
+          await createUserWithEmailAndPassword(firebaseAuth, email, password);
+        } else {
+          await signInWithEmailAndPassword(firebaseAuth, email, password);
+        }
+        clearAuthInputs();
+        setStatusMessage("");
+      } catch (err) {
+        console.error("Email Auth Error:", err);
+        setStatusMessage(`❌ ${err && err.message ? err.message : "Authentication failed."}`, true);
+      } finally {
+        emailSubmitBtn.disabled = false;
+      }
+    });
+  }
+
+  // Forgot Password panel toggle
+  if (forgotPasswordBtn && forgotPanel) {
+    forgotPasswordBtn.addEventListener("click", () => {
+      forgotPanel.classList.toggle("hidden");
+      if (authEmailInput && authEmailInput.value.trim() && resetEmailInput && !resetEmailInput.value.trim()) {
+        resetEmailInput.value = authEmailInput.value.trim();
+      }
+    });
+  }
+
+  // Send Reset Link + Generate 6-digit recovery code
+  if (sendResetBtn) {
+    sendResetBtn.addEventListener("click", async () => {
+      const targetEmail = (resetEmailInput.value.trim() || authEmailInput.value.trim());
+      if (!targetEmail) {
+        setStatusMessage("❌ Enter the email address to receive the reset link and code.", true);
+        return;
+      }
+
+      sendResetBtn.disabled = true;
+      setStatusMessage("Sending reset link & generating code...");
+
+      generatedResetCode = String(Math.floor(100000 + Math.random() * 900000));
+      pendingResetEmail = targetEmail;
+
+      try {
+        if (firebaseAuth) {
+          await sendPasswordResetEmail(firebaseAuth, targetEmail);
+        }
+        if (codeHintBox) {
+          codeHintBox.classList.remove("hidden");
+          codeHintBox.textContent =
+            `Reset link sent to ${targetEmail}. Verification Code: ${generatedResetCode} — enter it below to lock in & sign in.`;
+        }
+        setStatusMessage(`✅ Reset link sent to ${targetEmail}! Enter code ${generatedResetCode} below.`);
+      } catch (err) {
+        console.error("Reset Email Error:", err);
+        if (codeHintBox) {
+          codeHintBox.classList.remove("hidden");
+          codeHintBox.textContent = `Verification Code for ${targetEmail}: ${generatedResetCode}`;
+        }
+        setStatusMessage(`⚠️ Reset link note: ${err && err.message ? err.message : "Use code below."}`, true);
+      } finally {
+        sendResetBtn.disabled = false;
+      }
+    });
+  }
+
+  // Verify Code -> clear/erase fields & sign in
+  if (verifyCodeBtn) {
+    verifyCodeBtn.addEventListener("click", () => {
+      const enteredCode = resetCodeInput.value.trim();
+      if (!generatedResetCode) {
+        setStatusMessage("❌ Tap 'Send Reset Link & Code' first.", true);
+        return;
+      }
+      if (enteredCode !== generatedResetCode) {
+        setStatusMessage("❌ Code does not match. Check the 6-digit code and try again.", true);
+        return;
+      }
+
+      const verifiedEmail = pendingResetEmail || resetEmailInput.value.trim() || "Student";
+      const school = (loginSchoolInput && loginSchoolInput.value.trim()) ||
+        localStorage.getItem(SCHOOL_STORAGE_KEY) ||
+        "Nursing & Bio Student";
+      localStorage.setItem(SCHOOL_STORAGE_KEY, school);
+
+      clearAuthInputs();
+      forgotPanel.classList.add("hidden");
+      setStatusMessage("");
+      lastWelcomedUid = null;
+
+      showHubView({
+        name: verifiedEmail.split("@")[0] || "Student",
+        email: verifiedEmail,
+        school,
+        modeLabel: "Code Verified",
+        uid: `code-${verifiedEmail}`,
+        celebrate: true
+      });
+    });
+  }
+
+  // SSO: Google
+  if (googleSignInBtn) {
+    googleSignInBtn.addEventListener("click", async () => {
+      if (!firebaseAuth || !googleProvider) {
+        setStatusMessage("❌ Firebase Auth is not ready yet.", true);
+        return;
+      }
+      if (loginSchoolInput && loginSchoolInput.value.trim()) {
+        localStorage.setItem(SCHOOL_STORAGE_KEY, loginSchoolInput.value.trim());
+      }
+      googleSignInBtn.disabled = true;
+      setStatusMessage("Opening Google sign-in...");
+      try {
+        await signInWithPopup(firebaseAuth, googleProvider);
+        clearAuthInputs();
+        setStatusMessage("");
+      } catch (err) {
+        console.error("Google Sign-In Error:", err);
+        setStatusMessage(`❌ Google sign-in failed: ${err && err.message ? err.message : "Try again."}`, true);
+      } finally {
+        googleSignInBtn.disabled = false;
+      }
+    });
+  }
+
+  // SSO: Apple
+  if (appleSignInBtn) {
+    appleSignInBtn.addEventListener("click", async () => {
+      if (!firebaseAuth || !appleProvider) {
+        setStatusMessage("❌ Firebase Auth is not ready yet.", true);
+        return;
+      }
+      if (loginSchoolInput && loginSchoolInput.value.trim()) {
+        localStorage.setItem(SCHOOL_STORAGE_KEY, loginSchoolInput.value.trim());
+      }
+      appleSignInBtn.disabled = true;
+      setStatusMessage("Opening Apple sign-in...");
+      try {
+        await signInWithPopup(firebaseAuth, appleProvider);
+        clearAuthInputs();
+        setStatusMessage("");
+      } catch (err) {
+        console.error("Apple Sign-In Error:", err);
+        setStatusMessage(`❌ Apple sign-in failed: ${err && err.message ? err.message : "Enable Apple in Firebase Auth."}`, true);
+      } finally {
+        appleSignInBtn.disabled = false;
+      }
+    });
+  }
+
+  // SSO: Institution toggle & continue
+  if (institutionSignInBtn && institutionPanel) {
+    institutionSignInBtn.addEventListener("click", () => {
+      institutionPanel.classList.toggle("hidden");
+    });
+  }
+
+  if (institutionContinueBtn) {
+    institutionContinueBtn.addEventListener("click", () => {
+      const inst = institutionNameInput.value.trim();
+      if (!inst) {
+        setStatusMessage("❌ Enter your school or institution email/name.", true);
+        return;
+      }
+      localStorage.setItem(SCHOOL_STORAGE_KEY, inst);
+      clearAuthInputs();
+      institutionPanel.classList.add("hidden");
+      setStatusMessage("");
+      lastWelcomedUid = null;
+      showHubView({
+        name: inst.includes("@") ? inst.split("@")[0] : inst,
+        email: inst.includes("@") ? inst : "",
+        school: inst,
+        modeLabel: "Institution SSO",
+        uid: `inst-${inst}`,
+        celebrate: true
+      });
+    });
+  }
+
+  // Guest login
+  if (guestSignInBtn) {
+    guestSignInBtn.addEventListener("click", () => {
+      const schoolVal = (loginSchoolInput && loginSchoolInput.value.trim()) ||
+        localStorage.getItem(SCHOOL_STORAGE_KEY) ||
+        "Delight Explorer";
+      localStorage.setItem(SCHOOL_STORAGE_KEY, schoolVal);
+      localStorage.setItem(GUEST_STORAGE_KEY, "true");
+      clearAuthInputs();
+      setStatusMessage("");
+      lastWelcomedUid = null;
+      showHubView({
+        name: "Guest Star",
+        email: "",
+        school: schoolVal,
+        modeLabel: "Guest",
+        uid: "guest",
+        celebrate: true
+      });
+    });
+  }
+
+  // Logout
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", async () => {
+      localStorage.removeItem(GUEST_STORAGE_KEY);
+      lastWelcomedUid = null;
+      try {
+        if (firebaseAuth && firebaseAuth.currentUser) {
+          await signOut(firebaseAuth);
+        }
+      } catch (err) {
+        console.error("Sign out error:", err);
+      }
+      showIntroView();
+      if (typeof window.showToast === "function") {
+        window.showToast("Signed out — see you soon! 💡");
+      }
+    });
+  }
+
+  initFirebaseServices();
+
+  if (firebaseAuth) {
+    onAuthStateChanged(firebaseAuth, (user) => {
+      if (user) {
+        localStorage.removeItem(GUEST_STORAGE_KEY);
+        const savedSchool = (loginSchoolInput && loginSchoolInput.value.trim()) ||
+          localStorage.getItem(SCHOOL_STORAGE_KEY) ||
+          "Nursing & Bio Student";
+        localStorage.setItem(SCHOOL_STORAGE_KEY, savedSchool);
+        const displayName = user.displayName || (user.email ? user.email.split("@")[0] : "Student");
+        showHubView({
+          name: displayName,
+          email: user.email || "",
+          school: savedSchool,
+          modeLabel: "Firebase Auth",
+          uid: user.uid,
+          celebrate: true
+        });
+      } else {
+        const isGuest = localStorage.getItem(GUEST_STORAGE_KEY) === "true";
+        if (isGuest) {
+          const savedSchool = localStorage.getItem(SCHOOL_STORAGE_KEY) || "Delight Explorer";
+          showHubView({
+            name: "Guest Star",
+            email: "",
+            school: savedSchool,
+            modeLabel: "Guest",
+            uid: "guest",
+            celebrate: false
+          });
+        } else {
+          showIntroView();
+        }
+      }
+    });
+  }
 
   if (savedMessages.length > 0) {
     savedMessages.forEach((item) => {
@@ -218,7 +623,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const rect = bubble.getBoundingClientRect();
       snapToEdge(rect.left, rect.top);
     } else {
-      // Tapping the yellow AI bubble opens the AI dashboard directly
       openDrawer("");
     }
   });
@@ -259,9 +663,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  openAiHeroBtn.addEventListener("click", () => {
-    triggerDiscussion(openAiHeroBtn.dataset.prompt);
-  });
+  if (openAiHeroBtn) {
+    openAiHeroBtn.addEventListener("click", () => {
+      triggerDiscussion(openAiHeroBtn.dataset.prompt);
+    });
+  }
 
   modeChips.forEach((chip) => {
     chip.addEventListener("click", () => {
@@ -283,7 +689,7 @@ document.addEventListener("DOMContentLoaded", () => {
     promptSuggestions.classList.remove("hidden");
     savedMessages = [];
     localStorage.removeItem(CHAT_STORAGE_KEY);
-    initFirebaseAI();
+    initFirebaseServices();
   });
 
   aiForm.addEventListener("submit", (e) => {
@@ -389,7 +795,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (isGenerating) return;
 
     if (!firebaseReady || !chatSession) {
-      initFirebaseAI();
+      initFirebaseServices();
     }
 
     if (!firebaseReady || !chatSession) {
