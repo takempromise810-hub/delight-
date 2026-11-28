@@ -407,7 +407,7 @@ body {
   display: flex;
   align-items: center;
   padding: 12px 13px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   transition: 0.2s;
 }
 
@@ -430,7 +430,7 @@ body {
   font-size: 14px;
 }
 
-.btnMain,
+.btnGoogle,
 .btnGuest {
   width: 100%;
   border: none;
@@ -439,33 +439,54 @@ body {
   font-weight: 800;
   font-size: 15px;
   cursor: pointer;
-  transition: transform 0.15s;
+  transition: transform 0.15s, opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
-.btnMain:active,
+.btnGoogle:active,
 .btnGuest:active {
   transform: scale(0.97);
 }
 
-.btnMain {
-  background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6);
-  background-size: 200%;
+.btnGoogle:disabled,
+.btnGuest:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btnGoogle {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.28);
+}
+
+.g-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4285f4, #34a853, #fbbc05, #ea4335);
   color: #fff;
-  animation: gradMove 2.5s linear infinite;
-  box-shadow: 0 10px 20px rgba(236, 72, 153, 0.28);
+  font-weight: 900;
+  font-size: 14px;
 }
 
 .btnGuest {
   background: var(--bg-elevated);
   color: #e2e8f0;
-  margin-top: 8px;
+  margin-top: 10px;
   border: 1px solid var(--border-subtle);
 }
 
 .login-msg {
   text-align: center;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   margin-top: 10px;
   min-height: 18px;
 }
