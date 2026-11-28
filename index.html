@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
   <title>DELIGHT 💡 — Nursing & Biomedical Hub</title>
   <link rel="icon" href="icon.png" />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
   <div class="bg"></div>
@@ -13,7 +13,7 @@
   <div class="wave wave2"></div>
   <div class="toast" id="toast">Welcome to DELIGHT! 💡</div>
 
-  <!-- INTRO & GOOGLE LOGIN VIEW -->
+  <!-- INTRO & LOGIN VIEW -->
   <div id="introPage">
     <header class="top">
       <div class="brand">
@@ -80,20 +80,84 @@
     </div>
     <div class="dots" id="dots"></div>
 
-    <!-- LOGIN CARD -->
+    <!-- LOGIN & SSO CARD -->
     <section class="login">
       <h3>👋 Welcome Back, Star!</h3>
-      <p>Sign in with your Google email or continue as Guest</p>
+      <p>Sign in with Email & Password, SSO, or continue as Guest</p>
 
-      <div class="field">
-        <span>🎓</span>
-        <input id="loginSchool" type="text" placeholder="School / Class — e.g. RNUS 3111 (optional)" />
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabSignIn">Log In</button>
+        <button type="button" class="auth-tab" id="tabSignUp">Sign Up</button>
       </div>
 
-      <button type="button" id="googleSignInBtn" class="btnGoogle">
-        <span class="g-badge">G</span>
-        <span>Continue with Google (Email)</span>
+      <form id="emailAuthForm">
+        <div class="field">
+          <span>✉️</span>
+          <input id="authEmail" type="email" placeholder="Email address" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <span>🔒</span>
+          <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password" required />
+        </div>
+        <div class="field">
+          <span>🎓</span>
+          <input id="loginSchool" type="text" placeholder="School / Class — e.g. RNUS 3111 (optional)" />
+        </div>
+
+        <button type="submit" id="emailSubmitBtn" class="btnMain">✨ Log In to Delight →</button>
+      </form>
+
+      <button type="button" id="forgotPasswordBtn" class="forgot-link">
+        Forgot Password? Tap to receive a reset link &amp; code
       </button>
+
+      <!-- FORGOT PASSWORD: RESET LINK + 6-DIGIT CODE PANEL -->
+      <div id="forgotPanel" class="forgot-panel hidden">
+        <h4>🔑 Reset Link &amp; Recovery Code</h4>
+        <p class="forgot-desc">
+          Enter your email above (or below) to send a Firebase reset link and generate a 6-digit code. Entering the matching code clears the fields and signs you in.
+        </p>
+        <div class="field">
+          <span>✉️</span>
+          <input id="resetEmailInput" type="email" placeholder="Account email for reset link" />
+        </div>
+        <button type="button" id="sendResetBtn" class="btnSecondarySmall">Send Reset Link &amp; Code</button>
+        <div id="codeHintBox" class="code-hint hidden"></div>
+        <div class="field" style="margin-top: 10px;">
+          <span>🔢</span>
+          <input id="resetCodeInput" type="text" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit code" />
+        </div>
+        <button type="button" id="verifyCodeBtn" class="btnMainSmall">Verify Code &amp; Sign In</button>
+      </div>
+
+      <div class="divider"><span>OR SINGLE SIGN-ON (SSO)</span></div>
+
+      <div class="sso-stack">
+        <button type="button" id="googleSignInBtn" class="btnSSO">
+          <span class="g-badge">G</span>
+          <span>Continue with Google</span>
+        </button>
+
+        <button type="button" id="appleSignInBtn" class="btnSSO">
+          <span></span>
+          <span>Continue with Apple</span>
+        </button>
+
+        <button type="button" id="institutionSignInBtn" class="btnSSO">
+          <span>🏛️</span>
+          <span>Sign in with Institution</span>
+        </button>
+      </div>
+
+      <!-- INSTITUTION SSO DRAWER/BOX -->
+      <div id="institutionPanel" class="forgot-panel hidden">
+        <h4>🏛️ Institution / School SSO</h4>
+        <div class="field">
+          <span>🎓</span>
+          <input id="institutionNameInput" type="text" placeholder="Institution or school email (e.g. student@school.edu)" />
+        </div>
+        <button type="button" id="institutionContinueBtn" class="btnMainSmall">Continue with Institution</button>
+      </div>
 
       <button type="button" id="guestSignInBtn" class="btnGuest">Continue as Guest 👁️</button>
 
@@ -103,7 +167,7 @@
     </section>
   </div>
 
-  <!-- MAIN HUB VIEW (AFTER GOOGLE LOGIN / GUEST) -->
+  <!-- MAIN HUB VIEW -->
   <div id="hubPage" style="display: none;">
     <header class="navbar">
       <div class="brand">
@@ -235,7 +299,6 @@
   </aside>
 
   <script>
-    // TYPEWRITER
     (function initTypewriter() {
       const texts = [
         "💡 Welcome to DELIGHT...",
@@ -269,7 +332,6 @@
       tick();
     })();
 
-    // TOAST & CONFETTI
     window.showToast = function showToast(msg) {
       const el = document.getElementById("toast");
       if (!el) return;
@@ -300,7 +362,6 @@
       if (navigator.vibrate) navigator.vibrate(80);
     };
 
-    // CAROUSEL SWIPE
     (function initCarousel() {
       let cur = 0, startX = 0;
       const swipe = document.getElementById("swipe");
@@ -339,7 +400,6 @@
       }, 4200);
     })();
 
-    // MAGIC TRAIL & DOUBLE TAP
     (function initTouchMagic() {
       const colors = ["#FFC107", "#FF006E", "#3A86FF", "#06D6A0"];
       document.addEventListener("touchmove", (e) => {
@@ -364,6 +424,6 @@
     })();
   </script>
 
-  <script type="module" src="app.js?v=7"></script>
+  <script type="module" src="app.js?v=8"></script>
 </body>
 </html>
