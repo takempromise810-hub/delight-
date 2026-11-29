@@ -7,7 +7,7 @@
 <link rel="icon" href="20261129_131632.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bottom:92px}
+body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bottom:30px}
 .gold{background:linear-gradient(90deg,#FFD700,#FFB300,#FF8F00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .hidden{display:none !important}
 
@@ -61,7 +61,7 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 .iconPill{width:40px;height:40px;border-radius:50%;background:#1A1D24;border:1px solid #2A2E38;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;flex-shrink:0}
 
 /* FLOATING AI CIRCLE + LONG PRESS RING */
-.magicBtn{width:62px;height:62px;border-radius:50%;border:2px solid #FFC107;background:#1A1D24;box-shadow:0 10px 25px rgba(255,143,0,.38),0 0 20px rgba(255,193,7,.45);cursor:grab;position:fixed;z-index:120;right:16px;bottom:86px;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .6s,box-shadow .3s,transform .2s;overflow:visible}
+.magicBtn{width:62px;height:62px;border-radius:50%;border:2px solid #FFC107;background:#1A1D24;box-shadow:0 10px 25px rgba(255,143,0,.38),0 0 20px rgba(255,193,7,.45);cursor:grab;position:fixed;z-index:120;right:16px;bottom:20px;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .6s,box-shadow .3s,transform .2s;overflow:visible}
 .magicBtn img{width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none;background:#000}
 .magicBtn.dimmed{opacity:.2;box-shadow:none;border-color:rgba(255,193,7,.45)}
 .magicBtn.dragging{cursor:grabbing;transform:scale(1.14);box-shadow:0 15px 35px rgba(255,143,0,.6),0 0 28px #FFC107;opacity:1 !important;transition:none}
@@ -170,12 +170,6 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 .aiInputRow input:focus{border-color:#FFC107}
 .aiInputRow button{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;font-weight:900;border:none;width:44px;height:44px;border-radius:50%;font-size:16px;cursor:pointer;flex-shrink:0}
 
-/* BOTTOM NAV (MATCHING DARK GOLD BAR) */
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#14161C;border-top:1px solid #2A2E38;display:flex;justify-content:space-around;padding:11px 0;z-index:110}
-.nav div{text-align:center;font-size:11px;color:#888;cursor:pointer;font-weight:600}
-.nav div.active{color:#FFC107}
-.nav div span{font-size:20px;display:block}
-
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-90px);background:#FFD700;color:#111;padding:11px 18px;border-radius:30px;font-weight:800;font-size:12.5px;transition:.35s;z-index:200;text-align:center;max-width:90%}
 .toast.show{transform:translateX(-50%) translateY(0)}
 </style>
@@ -236,13 +230,13 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 <!-- STUDY COMPANION DASHBOARD -->
 <div id="dashPage">
   <!-- FLOATING AI CIRCLE WITH 1-SECOND LONG PRESS RING -->
-  <button type="button" class="magicBtn pulse" id="magicBtn" aria-label="Delight AI">
+  <button type="button" class="magicBtn pulse" id="magicBtn" aria-label="Delight's AI">
     <svg class="longRing" id="longRing" viewBox="0 0 80 80">
       <circle cx="40" cy="40" r="36" fill="none" stroke="#FFD700" stroke-width="4" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226" id="ringCircle"/>
     </svg>
-    <img src="20261129_131632.png" alt="AI">
+    <img src="20261129_131632.png" alt="Delight's AI">
   </button>
-  <div class="aiBadge" id="aiBadge">🤖 Tap = AI • Hold 1s = Menu</div>
+  <div class="aiBadge" id="aiBadge">🤖 Tap = Delight's AI • Hold 1s = Menu</div>
   <div class="longHint" id="longHint">Hold... Opening Menu...</div>
 
   <header class="topbar">
@@ -255,7 +249,7 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
   </header>
 
   <div class="hint">
-    💡 <span><b>Tap</b> the circle = AI Chat. <b>Hold 1 sec</b> = Study Menu (AI Teacher, AI Learner, Videos...). <b>Drag</b> = Move anywhere.</span>
+    💡 <span><b>Tap</b> the circle = Delight's AI. <b>Hold 1 sec</b> = Study Menu (AI Teacher, AI Learner, Videos...). <b>Drag</b> = Move anywhere.</span>
   </div>
 
   <!-- ADMIN CONTROL PANEL (ONLY FOR takemmpromise810@gmail.com) -->
@@ -272,7 +266,7 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
     <small>✨ TODAY'S FOCUS</small>
     <h1>Learn Pharmacy<br>Without Fear.</h1>
     <p>Short notes, clear breakdowns, and smart AI that explains like a calm tutor. No noise—just focused study.</p>
-    <button type="button" class="heroBtn" onclick="openAIChat('teacher')">Ask AI Teacher</button>
+    <button type="button" class="heroBtn" onclick="openAIChat('teacher')">Ask Delight's AI</button>
     <button type="button" class="heroBtn2" onclick="toast('▶️ Playing: Amikacin in 5 mins')">▶ Watch Video</button>
   </section>
 
@@ -337,17 +331,17 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
       <small>🤖 STUDY AI MODES</small>
       <div class="opt" onclick="openAIChat('learner')">
         <div class="ic">🎓</div>
-        <div><b>AI as Learner</b><small>AI studies with you &amp; asks questions</small></div>
+        <div><b>Delight's AI • Learner</b><small>AI studies with you &amp; asks questions</small></div>
         <span class="arrow">›</span>
       </div>
       <div class="opt" onclick="openAIChat('teacher')">
         <div class="ic">👨‍🏫</div>
-        <div><b>AI as Teacher</b><small>Clear explanations like a calm tutor</small></div>
+        <div><b>Delight's AI • Teacher</b><small>Clear explanations like a calm tutor</small></div>
         <span class="arrow">›</span>
       </div>
       <div class="opt" onclick="openAIChat('helper')">
         <div class="ic">✍️</div>
-        <div><b>AI Homework Helper</b><small>Paste a question, get step-by-step help</small></div>
+        <div><b>Delight's AI • Helper</b><small>Paste a question, get step-by-step help</small></div>
         <span class="arrow">›</span>
       </div>
     </div>
@@ -386,37 +380,26 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
     </div>
   </aside>
 
-  <!-- SLIDE-UP AI CHAT PANEL -->
+  <!-- SLIDE-UP DELIGHT'S AI CHAT SHEET -->
   <div class="aiChat" id="aiChat">
     <div class="aiChatHead">
-      <img src="20261129_131632.png" alt="AI">
+      <img src="20261129_131632.png" alt="Delight's AI">
       <div>
-        <b id="aiTitle">🤖 AI Teacher</b>
-        <small>Study Assistant • Ready</small>
+        <b id="aiTitle">🤖 Delight's AI</b>
+        <small id="aiSubtitle">Study Assistant • Real-Time</small>
       </div>
       <button type="button" onclick="closeAIChat()" style="margin-left:auto;background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
     </div>
-    <div id="chatBox">
-      <div class="aiMsg">Hi! 💡 Ask me any Pharmacy, Anatomy, Nursing, or Calculation question—or try: <b>"Explain Amikacin dosing"</b></div>
-    </div>
+    <div id="chatBox"></div>
     <div class="aiInputRow">
-      <input id="aiInput" placeholder="Ask AI anything... e.g. Explain Amikacin" onkeydown="if(event.key==='Enter') sendAI()">
+      <input id="aiInput" placeholder="Ask Delight's AI anything... e.g. Explain Amikacin" onkeydown="if(event.key==='Enter') sendAI()">
       <button type="button" onclick="sendAI()">➤</button>
     </div>
-    <p style="font-size:11px;color:#888;text-align:center;margin-top:8px">Tap = AI Chat • Hold 1 sec = Menu • Drag = Move ✨</p>
+    <p style="font-size:11px;color:#888;text-align:center;margin-top:8px">Tap = Delight's AI • Hold 1 sec = Menu • Drag = Move ✨</p>
   </div>
-
-  <!-- BOTTOM NAV BAR -->
-  <nav class="nav">
-    <div class="active" onclick="nav(this,'Home')"><span>🏠</span>Home</div>
-    <div onclick="nav(this,'Notes')"><span>📚</span>Notes</div>
-    <div onclick="nav(this,'Quiz')"><span>🎯</span>Quiz</div>
-    <div onclick="nav(this,'Profile')"><span>👤</span>Profile</div>
-  </nav>
 </div>
 
 <script>
-// Floating circle, sparks, idle dim, 1s long-press ring, menu & study chat controls
 const btn = document.getElementById('magicBtn');
 const badge = document.getElementById('aiBadge');
 const longHint = document.getElementById('longHint');
@@ -424,16 +407,15 @@ const ringCircle = document.getElementById('ringCircle');
 const menuEl = document.getElementById('menu');
 const overlayEl = document.getElementById('overlay');
 const aiChatEl = document.getElementById('aiChat');
-const chatBoxEl = document.getElementById('chatBox');
 const aiInputEl = document.getElementById('aiInput');
 const aiTitleEl = document.getElementById('aiTitle');
 
 let isDragging = false, moved = 0, startX = 0, startY = 0;
 let btnX = Math.max(16, window.innerWidth - 78);
-let btnY = Math.max(80, window.innerHeight - 150);
+let btnY = Math.max(80, window.innerHeight - 82);
 let idleTimer = null, menuOpen = false;
 let longPressTimer = null, longPressDone = false, ringAnim = null;
-let currentAiMode = 'teacher';
+window.currentAiMode = 'teacher';
 
 const savedPos = JSON.parse(localStorage.getItem('delight_btn_pos') || 'null');
 if (savedPos && typeof savedPos.x === 'number' && typeof savedPos.y === 'number') {
@@ -443,7 +425,7 @@ if (savedPos && typeof savedPos.x === 'number' && typeof savedPos.y === 'number'
 
 function placeBtn() {
   const maxX = Math.max(8, window.innerWidth - 70);
-  const maxY = Math.max(70, window.innerHeight - 140);
+  const maxY = Math.max(70, window.innerHeight - 74);
   btnX = Math.min(Math.max(8, btnX), maxX);
   btnY = Math.min(Math.max(70, btnY), maxY);
   btn.style.left = btnX + 'px';
@@ -532,47 +514,26 @@ function closeMenu() {
   idleTimer = setTimeout(goDim, 4000);
 }
 
-function openAIChat(mode = 'teacher', presetPrompt = '') {
-  currentAiMode = mode;
+window.openAIChat = function (mode = 'teacher', presetPrompt = '') {
+  window.currentAiMode = mode;
   closeMenu();
   const labels = {
-    teacher: '👨‍🏫 AI Teacher',
-    learner: '🎓 AI Learner (Study Partner)',
-    helper: '✍️ AI Homework Helper'
+    teacher: "🤖 Delight's AI • Teacher",
+    learner: "🎓 Delight's AI • Learner",
+    helper: "✍️ Delight's AI • Helper"
   };
-  aiTitleEl.innerText = labels[mode] || '🤖 Delight AI';
+  aiTitleEl.innerText = labels[mode] || "🤖 Delight's AI";
   aiChatEl.classList.add('open');
   if (presetPrompt) {
     aiInputEl.value = presetPrompt;
-    sendAI();
+    if (typeof window.sendAI === 'function') window.sendAI();
   } else {
     setTimeout(() => aiInputEl.focus(), 180);
   }
-}
-function closeAIChat() {
+};
+window.closeAIChat = function () {
   aiChatEl.classList.remove('open');
-}
-
-function sendAI() {
-  const q = aiInputEl.value.trim();
-  if (!q) return;
-  const userDiv = document.createElement('div');
-  userDiv.className = 'aiMsg user';
-  userDiv.innerText = q;
-  chatBoxEl.appendChild(userDiv);
-  aiInputEl.value = '';
-
-  const replyDiv = document.createElement('div');
-  replyDiv.className = 'aiMsg';
-  const prefix = currentAiMode === 'learner'
-    ? '🎓 Study Check: '
-    : currentAiMode === 'helper'
-    ? '✍️ Step-by-Step Guide: '
-    : '👨‍🏫 Explanation: ';
-  replyDiv.innerHTML = `${prefix}Here is a focused study breakdown on <b>${q.replace(/</g, '&lt;')}</b>:<br>• Identify the core concept or formula first.<br>• Check key clinical/nursing safety priorities.<br>• Try one practice example before moving on.`;
-  chatBoxEl.appendChild(replyDiv);
-  chatBoxEl.scrollTop = chatBoxEl.scrollHeight;
-}
+};
 
 function startLongPress() {
   longPressDone = false;
@@ -636,23 +597,13 @@ document.addEventListener('pointerup', () => {
   cancelLongPress();
   localStorage.setItem('delight_btn_pos', JSON.stringify({ x: btnX, y: btnY }));
   if (moved < 8 && !longPressDone) {
-    openAIChat(currentAiMode);
+    window.openAIChat(window.currentAiMode || 'teacher');
   }
 });
 
 document.getElementById('searchTrigger').addEventListener('click', () => {
-  openAIChat('teacher', 'Help me find key study points for ');
+  window.openAIChat('teacher', 'Explain ');
 });
-
-window.nav = function(el, label) {
-  document.querySelectorAll('.nav div').forEach((d) => d.classList.remove('active'));
-  el.classList.add('active');
-  if (label === 'Quiz') {
-    openAIChat('learner', 'Give me a short practice quiz.');
-  } else {
-    toast(label + ' • Study View');
-  }
-};
 </script>
 
 <script type="module">
@@ -676,6 +627,15 @@ import {
   collection,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import {
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app-check.js";
+import {
+  getAI,
+  getGenerativeModel,
+  GoogleAIBackend
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCdWYE_9cCzoEhmK4RjHnoccsvXodBq96E",
@@ -687,16 +647,146 @@ const firebaseConfig = {
   measurementId: "G-9DRPWW3HEN"
 };
 
+const RECAPTCHA_ENTERPRISE_SITE_KEY = "YOUR_RECAPTCHA_ENTERPRISE_SITE_KEY";
 const ADMIN_EMAIL = "takemmpromise810@gmail.com";
 const SESSION_STORAGE_KEY = "delight_session_v2";
 const VISITOR_ID_KEY = "delight_visitor_id_v1";
 
 const app = initializeApp(firebaseConfig);
+
+// App Check setup (uncomment debug token line for local/staging testing if needed)
+// self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+if (RECAPTCHA_ENTERPRISE_SITE_KEY && !RECAPTCHA_ENTERPRISE_SITE_KEY.startsWith("YOUR_")) {
+  try {
+    initializeAppCheck(app, {
+      provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_ENTERPRISE_SITE_KEY),
+      isTokenAutoRefreshEnabled: true
+    });
+  } catch (err) {
+    console.warn("App Check init note:", err);
+  }
+}
+
 const auth = getAuth(app);
 const db = getFirestore(app);
+const ai = getAI(app, { backend: new GoogleAIBackend() });
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 
+// DELIGHT'S AI STREAMING CHAT WITH TIMESTAMPS
+const MODEL_CANDIDATES = ["gemini-3.8-flash", "gemini-2.5-flash"];
+const MODE_PROMPTS = {
+  teacher: "You are Delight's AI in Teacher mode. Explain pharmacy, anatomy, nursing, and study topics clearly, calmly, and accurately for a student.",
+  learner: "You are Delight's AI in Learner mode. Study alongside the student, ask 1-2 short check-for-understanding questions, and reinforce recall.",
+  helper: "You are Delight's AI in Homework Helper mode. Break questions and calculations down step by step with clear units."
+};
+
+let chatSession = null;
+let activeMode = null;
+
+function formatSentDate(dateObj = new Date()) {
+  return dateObj.toLocaleString([], {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+function escapeAndFormat(text) {
+  return String(text || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")
+    .replace(/\n/g, "<br>");
+}
+
+function appendChatMessage(role, bodyHtml, sentDate = new Date()) {
+  const chatBoxEl = document.getElementById("chatBox");
+  const wrap = document.createElement("div");
+  wrap.className = role === "user" ? "aiMsg user" : "aiMsg";
+
+  const contentDiv = document.createElement("div");
+  contentDiv.innerHTML = bodyHtml;
+
+  const metaDiv = document.createElement("div");
+  metaDiv.style.cssText = "font-size:10px;opacity:.72;margin-top:5px;";
+  metaDiv.innerText = formatSentDate(sentDate);
+
+  wrap.appendChild(contentDiv);
+  wrap.appendChild(metaDiv);
+  chatBoxEl.appendChild(wrap);
+  chatBoxEl.scrollTop = chatBoxEl.scrollHeight;
+  return { wrap, contentDiv, metaDiv };
+}
+
+const chatBoxInit = document.getElementById("chatBox");
+if (chatBoxInit && chatBoxInit.children.length === 0) {
+  appendChatMessage(
+    "bot",
+    "Hi! 💡 I am <b>Delight's AI</b>. Ask me any Pharmacy, Anatomy, Nursing, or Calculation question—or try: <b>\"Explain Amikacin dosing\"</b>"
+  );
+}
+
+async function getStreamChat(mode) {
+  if (chatSession && activeMode === mode) return chatSession;
+  const systemInstruction = MODE_PROMPTS[mode] || MODE_PROMPTS.teacher;
+  for (const modelName of MODEL_CANDIDATES) {
+    try {
+      const model = getGenerativeModel(ai, {
+        model: modelName,
+        systemInstruction
+      });
+      chatSession = model.startChat();
+      activeMode = mode;
+      return chatSession;
+    } catch (err) {
+      console.warn("Model fallback:", modelName, err);
+    }
+  }
+  throw new Error("Could not initialize Gemini model.");
+}
+
+window.sendAI = async function () {
+  const inputEl = document.getElementById("aiInput");
+  const promptText = inputEl.value.trim();
+  if (!promptText) return;
+
+  appendChatMessage("user", escapeAndFormat(promptText), new Date());
+  inputEl.value = "";
+
+  const botMsg = appendChatMessage("bot", "⏳ Delight's AI is typing...", new Date());
+
+  try {
+    const mode = window.currentAiMode || "teacher";
+    const chat = await getStreamChat(mode);
+    const streamResult = await chat.sendMessageStream(promptText);
+
+    let fullText = "";
+    for await (const chunk of streamResult.stream) {
+      const part = chunk.text();
+      if (part) {
+        fullText += part;
+        botMsg.contentDiv.innerHTML = escapeAndFormat(fullText);
+        document.getElementById("chatBox").scrollTop = document.getElementById("chatBox").scrollHeight;
+      }
+    }
+
+    if (!fullText) {
+      const finalRes = await streamResult.response;
+      botMsg.contentDiv.innerHTML = escapeAndFormat(finalRes.text() || "No reply returned.");
+    }
+    botMsg.metaDiv.innerText = formatSentDate(new Date());
+  } catch (err) {
+    console.error("Delight's AI error:", err);
+    botMsg.contentDiv.innerHTML = `⚠️ <b>Delight's AI error:</b> ${escapeAndFormat(err.message || "Check Firebase AI Logic & App Check in Firebase Console.")}`;
+    botMsg.metaDiv.innerText = formatSentDate(new Date());
+  }
+};
+
+// AUTH, VISITOR TRACKING & ADMIN TIER GRADUATION
 const loginPage = document.getElementById("loginPage");
 const dashPage = document.getElementById("dashPage");
 const tabLogin = document.getElementById("tabLogin");
