@@ -136,7 +136,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function loadSavedMessages() {
     try {
-      return JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || "[]");
+      const parsed = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }
@@ -150,13 +151,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Ensure history strictly alternates user -> model so startChat never throws
   function buildSdkHistory() {
-    return savedMessages
-      .filter((m) => !m.isError)
-      .map((m) => ({
-        role: m.sender === "user" ? "user" : "model",
-        parts: [{ text: m.text }]
-      }));
+    const clean = savedMessages.filter(
+      (m) =>
+        m &&
+        !m.isError &&
+        typeof m.text === "string" &&
+        m.text.trim().length > 0 &&
+        (m.sender === "user" || m.sender === "bot")
+    );
+
+    const alternating = [];
+    for (const item of clean) {
+      const role = item.sender === "user" ? "user" : "model";
+      if (alternating.length === 0 && role !== "user") continue;
+      if (alternating.length > 0 && alternating[alternating.length - 1].role === role) continue;
+      alternating.push({
+        role,
+        parts: [{ text: item.text }]
+      });
+    }
+
+    if (alternating.length > 0 && alternating[alternating.length - 1].role === "user") {
+      alternating.pop();
+    }
+
+    return alternating;
   }
 
   function initFirebaseServices() {
@@ -179,9 +200,15 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       }
-      chatSession = generativeModel.startChat({
-        history: buildSdkHistory()
-      });
+
+      try {
+        chatSession = generativeModel.startChat({
+          history: buildSdkHistory()
+        });
+      } catch {
+        chatSession = generativeModel.startChat();
+      }
+
       firebaseReady = true;
       lastInitError = "";
       refreshStatus();
@@ -189,11 +216,12 @@ document.addEventListener("DOMContentLoaded", () => {
       firebaseReady = false;
       lastInitError = err && err.message ? err.message : String(err);
       console.error("Firebase Init Error:", err);
-      aiStatusText.textContent = "Firebase AI unavailable";
+      refreshStatus();
     }
   }
 
   function refreshStatus() {
+    if (!aiStatusText) return;
     aiStatusText.textContent = firebaseReady
       ? "Ready • Firebase AI"
       : "Firebase AI unavailable";
@@ -223,7 +251,6 @@ document.addEventListener("DOMContentLoaded", () => {
     window.scrollTo(0, 0);
   }
 
-  // Auth mode tabs (Log In vs Sign Up)
   if (tabSignIn && tabSignUp) {
     tabSignIn.addEventListener("click", () => {
       isSignUpMode = false;
@@ -242,7 +269,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Email & Password submit
   if (emailAuthForm) {
     emailAuthForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -283,7 +309,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Forgot Password panel toggle
   if (forgotPasswordBtn && forgotPanel) {
     forgotPasswordBtn.addEventListener("click", () => {
       forgotPanel.classList.toggle("hidden");
@@ -293,7 +318,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Send Reset Link + Generate 6-digit recovery code
   if (sendResetBtn) {
     sendResetBtn.addEventListener("click", async () => {
       const targetEmail = (resetEmailInput.value.trim() || authEmailInput.value.trim());
@@ -331,7 +355,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Verify Code -> clear/erase fields & sign in
   if (verifyCodeBtn) {
     verifyCodeBtn.addEventListener("click", () => {
       const enteredCode = resetCodeInput.value.trim();
@@ -366,7 +389,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // SSO: Google
   if (googleSignInBtn) {
     googleSignInBtn.addEventListener("click", async () => {
       if (!firebaseAuth || !googleProvider) {
@@ -391,7 +413,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // SSO: Apple
   if (appleSignInBtn) {
     appleSignInBtn.addEventListener("click", async () => {
       if (!firebaseAuth || !appleProvider) {
@@ -416,7 +437,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // SSO: Institution toggle & continue
   if (institutionSignInBtn && institutionPanel) {
     institutionSignInBtn.addEventListener("click", () => {
       institutionPanel.classList.toggle("hidden");
@@ -446,7 +466,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Guest login
   if (guestSignInBtn) {
     guestSignInBtn.addEventListener("click", () => {
       const schoolVal = (loginSchoolInput && loginSchoolInput.value.trim()) ||
@@ -468,7 +487,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Logout
   if (logoutBtn) {
     logoutBtn.addEventListener("click", async () => {
       localStorage.removeItem(GUEST_STORAGE_KEY);
@@ -527,7 +545,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (savedMessages.length > 0) {
     savedMessages.forEach((item) => {
-      renderMessageBubble(item.text, item.sender, item.timestamp, item.isError);
+      if (item && typeof item.text === "string" && item.sender) {
+        renderMessageBubble(item.text, item.sender, item.timestamp || formatTimestamp(), Boolean(item.isError));
+      }
     });
   }
 
@@ -642,6 +662,9 @@ document.addEventListener("DOMContentLoaded", () => {
     drawer.classList.remove("hidden");
     backdrop.classList.remove("hidden");
     aiChatBody.scrollTop = aiChatBody.scrollHeight;
+    if (!firebaseReady || !chatSession) {
+      initFirebaseServices();
+    }
     if (prefillPrompt) {
       submitQuestion(prefillPrompt);
     } else {
@@ -825,8 +848,11 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (err) {
       loaderBubble.remove();
       console.error("Firebase AI Error:", err);
-      const msg = err && err.message ? err.message : "Check your Firebase AI setup and network connection.";
-      appendMessage(`⚠️ Could not reach Firebase AI: ${msg}`, "bot", true);
+      const rawMsg = err && err.message ? err.message : "Check your Firebase AI setup and network connection.";
+      const networkHint = rawMsg.includes("Failed to fetch")
+        ? " (Try turning off VPN/ad-blockers or checking your connection to firebasevertexai.googleapis.com.)"
+        : "";
+      appendMessage(`⚠️ Could not reach Firebase AI: ${rawMsg}${networkHint}`, "bot", true);
     } finally {
       isGenerating = false;
       sendBtn.disabled = false;
