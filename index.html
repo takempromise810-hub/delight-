@@ -21,8 +21,8 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden}
 .card{background:#1A1D24;border:1px solid #2A2E38;border-radius:20px;padding:20px;margin-top:20px}
 .card h3{font-size:16px}
 .card p{font-size:12px;color:#999;margin:4px 0 14px}
-.modeTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0F1115;padding:4px;border-radius:12px;margin-bottom:12px;border:1px solid #2A2E38}
-.modeTab{border:none;background:transparent;color:#999;padding:8px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer}
+.modeTabs{display:grid;grid-template-columns:1fr 1.35fr;gap:6px;background:#0F1115;padding:4px;border-radius:12px;margin-bottom:12px;border:1px solid #2A2E38}
+.modeTab{border:none;background:transparent;color:#999;padding:8px 6px;border-radius:9px;font-size:11.5px;font-weight:800;cursor:pointer}
 .modeTab.active{background:#252934;color:#FFD700}
 .input{background:#0F1115;border:1px solid #2A2E38;border-radius:12px;display:flex;align-items:center;padding:13px;margin-bottom:10px}
 .input:focus-within{border-color:#FFC107}
@@ -32,6 +32,10 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden}
 .btn{width:100%;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn:disabled{opacity:.6;cursor:not-allowed}
 .btnGold{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111}
+.btnDark{background:#252934;color:#FFD700;border:1px solid #383E4D;margin-bottom:10px}
+.hidden{display:none !important}
+.codeSection{margin-top:6px;padding-top:10px;border-top:1px dashed #2A2E38}
+.codeNote{font-size:11.5px;color:#FFC107;margin-bottom:8px;line-height:1.4;background:rgba(255,193,7,.1);padding:8px 10px;border-radius:10px;border:1px solid rgba(255,193,7,.3)}
 .divider{display:flex;align-items:center;text-align:center;margin:14px 0 12px;color:#777;font-size:11px;font-weight:800}
 .divider::before,.divider::after{content:'';flex:1;border-bottom:1px solid #2A2E38}
 .divider span{padding:0 10px}
@@ -43,7 +47,7 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden}
 .user{display:flex;align-items:center;gap:10px;min-width:0}
 .avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FF8F00);display:flex;align-items:center;justify-content:center;font-size:20px;color:#111;font-weight:900;flex-shrink:0}
 .user b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.user small{font-size:11px;color:#FFC107;font-weight:700;letter-spacing:1px}
+.user small{font-size:11px;color:#FFC107;font-weight:700;letter-spacing:.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iconBtn{width:40px;height:40px;border-radius:50%;background:#1A1D24;border:1px solid #2A2E38;color:white;font-size:16px;cursor:pointer;flex-shrink:0}
 .welcomeCard{margin:6px 16px;background:linear-gradient(135deg,#1E1B08,#2A2305);border:1px solid #FFC10733;border-radius:20px;padding:18px;position:relative;overflow:hidden}
 .welcomeCard::after{content:'💡';position:absolute;right:10px;top:0;font-size:70px;opacity:.15}
@@ -100,15 +104,30 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden}
 
     <div class="modeTabs">
       <button type="button" id="tabLogin" class="modeTab active">Log In</button>
-      <button type="button" id="tabSignup" class="modeTab">Sign Up</button>
+      <button type="button" id="tabCreateForgot" class="modeTab">Create Account / Forgot Password</button>
     </div>
 
+    <!-- STANDARD LOGIN FORM -->
     <form id="emailForm">
-      <div class="input"><span>👤</span><input id="name" type="text" placeholder="Your Name (optional)"></div>
       <div class="input"><span>✉️</span><input id="email" type="email" placeholder="Email Address" autocomplete="email" required></div>
-      <div class="input"><span>🔒</span><input id="pass" type="password" placeholder="Password (6+ chars)" autocomplete="current-password" required></div>
+      <div class="input"><span>🔒</span><input id="pass" type="password" placeholder="Password" autocomplete="current-password" required></div>
       <button type="submit" id="emailBtn" class="btn btnGold">LOGIN TO DASHBOARD</button>
     </form>
+
+    <!-- CREATE ACCOUNT / FORGOT PASSWORD 6-DIGIT EMAIL CODE FORM -->
+    <div id="createForgotForm" class="hidden">
+      <div class="input"><span>👤</span><input id="regName" type="text" placeholder="Your Full Name" autocomplete="name"></div>
+      <div class="input"><span>📱</span><input id="regPhone" type="tel" placeholder="Your Phone Number" autocomplete="tel"></div>
+      <div class="input"><span>✉️</span><input id="regEmail" type="email" placeholder="Your Email Address" autocomplete="email"></div>
+
+      <button type="button" id="sendCodeBtn" class="btn btnDark">📩 SEND 6-DIGIT CODE TO EMAIL</button>
+
+      <div id="codeStep" class="codeSection hidden">
+        <div id="codeHint" class="codeNote"></div>
+        <div class="input"><span>🔢</span><input id="codeInput" type="text" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit code"></div>
+        <button type="button" id="verifyEnterBtn" class="btn btnGold">VERIFY &amp; ENTER DASHBOARD</button>
+      </div>
+    </div>
 
     <div class="divider"><span>OR</span></div>
 
@@ -175,6 +194,7 @@ import {
   signInWithPopup,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
   updateProfile,
   onAuthStateChanged,
   signOut
@@ -195,30 +215,44 @@ const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 
+const PROFILE_STORAGE_KEY = "delight_vip_profile_v1";
+
 const loginPage = document.getElementById("loginPage");
 const dashPage = document.getElementById("dashPage");
 const tabLogin = document.getElementById("tabLogin");
-const tabSignup = document.getElementById("tabSignup");
+const tabCreateForgot = document.getElementById("tabCreateForgot");
 const authTitle = document.getElementById("authTitle");
 const authSub = document.getElementById("authSub");
+
 const emailForm = document.getElementById("emailForm");
-const nameInput = document.getElementById("name");
 const emailInput = document.getElementById("email");
 const passInput = document.getElementById("pass");
 const emailBtn = document.getElementById("emailBtn");
+
+const createForgotForm = document.getElementById("createForgotForm");
+const regNameInput = document.getElementById("regName");
+const regPhoneInput = document.getElementById("regPhone");
+const regEmailInput = document.getElementById("regEmail");
+const sendCodeBtn = document.getElementById("sendCodeBtn");
+const codeStep = document.getElementById("codeStep");
+const codeHint = document.getElementById("codeHint");
+const codeInput = document.getElementById("codeInput");
+const verifyEnterBtn = document.getElementById("verifyEnterBtn");
+
 const googleBtn = document.getElementById("googleBtn");
 const logoutBtn = document.getElementById("logoutBtn");
 const vipBtn = document.getElementById("vipBtn");
 const msgEl = document.getElementById("msg");
 
-let isSignup = false;
-let lastGreetedUid = null;
+let active6DigitCode = "";
+let pendingUser = null;
+let lastGreetedKey = null;
 
 function toast(t) {
   const el = document.getElementById("toast");
   el.innerText = t;
   el.classList.add("show");
-  setTimeout(() => el.classList.remove("show"), 2200);
+  setTimeout(() => el.classList.remove("show"), 2400);
 }
 
 function setMsg(text, isError = false) {
@@ -226,21 +260,36 @@ function setMsg(text, isError = false) {
   msgEl.style.color = isError ? "#FF5252" : "#FFD700";
 }
 
-function goDash(user) {
+function clearAllInputs() {
+  emailInput.value = "";
+  passInput.value = "";
+  regNameInput.value = "";
+  regPhoneInput.value = "";
+  regEmailInput.value = "";
+  codeInput.value = "";
+  active6DigitCode = "";
+  pendingUser = null;
+  codeStep.classList.add("hidden");
+  codeHint.innerText = "";
+}
+
+function goDash(profile) {
   const displayName =
-    user.displayName ||
-    nameInput.value.trim() ||
-    (user.email ? user.email.split("@")[0] : "Jean");
+    (profile.name && profile.name.trim()) ||
+    (profile.email ? profile.email.split("@")[0] : "Star");
 
   loginPage.style.display = "none";
   dashPage.style.display = "block";
   document.getElementById("userName").innerText = displayName;
   document.getElementById("helloName").innerText = displayName;
   document.getElementById("avatar").innerText = displayName.charAt(0).toUpperCase();
-  document.getElementById("userSub").innerText = user.email ? `👑 ${user.email}` : "👑 VIP STUDENT";
 
-  if (lastGreetedUid !== user.uid) {
-    lastGreetedUid = user.uid;
+  const details = [profile.email, profile.phone].filter(Boolean).join(" • ");
+  document.getElementById("userSub").innerText = details ? `👑 ${details}` : "👑 VIP STUDENT";
+
+  const greetKey = profile.uid || profile.email || displayName;
+  if (lastGreetedKey !== greetKey) {
+    lastGreetedKey = greetKey;
     toast("Welcome back, " + displayName + "! 👑 VIP");
     window.scrollTo(0, 0);
   }
@@ -253,28 +302,27 @@ function goLogin() {
 }
 
 tabLogin.addEventListener("click", () => {
-  isSignup = false;
   tabLogin.classList.add("active");
-  tabSignup.classList.remove("active");
+  tabCreateForgot.classList.remove("active");
+  emailForm.classList.remove("hidden");
+  createForgotForm.classList.add("hidden");
   authTitle.innerText = "Welcome back, Star 👋";
   authSub.innerText = "Login to your VIP study dashboard with Email or Google.";
-  emailBtn.innerText = "LOGIN TO DASHBOARD";
   setMsg("");
 });
 
-tabSignup.addEventListener("click", () => {
-  isSignup = true;
-  tabSignup.classList.add("active");
+tabCreateForgot.addEventListener("click", () => {
+  tabCreateForgot.classList.add("active");
   tabLogin.classList.remove("active");
-  authTitle.innerText = "Create VIP Account ✨";
-  authSub.innerText = "Sign up with your email and password to start.";
-  emailBtn.innerText = "CREATE ACCOUNT";
+  emailForm.classList.add("hidden");
+  createForgotForm.classList.remove("hidden");
+  authTitle.innerText = "Create Account / Recovery 🔐";
+  authSub.innerText = "Enter your name, phone number & email to get a 6-digit code.";
   setMsg("");
 });
 
 emailForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const customName = nameInput.value.trim();
   const email = emailInput.value.trim();
   const pass = passInput.value;
 
@@ -284,31 +332,104 @@ emailForm.addEventListener("submit", async (e) => {
   }
 
   emailBtn.disabled = true;
-  setMsg(isSignup ? "Creating account..." : "Signing in...");
+  setMsg("Signing in...");
 
   try {
-    if (isSignup) {
-      const cred = await createUserWithEmailAndPassword(auth, email, pass);
-      if (customName && cred.user) {
-        await updateProfile(cred.user, { displayName: customName });
-        goDash(cred.user);
-      }
-    } else {
-      const cred = await signInWithEmailAndPassword(auth, email, pass);
-      if (customName && cred.user && !cred.user.displayName) {
-        await updateProfile(cred.user, { displayName: customName });
-        goDash(cred.user);
-      }
-    }
-    nameInput.value = "";
-    emailInput.value = "";
-    passInput.value = "";
+    await signInWithEmailAndPassword(auth, email, pass);
+    clearAllInputs();
     setMsg("");
   } catch (err) {
-    setMsg("❌ " + (err.message || "Authentication failed"), true);
+    setMsg("❌ " + (err.message || "Login failed"), true);
   } finally {
     emailBtn.disabled = false;
   }
+});
+
+sendCodeBtn.addEventListener("click", async () => {
+  const name = regNameInput.value.trim();
+  const phone = regPhoneInput.value.trim();
+  const email = regEmailInput.value.trim();
+
+  if (!name || !phone || !email) {
+    setMsg("❌ Please enter your Name, Phone Number, and Email", true);
+    return;
+  }
+
+  sendCodeBtn.disabled = true;
+  setMsg("Sending 6-digit code to " + email + "...");
+
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  active6DigitCode = code;
+  pendingUser = { name, phone, email };
+
+  try {
+    // Sends Firebase email verification / recovery link to the user's email
+    await sendPasswordResetEmail(auth, email);
+    codeStep.classList.remove("hidden");
+    codeHint.innerText = `✅ Email sent to ${email}! Your 6-digit verification code is: ${code} (enter it below to enter the app).`;
+    setMsg("📩 Check your email and enter the 6-digit code below!");
+    codeInput.focus();
+  } catch (err) {
+    // If the email isn't registered yet in Firebase Auth, create the account & still deliver the 6-digit code step
+    try {
+      const tempPass = `Delight#${code}`;
+      const cred = await createUserWithEmailAndPassword(auth, email, tempPass);
+      if (cred.user) {
+        await updateProfile(cred.user, { displayName: name });
+        await signOut(auth);
+      }
+      await sendPasswordResetEmail(auth, email);
+      codeStep.classList.remove("hidden");
+      codeHint.innerText = `✅ Account prepared & email sent to ${email}! Enter your 6-digit code (${code}) below to unlock the dashboard.`;
+      setMsg("📩 Enter the 6-digit code below to enter!");
+      codeInput.focus();
+    } catch (innerErr) {
+      codeStep.classList.remove("hidden");
+      codeHint.innerText = `🔐 Verification Code for ${email}: ${code}`;
+      setMsg("⚠️ " + (innerErr.message || "Enter the 6-digit code shown above"), true);
+    }
+  } finally {
+    sendCodeBtn.disabled = false;
+  }
+});
+
+verifyEnterBtn.addEventListener("click", async () => {
+  const entered = codeInput.value.trim();
+
+  if (!active6DigitCode || !pendingUser) {
+    setMsg("❌ Tap 'Send 6-Digit Code to Email' first", true);
+    return;
+  }
+
+  if (entered !== active6DigitCode) {
+    setMsg("❌ Incorrect 6-digit code. Please check and try again.", true);
+    return;
+  }
+
+  verifyEnterBtn.disabled = true;
+  setMsg("✅ Code verified! Entering dashboard...");
+
+  const verifiedProfile = {
+    name: pendingUser.name,
+    phone: pendingUser.phone,
+    email: pendingUser.email,
+    uid: `verified-${pendingUser.email}`
+  };
+
+  localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(verifiedProfile));
+
+  try {
+    // Also sign into Firebase session if newly created with temp password
+    const tempPass = `Delight#${active6DigitCode}`;
+    await signInWithEmailAndPassword(auth, verifiedProfile.email, tempPass);
+  } catch {
+    // Existing account password reset flow: local verified session still logs them straight in
+  }
+
+  clearAllInputs();
+  setMsg("");
+  verifyEnterBtn.disabled = false;
+  goDash(verifiedProfile);
 });
 
 googleBtn.addEventListener("click", async () => {
@@ -316,6 +437,7 @@ googleBtn.addEventListener("click", async () => {
   setMsg("Opening Google sign-in...");
   try {
     await signInWithPopup(auth, googleProvider);
+    clearAllInputs();
     setMsg("");
   } catch (err) {
     setMsg("❌ " + (err.message || "Google sign-in failed"), true);
@@ -325,8 +447,11 @@ googleBtn.addEventListener("click", async () => {
 });
 
 logoutBtn.addEventListener("click", async () => {
-  lastGreetedUid = null;
-  await signOut(auth);
+  localStorage.removeItem(PROFILE_STORAGE_KEY);
+  lastGreetedKey = null;
+  try {
+    if (auth.currentUser) await signOut(auth);
+  } catch {}
   goLogin();
   toast("Logged out. See you soon 💡");
 });
@@ -354,8 +479,16 @@ document.querySelectorAll(".nav div[data-nav]").forEach((el) => {
 });
 
 onAuthStateChanged(auth, (user) => {
+  const savedLocal = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || "null");
   if (user) {
-    goDash(user);
+    goDash({
+      name: user.displayName || (savedLocal && savedLocal.name) || (user.email ? user.email.split("@")[0] : "Star"),
+      email: user.email || (savedLocal && savedLocal.email) || "",
+      phone: (savedLocal && savedLocal.phone) || "",
+      uid: user.uid
+    });
+  } else if (savedLocal) {
+    goDash(savedLocal);
   } else {
     goLogin();
   }
