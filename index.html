@@ -21,20 +21,30 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden}
 .card{background:#1A1D24;border:1px solid #2A2E38;border-radius:20px;padding:20px;margin-top:20px}
 .card h3{font-size:16px}
 .card p{font-size:12px;color:#999;margin:4px 0 14px}
+.modeTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0F1115;padding:4px;border-radius:12px;margin-bottom:12px;border:1px solid #2A2E38}
+.modeTab{border:none;background:transparent;color:#999;padding:8px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer}
+.modeTab.active{background:#252934;color:#FFD700}
 .input{background:#0F1115;border:1px solid #2A2E38;border-radius:12px;display:flex;align-items:center;padding:13px;margin-bottom:10px}
+.input:focus-within{border-color:#FFC107}
 .input span{margin-right:10px}
 .input input{border:none;outline:none;background:transparent;color:white;width:100%;font-size:14px}
 .input input::placeholder{color:#666}
-.btn{width:100%;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:14px;cursor:pointer}
+.btn{width:100%;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 .btnGold{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111}
+.divider{display:flex;align-items:center;text-align:center;margin:14px 0 12px;color:#777;font-size:11px;font-weight:800}
+.divider::before,.divider::after{content:'';flex:1;border-bottom:1px solid #2A2E38}
+.divider span{padding:0 10px}
+.btnGoogle{background:#fff;color:#111}
+.gBadge{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#4285F4,#34A853,#FBBC05,#EA4335);color:#fff;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
 .msg{text-align:center;font-size:12px;margin-top:10px;min-height:16px;font-weight:700}
 #dashPage{display:none;padding:0 0 90px;max-width:480px;margin:0 auto}
 .topBar{display:flex;justify-content:space-between;align-items:center;padding:16px 18px}
-.user{display:flex;align-items:center;gap:10px}
-.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FF8F00);display:flex;align-items:center;justify-content:center;font-size:20px;color:#111;font-weight:900}
-.user b{font-size:15px;display:block}
+.user{display:flex;align-items:center;gap:10px;min-width:0}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FF8F00);display:flex;align-items:center;justify-content:center;font-size:20px;color:#111;font-weight:900;flex-shrink:0}
+.user b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .user small{font-size:11px;color:#FFC107;font-weight:700;letter-spacing:1px}
-.iconBtn{width:40px;height:40px;border-radius:50%;background:#1A1D24;border:1px solid #2A2E38;color:white;font-size:16px;cursor:pointer}
+.iconBtn{width:40px;height:40px;border-radius:50%;background:#1A1D24;border:1px solid #2A2E38;color:white;font-size:16px;cursor:pointer;flex-shrink:0}
 .welcomeCard{margin:6px 16px;background:linear-gradient(135deg,#1E1B08,#2A2305);border:1px solid #FFC10733;border-radius:20px;padding:18px;position:relative;overflow:hidden}
 .welcomeCard::after{content:'💡';position:absolute;right:10px;top:0;font-size:70px;opacity:.15}
 .welcomeCard small{color:#FFC107;letter-spacing:1px;font-size:11px;font-weight:700}
@@ -85,12 +95,28 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden}
   </div>
 
   <div class="card">
-    <h3>Welcome back, Star 👋</h3>
-    <p>Login to your VIP study dashboard. Simple, fast, beautiful.</p>
-    <div class="input"><span>👤</span><input id="name" placeholder="Your Name"></div>
-    <div class="input"><span>✉️</span><input id="email" placeholder="Email or Phone"></div>
-    <div class="input"><span>🔒</span><input id="pass" type="password" placeholder="Password"></div>
-    <button class="btn btnGold" onclick="login()">LOGIN TO DASHBOARD</button>
+    <h3 id="authTitle">Welcome back, Star 👋</h3>
+    <p id="authSub">Login to your VIP study dashboard with Email or Google.</p>
+
+    <div class="modeTabs">
+      <button type="button" id="tabLogin" class="modeTab active">Log In</button>
+      <button type="button" id="tabSignup" class="modeTab">Sign Up</button>
+    </div>
+
+    <form id="emailForm">
+      <div class="input"><span>👤</span><input id="name" type="text" placeholder="Your Name (optional)"></div>
+      <div class="input"><span>✉️</span><input id="email" type="email" placeholder="Email Address" autocomplete="email" required></div>
+      <div class="input"><span>🔒</span><input id="pass" type="password" placeholder="Password (6+ chars)" autocomplete="current-password" required></div>
+      <button type="submit" id="emailBtn" class="btn btnGold">LOGIN TO DASHBOARD</button>
+    </form>
+
+    <div class="divider"><span>OR</span></div>
+
+    <button type="button" id="googleBtn" class="btn btnGoogle">
+      <span class="gBadge">G</span>
+      <span>Continue with Google</span>
+    </button>
+
     <div class="msg" id="msg"></div>
     <p style="text-align:center;font-size:11px;color:#666;margin-top:12px">VIP • No ads • All notes unlocked • 100% Free for you</p>
   </div>
@@ -101,67 +127,239 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden}
   <div class="topBar">
     <div class="user">
       <div class="avatar" id="avatar">J</div>
-      <div><b id="userName">Jean</b><small>👑 VIP STUDENT</small></div>
+      <div><b id="userName">Jean</b><small id="userSub">👑 VIP STUDENT</small></div>
     </div>
-    <button class="iconBtn" onclick="logout()">🚪</button>
+    <button type="button" class="iconBtn" id="logoutBtn" title="Logout">🚪</button>
   </div>
 
   <div class="welcomeCard">
     <small>✨ GOOD MORNING</small>
     <h2>Hello, <span class="gold" id="helloName">Jean</span>!<br>Ready to shine today?</h2>
-    <p>Your brain is ready. You have 3 lessons left today. Let's finish strong.</p>
+    <p id="dashSub">Your brain is ready. You have 3 lessons left today. Let's finish strong.</p>
     <div style="font-size:12px;margin-top:8px;color:#FFC107;font-weight:700">Your Progress: 72% • Keep going! 🔥</div>
     <div class="progress"><i></i></div>
   </div>
 
   <div class="grid">
-    <div class="item" onclick="toast('Opening Pharmacy Notes 💊')"><span>💊</span><b>Pharmacy</b><small>Drugs, doses, easy notes</small><span class="tag">12 LESSONS</span></div>
-    <div class="item" onclick="toast('Opening Anatomy 🧠')"><span>🧠</span><b>Anatomy</b><small>Body in pictures</small><span class="tag">8 LESSONS</span></div>
-    <div class="item" onclick="toast('Opening Nursing 🩺')"><span>🩺</span><b>Nursing</b><small>Care & practice</small><span class="tag">10 LESSONS</span></div>
-    <div class="item" onclick="toast('Opening Quiz 🎯 - You are VIP, all unlocked!')"><span>🎯</span><b>Quiz</b><small>Test yourself</small><span class="tag">VIP FREE</span></div>
+    <div class="item" data-toast="Opening Pharmacy Notes 💊"><span>💊</span><b>Pharmacy</b><small>Drugs, doses, easy notes</small><span class="tag">12 LESSONS</span></div>
+    <div class="item" data-toast="Opening Anatomy 🧠"><span>🧠</span><b>Anatomy</b><small>Body in pictures</small><span class="tag">8 LESSONS</span></div>
+    <div class="item" data-toast="Opening Nursing 🩺"><span>🩺</span><b>Nursing</b><small>Care & practice</small><span class="tag">10 LESSONS</span></div>
+    <div class="item" data-toast="Opening Quiz 🎯 - You are VIP, all unlocked!"><span>🎯</span><b>Quiz</b><small>Test yourself</small><span class="tag">VIP FREE</span></div>
   </div>
 
   <div class="vipBox">
     <div><b>👑 DELIGHT VIP</b><small>All notes • All quizzes • No ads</small></div>
-    <button onclick="toast('You are already VIP! Enjoy 💛')">VIP ACTIVE ✓</button>
+    <button type="button" id="vipBtn">VIP ACTIVE ✓</button>
   </div>
 
   <div class="list">
     <h3>📋 Today - My Tasks</h3>
-    <div class="task" onclick="this.classList.toggle('done')"><input type="checkbox"><div><b>Revise Amikacin Dose Calculation</b><small>Pharmacy • 15 min • 💊</small></div></div>
-    <div class="task" onclick="this.classList.toggle('done')"><input type="checkbox"><div><b>Read Anatomy: Heart & Blood</b><small>Anatomy • 20 min • ❤️</small></div></div>
-    <div class="task" onclick="this.classList.toggle('done')"><input type="checkbox"><div><b>Do 10 Quiz Questions</b><small>Quiz • 10 min • 🎯</small></div></div>
+    <div class="task"><input type="checkbox"><div><b>Revise Amikacin Dose Calculation</b><small>Pharmacy • 15 min • 💊</small></div></div>
+    <div class="task"><input type="checkbox"><div><b>Read Anatomy: Heart & Blood</b><small>Anatomy • 20 min • ❤️</small></div></div>
+    <div class="task"><input type="checkbox"><div><b>Do 10 Quiz Questions</b><small>Quiz • 10 min • 🎯</small></div></div>
   </div>
 
   <div class="nav">
-    <div class="active" onclick="nav(this,'Home')"><span>🏠</span>Home</div>
-    <div onclick="nav(this,'My Notes')"><span>📚</span>Notes</div>
-    <div onclick="nav(this,'Quiz')"><span>🎯</span>Quiz</div>
-    <div onclick="nav(this,'Profile')"><span>👤</span>Profile</div>
+    <div class="active" data-nav="Home"><span>🏠</span>Home</div>
+    <div data-nav="My Notes"><span>📚</span>Notes</div>
+    <div data-nav="Quiz"><span>🎯</span>Quiz</div>
+    <div data-nav="Profile"><span>👤</span>Profile</div>
   </div>
 </div>
 
-<script>
-function toast(t){let el=document.getElementById('toast');el.innerText=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
-function login(){
-  let name=document.getElementById('name').value.trim();
-  let email=document.getElementById('email').value.trim();
-  let pass=document.getElementById('pass').value.trim();
-  if(!name||!email||!pass){document.getElementById('msg').innerText='❌ Fill Name, Email & Password';document.getElementById('msg').style.color='#FF5252';return}
-  localStorage.setItem('delight_vip',JSON.stringify({name,email}));
-  goDash(name);
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCdWYE_9cCzoEhmK4RjHnoccsvXodBq96E",
+  authDomain: "delight-nursing.firebaseapp.com",
+  projectId: "delight-nursing",
+  storageBucket: "delight-nursing.firebasestorage.app",
+  messagingSenderId: "124143872414",
+  appId: "1:124143872414:web:d9d345bea133b20ff4ce8f",
+  measurementId: "G-9DRPWW3HEN"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
+
+const loginPage = document.getElementById("loginPage");
+const dashPage = document.getElementById("dashPage");
+const tabLogin = document.getElementById("tabLogin");
+const tabSignup = document.getElementById("tabSignup");
+const authTitle = document.getElementById("authTitle");
+const authSub = document.getElementById("authSub");
+const emailForm = document.getElementById("emailForm");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const passInput = document.getElementById("pass");
+const emailBtn = document.getElementById("emailBtn");
+const googleBtn = document.getElementById("googleBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+const vipBtn = document.getElementById("vipBtn");
+const msgEl = document.getElementById("msg");
+
+let isSignup = false;
+let lastGreetedUid = null;
+
+function toast(t) {
+  const el = document.getElementById("toast");
+  el.innerText = t;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2200);
 }
-function goDash(name){
-  document.getElementById('loginPage').style.display='none';
-  document.getElementById('dashPage').style.display='block';
-  document.getElementById('userName').innerText=name;
-  document.getElementById('helloName').innerText=name;
-  document.getElementById('avatar').innerText=name.charAt(0).toUpperCase();
-  toast('Welcome back, '+name+'! 👑 VIP'); window.scrollTo(0,0);
+
+function setMsg(text, isError = false) {
+  msgEl.innerText = text;
+  msgEl.style.color = isError ? "#FF5252" : "#FFD700";
 }
-function logout(){localStorage.removeItem('delight_vip');document.getElementById('dashPage').style.display='none';document.getElementById('loginPage').style.display='flex';toast('Logged out. See you soon 💡')}
-function nav(el,name){document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));el.classList.add('active');toast(name+' opened')}
-window.onload=()=>{let u=JSON.parse(localStorage.getItem('delight_vip')||'null');if(u) goDash(u.name)}
+
+function goDash(user) {
+  const displayName =
+    user.displayName ||
+    nameInput.value.trim() ||
+    (user.email ? user.email.split("@")[0] : "Jean");
+
+  loginPage.style.display = "none";
+  dashPage.style.display = "block";
+  document.getElementById("userName").innerText = displayName;
+  document.getElementById("helloName").innerText = displayName;
+  document.getElementById("avatar").innerText = displayName.charAt(0).toUpperCase();
+  document.getElementById("userSub").innerText = user.email ? `👑 ${user.email}` : "👑 VIP STUDENT";
+
+  if (lastGreetedUid !== user.uid) {
+    lastGreetedUid = user.uid;
+    toast("Welcome back, " + displayName + "! 👑 VIP");
+    window.scrollTo(0, 0);
+  }
+}
+
+function goLogin() {
+  dashPage.style.display = "none";
+  loginPage.style.display = "flex";
+  window.scrollTo(0, 0);
+}
+
+tabLogin.addEventListener("click", () => {
+  isSignup = false;
+  tabLogin.classList.add("active");
+  tabSignup.classList.remove("active");
+  authTitle.innerText = "Welcome back, Star 👋";
+  authSub.innerText = "Login to your VIP study dashboard with Email or Google.";
+  emailBtn.innerText = "LOGIN TO DASHBOARD";
+  setMsg("");
+});
+
+tabSignup.addEventListener("click", () => {
+  isSignup = true;
+  tabSignup.classList.add("active");
+  tabLogin.classList.remove("active");
+  authTitle.innerText = "Create VIP Account ✨";
+  authSub.innerText = "Sign up with your email and password to start.";
+  emailBtn.innerText = "CREATE ACCOUNT";
+  setMsg("");
+});
+
+emailForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const customName = nameInput.value.trim();
+  const email = emailInput.value.trim();
+  const pass = passInput.value;
+
+  if (!email || !pass) {
+    setMsg("❌ Fill Email & Password", true);
+    return;
+  }
+
+  emailBtn.disabled = true;
+  setMsg(isSignup ? "Creating account..." : "Signing in...");
+
+  try {
+    if (isSignup) {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      if (customName && cred.user) {
+        await updateProfile(cred.user, { displayName: customName });
+        goDash(cred.user);
+      }
+    } else {
+      const cred = await signInWithEmailAndPassword(auth, email, pass);
+      if (customName && cred.user && !cred.user.displayName) {
+        await updateProfile(cred.user, { displayName: customName });
+        goDash(cred.user);
+      }
+    }
+    nameInput.value = "";
+    emailInput.value = "";
+    passInput.value = "";
+    setMsg("");
+  } catch (err) {
+    setMsg("❌ " + (err.message || "Authentication failed"), true);
+  } finally {
+    emailBtn.disabled = false;
+  }
+});
+
+googleBtn.addEventListener("click", async () => {
+  googleBtn.disabled = true;
+  setMsg("Opening Google sign-in...");
+  try {
+    await signInWithPopup(auth, googleProvider);
+    setMsg("");
+  } catch (err) {
+    setMsg("❌ " + (err.message || "Google sign-in failed"), true);
+  } finally {
+    googleBtn.disabled = false;
+  }
+});
+
+logoutBtn.addEventListener("click", async () => {
+  lastGreetedUid = null;
+  await signOut(auth);
+  goLogin();
+  toast("Logged out. See you soon 💡");
+});
+
+vipBtn.addEventListener("click", () => toast("You are already VIP! Enjoy 💛"));
+
+document.querySelectorAll(".item[data-toast]").forEach((el) => {
+  el.addEventListener("click", () => toast(el.dataset.toast));
+});
+
+document.querySelectorAll(".task").forEach((task) => {
+  const cb = task.querySelector("input[type='checkbox']");
+  task.addEventListener("click", (e) => {
+    if (e.target !== cb) cb.checked = !cb.checked;
+    task.classList.toggle("done", cb.checked);
+  });
+});
+
+document.querySelectorAll(".nav div[data-nav]").forEach((el) => {
+  el.addEventListener("click", () => {
+    document.querySelectorAll(".nav div").forEach((d) => d.classList.remove("active"));
+    el.classList.add("active");
+    toast(el.dataset.nav + " opened");
+  });
+});
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    goDash(user);
+  } else {
+    goLogin();
+  }
+});
 </script>
 </body>
 </html>
