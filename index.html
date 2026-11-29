@@ -1,429 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>DELIGHT 💡 — Nursing & Biomedical Hub</title>
-  <link rel="icon" href="1000401793_2.png" />
-  <link rel="stylesheet" href="style.css?v=9" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DELIGHT • VIP Dashboard</title>
+<link rel="icon" href="1000402302.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden}
+.gold{background:linear-gradient(90deg,#FFD700,#FFB300,#FF8F00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+#loginPage{padding:24px 20px;max-width:420px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.logo{text-align:center}
+.logoCircle{width:96px;height:96px;border-radius:50%;margin:0 auto;padding:4px;background:linear-gradient(135deg,#FFD700,#FF8F00);box-shadow:0 0 35px rgba(255,193,7,.6);animation:float 3s ease-in-out infinite;display:flex;align-items:center;justify-content:center}
+.logoCircle img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#000}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.logo h1{font-size:32px;letter-spacing:2px;margin-top:10px}
+.logo h1 span{color:#FFC107}
+.logo p{font-size:12px;color:#aaa;letter-spacing:1px;margin-top:4px}
+.vipBadge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;margin-top:12px;box-shadow:0 6px 18px rgba(255,193,7,.4)}
+.card{background:#1A1D24;border:1px solid #2A2E38;border-radius:20px;padding:20px;margin-top:20px}
+.card h3{font-size:16px}
+.card p{font-size:12px;color:#999;margin:4px 0 14px}
+.input{background:#0F1115;border:1px solid #2A2E38;border-radius:12px;display:flex;align-items:center;padding:13px;margin-bottom:10px}
+.input span{margin-right:10px}
+.input input{border:none;outline:none;background:transparent;color:white;width:100%;font-size:14px}
+.input input::placeholder{color:#666}
+.btn{width:100%;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:14px;cursor:pointer}
+.btnGold{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111}
+.msg{text-align:center;font-size:12px;margin-top:10px;min-height:16px;font-weight:700}
+#dashPage{display:none;padding:0 0 90px;max-width:480px;margin:0 auto}
+.topBar{display:flex;justify-content:space-between;align-items:center;padding:16px 18px}
+.user{display:flex;align-items:center;gap:10px}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FF8F00);display:flex;align-items:center;justify-content:center;font-size:20px;color:#111;font-weight:900}
+.user b{font-size:15px;display:block}
+.user small{font-size:11px;color:#FFC107;font-weight:700;letter-spacing:1px}
+.iconBtn{width:40px;height:40px;border-radius:50%;background:#1A1D24;border:1px solid #2A2E38;color:white;font-size:16px;cursor:pointer}
+.welcomeCard{margin:6px 16px;background:linear-gradient(135deg,#1E1B08,#2A2305);border:1px solid #FFC10733;border-radius:20px;padding:18px;position:relative;overflow:hidden}
+.welcomeCard::after{content:'💡';position:absolute;right:10px;top:0;font-size:70px;opacity:.15}
+.welcomeCard small{color:#FFC107;letter-spacing:1px;font-size:11px;font-weight:700}
+.welcomeCard h2{font-size:22px;line-height:1.2;margin:6px 0}
+.welcomeCard p{font-size:12px;color:#BBB;line-height:1.5}
+.progress{height:8px;background:#333;border-radius:20px;margin-top:12px;overflow:hidden}
+.progress i{display:block;height:100%;width:72%;background:linear-gradient(90deg,#FFD700,#FF8F00);border-radius:20px;animation:grow 1.5s ease}
+@keyframes grow{from{width:0}to{width:72%}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+.item{background:#1A1D24;border:1px solid #2A2E38;border-radius:18px;padding:16px;cursor:pointer;transition:.2s}
+.item:active{transform:scale(.95)}
+.item span{font-size:28px}
+.item b{display:block;margin-top:8px;font-size:14px}
+.item small{font-size:11px;color:#888;line-height:1.4;display:block}
+.item .tag{font-size:10px;background:#FFC10722;color:#FFC107;padding:3px 8px;border-radius:20px;display:inline-block;margin-top:6px}
+.vipBox{margin:0 16px;background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.vipBox b{font-size:15px}
+.vipBox small{font-size:11px;display:block}
+.vipBox button{background:#111;color:#FFD700;border:none;padding:10px 16px;border-radius:20px;font-weight:900;cursor:pointer;font-size:12px}
+.list{padding:0 16px;margin-top:16px}
+.list h3{font-size:14px;margin-bottom:10px}
+.task{background:#1A1D24;border:1px solid #2A2E38;border-radius:14px;padding:13px;display:flex;gap:10px;align-items:center;margin-bottom:8px;cursor:pointer}
+.task input{width:18px;height:18px;accent-color:#FFC107}
+.task b{font-size:13px}
+.task small{font-size:11px;color:#888;display:block}
+.task.done{opacity:.5}
+.task.done b{text-decoration:line-through}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#14161C;border-top:1px solid #2A2E38;display:flex;justify-content:space-around;padding:12px 0;z-index:10}
+.nav div{text-align:center;font-size:11px;color:#888;cursor:pointer}
+.nav div.active{color:#FFC107}
+.nav div span{font-size:20px;display:block}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-80px);background:#FFD700;color:#111;padding:11px 18px;border-radius:30px;font-weight:800;font-size:13px;transition:.4s;z-index:100}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
 </head>
 <body>
-  <div class="bg"></div>
-  <div class="wave"></div>
-  <div class="wave wave2"></div>
-  <div class="toast" id="toast">Welcome to DELIGHT! 💡</div>
+<div class="toast" id="toast">Welcome to DELIGHT VIP 💡</div>
 
-  <!-- INTRO & LOGIN VIEW -->
-  <div id="introPage">
-    <header class="top">
-      <div class="brand">
-        <img src="1000401793_2.png" alt="Delight Logo" onerror="this.style.display='none'" />
-        DELIGHT<span>.</span>
-      </div>
-      <div class="live">● LIVE</div>
-    </header>
-
-    <section class="hero">
-      <div class="bigBulb" onclick="bulbBoom(this)">
-        <div class="ring"></div>
-        <div class="ring ring2"></div>
-        <img src="1000401793_2.png" alt="Delight Logo" />
-      </div>
-      <div class="hearts">❤️ ✨ 💡 ✨ ❤️</div>
-      <h1>
-        <span class="letter">D</span><span class="letter">E</span><span class="letter">L</span><span class="letter">I</span><span class="letter">G</span><span class="letter">H</span><span class="letter">T</span><br />
-        <span class="gradText">LEARN HAPPY!</span>
-      </h1>
-      <div class="type" id="typeText"></div>
-      <p class="sub">
-        Your warm study home for Nursing, Biomedical Sciences, Pharmacology & Clinical Care. Tap, swipe, drag — learning is now fun, not stress.
-      </p>
-      <div class="badges">
-        <div class="badge">🩺 Nursing & Bio</div>
-        <div class="badge">💊 Drug Cards</div>
-        <div class="badge">🧠 NCLEX Quiz</div>
-      </div>
-    </section>
-
-    <!-- SWIPE CAROUSEL -->
-    <div class="swipeBox" id="swipeWrap">
-      <div class="swipe" id="swipe">
-        <div class="slide">
-          <div class="big">🩺</div>
-          <div>
-            <b>Nursing & Biomedical Hub</b>
-            <p>Anatomy, physiology, pathophysiology, and SBAR made clear.</p>
-          </div>
-        </div>
-        <div class="slide">
-          <div class="big">💊</div>
-          <div>
-            <b>Pharmacology Made Easy</b>
-            <p>Mechanisms, side effects, nursing assessments, and drug cards.</p>
-          </div>
-        </div>
-        <div class="slide">
-          <div class="big">🧠</div>
-          <div>
-            <b>Interactive AI Tutor</b>
-            <p>Ask Delight AI anytime for step-by-step explanations and drills.</p>
-          </div>
-        </div>
-        <div class="slide">
-          <div class="big">⭐</div>
-          <div>
-            <b>You Are The Star</b>
-            <p>Build your clinical confidence one lecture at a time!</p>
-          </div>
-        </div>
-      </div>
+<!-- LOGIN -->
+<div id="loginPage">
+  <div class="logo">
+    <div class="logoCircle">
+      <img src="1000402302.png" alt="DELIGHT Logo">
     </div>
-    <div class="dots" id="dots"></div>
-
-    <!-- LOGIN & SSO CARD -->
-    <section class="login">
-      <h3>👋 Welcome Back, Star!</h3>
-      <p>Sign in with Email & Password, SSO, or continue as Guest</p>
-
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab active" id="tabSignIn">Log In</button>
-        <button type="button" class="auth-tab" id="tabSignUp">Sign Up</button>
-      </div>
-
-      <form id="emailAuthForm">
-        <div class="field">
-          <span>✉️</span>
-          <input id="authEmail" type="email" placeholder="Email address" autocomplete="email" required />
-        </div>
-        <div class="field">
-          <span>🔒</span>
-          <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password" required />
-        </div>
-        <div class="field">
-          <span>🎓</span>
-          <input id="loginSchool" type="text" placeholder="School / Class — e.g. RNUS 3111 (optional)" />
-        </div>
-
-        <button type="submit" id="emailSubmitBtn" class="btnMain">✨ Log In to Delight →</button>
-      </form>
-
-      <button type="button" id="forgotPasswordBtn" class="forgot-link">
-        Forgot Password? Tap to receive a reset link &amp; code
-      </button>
-
-      <!-- FORGOT PASSWORD: RESET LINK + 6-DIGIT CODE PANEL -->
-      <div id="forgotPanel" class="forgot-panel hidden">
-        <h4>🔑 Reset Link &amp; Recovery Code</h4>
-        <p class="forgot-desc">
-          Enter your email above (or below) to send a Firebase reset link and generate a 6-digit code. Entering the matching code clears the fields and signs you in.
-        </p>
-        <div class="field">
-          <span>✉️</span>
-          <input id="resetEmailInput" type="email" placeholder="Account email for reset link" />
-        </div>
-        <button type="button" id="sendResetBtn" class="btnSecondarySmall">Send Reset Link &amp; Code</button>
-        <div id="codeHintBox" class="code-hint hidden"></div>
-        <div class="field" style="margin-top: 10px;">
-          <span>🔢</span>
-          <input id="resetCodeInput" type="text" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit code" />
-        </div>
-        <button type="button" id="verifyCodeBtn" class="btnMainSmall">Verify Code &amp; Sign In</button>
-      </div>
-
-      <div class="divider"><span>OR SINGLE SIGN-ON (SSO)</span></div>
-
-      <div class="sso-stack">
-        <button type="button" id="googleSignInBtn" class="btnSSO">
-          <span class="g-badge">G</span>
-          <span>Continue with Google</span>
-        </button>
-
-        <button type="button" id="appleSignInBtn" class="btnSSO">
-          <span></span>
-          <span>Continue with Apple</span>
-        </button>
-
-        <button type="button" id="institutionSignInBtn" class="btnSSO">
-          <span>🏛️</span>
-          <span>Sign in with Institution</span>
-        </button>
-      </div>
-
-      <!-- INSTITUTION SSO DRAWER/BOX -->
-      <div id="institutionPanel" class="forgot-panel hidden">
-        <h4>🏛️ Institution / School SSO</h4>
-        <div class="field">
-          <span>🎓</span>
-          <input id="institutionNameInput" type="text" placeholder="Institution or school email (e.g. student@school.edu)" />
-        </div>
-        <button type="button" id="institutionContinueBtn" class="btnMainSmall">Continue with Institution</button>
-      </div>
-
-      <button type="button" id="guestSignInBtn" class="btnGuest">Continue as Guest 👁️</button>
-
-      <div class="login-msg" id="loginMsg"></div>
-      <div class="emojiRow">💡 📚 🧠 💊 🎓 ✨</div>
-      <p class="hint-note">👆 Tap the bulb, swipe cards, or double-tap anywhere!</p>
-    </section>
+    <h1>DELIGHT<span>.</span></h1>
+    <p>LEARN WITH JOY • STUDY WITH LIGHT</p>
+    <div class="vipBadge">👑 VIP MEMBER ACCESS</div>
   </div>
 
-  <!-- MAIN HUB VIEW -->
-  <div id="hubPage" style="display: none;">
-    <header class="navbar">
-      <div class="brand">
-        <img src="1000401793_2.png" alt="Delight" onerror="this.style.display='none'" />
-        <div>
-          <span class="brand-name">Delight</span>
-          <span class="brand-tag" id="studentBadge">Nursing & Biomedical Hub</span>
-        </div>
-      </div>
-      <div class="nav-actions">
-        <button type="button" class="nav-pill-btn" id="openAiHeroBtn" data-prompt="Let's review a nursing or biomedical topic today—where should we start?">
-          🤖 Ask AI
-        </button>
-        <button type="button" id="logoutBtn" class="nav-logout-btn">Logout</button>
-      </div>
-    </header>
+  <div class="card">
+    <h3>Welcome back, Star 👋</h3>
+    <p>Login to your VIP study dashboard. Simple, fast, beautiful.</p>
+    <div class="input"><span>👤</span><input id="name" placeholder="Your Name"></div>
+    <div class="input"><span>✉️</span><input id="email" placeholder="Email or Phone"></div>
+    <div class="input"><span>🔒</span><input id="pass" type="password" placeholder="Password"></div>
+    <button class="btn btnGold" onclick="login()">LOGIN TO DASHBOARD</button>
+    <div class="msg" id="msg"></div>
+    <p style="text-align:center;font-size:11px;color:#666;margin-top:12px">VIP • No ads • All notes unlocked • 100% Free for you</p>
+  </div>
+</div>
 
-    <main class="container">
-      <section class="hero-card">
-        <span class="hero-badge" id="welcomeChip">● Active Study Session</span>
-        <h2 id="welcomeTitle">Welcome back, Star! 🎉</h2>
-        <p id="welcomeSub">
-          Review core nursing and biomedical concepts, test yourself with NCLEX-style prompts, or tap the floating AI bubble anytime.
-        </p>
-      </section>
-
-      <section>
-        <div class="section-header">
-          <h3>Core Nursing Modules</h3>
-          <span class="pill-count">4 Starter Tracks</span>
-        </div>
-
-        <div class="module-grid">
-          <article class="module-card accent-blue">
-            <div class="module-icon">🫀</div>
-            <h4>Anatomy &amp; Physiology</h4>
-            <p>Cardiovascular, renal, respiratory, and neuro-cellular mechanisms made clear.</p>
-            <button type="button" class="module-ask-btn" data-prompt="Explain cardiac output regulation and renal fluid balance clearly for nursing study.">
-              Discuss with AI →
-            </button>
-          </article>
-
-          <article class="module-card accent-emerald">
-            <div class="module-icon">💊</div>
-            <h4>Pharmacology</h4>
-            <p>Drug classes, mechanisms of action, side effects, and nursing considerations.</p>
-            <button type="button" class="module-ask-btn" data-prompt="Give me a high-yield pharmacology breakdown of loop diuretics vs. thiazides and key nursing assessments.">
-              Discuss with AI →
-            </button>
-          </article>
-
-          <article class="module-card accent-amber">
-            <div class="module-icon">🩺</div>
-            <h4>Pathophysiology</h4>
-            <p>How disease processes alter homeostasis, labs, and clinical signs.</p>
-            <button type="button" class="module-ask-btn" data-prompt="Walk through the pathophysiology of hypovolemic vs. cardiogenic shock and early clinical signs.">
-              Discuss with AI →
-            </button>
-          </article>
-
-          <article class="module-card accent-cyan">
-            <div class="module-icon">📋</div>
-            <h4>Clinical &amp; SBAR</h4>
-            <p>Structured clinical handoffs, prioritization, and patient safety.</p>
-            <button type="button" class="module-ask-btn" data-prompt="Show me how to organize a clear SBAR report for a patient developing acute shortness of breath.">
-              Discuss with AI →
-            </button>
-          </article>
-        </div>
-      </section>
-
-      <div class="quote">
-        🌟 <b>Today's Delight:</b><br />
-        “You don't have to be perfect to learn. You just have to start. And you already started!”
-      </div>
-    </main>
+<!-- DASHBOARD -->
+<div id="dashPage">
+  <div class="topBar">
+    <div class="user">
+      <div class="avatar" id="avatar">J</div>
+      <div><b id="userName">Jean</b><small>👑 VIP STUDENT</small></div>
+    </div>
+    <button class="iconBtn" onclick="logout()">🚪</button>
   </div>
 
-  <!-- FLOATING EDGE-SNAPPING AI BUBBLE -->
-  <button type="button" id="aiFloatingBubble" class="ai-bubble" aria-label="Open Delight AI">
-    <span class="bubble-face">😊✨</span>
-  </button>
+  <div class="welcomeCard">
+    <small>✨ GOOD MORNING</small>
+    <h2>Hello, <span class="gold" id="helloName">Jean</span>!<br>Ready to shine today?</h2>
+    <p>Your brain is ready. You have 3 lessons left today. Let's finish strong.</p>
+    <div style="font-size:12px;margin-top:8px;color:#FFC107;font-weight:700">Your Progress: 72% • Keep going! 🔥</div>
+    <div class="progress"><i></i></div>
+  </div>
 
-  <!-- BACKDROP & AI DRAWER -->
-  <div id="aiBackdrop" class="ai-backdrop hidden"></div>
-  <aside id="aiDrawer" class="ai-drawer hidden" aria-label="Delight AI Chat">
-    <div class="ai-drawer-header">
-      <div class="ai-title-wrap">
-        <span id="aiStatusDot" class="status-dot"></span>
-        <div>
-          <h3>Delight AI</h3>
-          <small id="aiStatusText">Ready • Firebase AI</small>
-        </div>
-      </div>
-      <div class="ai-header-actions">
-        <button type="button" id="clearChatBtn" class="icon-btn" title="Clear chat">↺</button>
-        <button type="button" id="closeAiBtn" class="icon-btn" title="Close">✕</button>
-      </div>
-    </div>
+  <div class="grid">
+    <div class="item" onclick="toast('Opening Pharmacy Notes 💊')"><span>💊</span><b>Pharmacy</b><small>Drugs, doses, easy notes</small><span class="tag">12 LESSONS</span></div>
+    <div class="item" onclick="toast('Opening Anatomy 🧠')"><span>🧠</span><b>Anatomy</b><small>Body in pictures</small><span class="tag">8 LESSONS</span></div>
+    <div class="item" onclick="toast('Opening Nursing 🩺')"><span>🩺</span><b>Nursing</b><small>Care & practice</small><span class="tag">10 LESSONS</span></div>
+    <div class="item" onclick="toast('Opening Quiz 🎯 - You are VIP, all unlocked!')"><span>🎯</span><b>Quiz</b><small>Test yourself</small><span class="tag">VIP FREE</span></div>
+  </div>
 
-    <div id="aiChatBody" class="ai-chat-body">
-      <div id="promptSuggestions" class="ai-welcome">
-        <p class="welcome-heading">What are we studying today?</p>
-        <p class="welcome-sub">Ask any nursing, anatomy, pharmacology, or clinical question—or tap a starter prompt below.</p>
-        <div class="prompt-list" style="margin-top: 0.75rem;">
-          <button type="button" class="prompt-pill" data-prompt="Explain RAAS (Renin-Angiotensin-Aldosterone System) step by step for nursing students.">
-            <span class="pill-ico">🫀</span> Explain RAAS step by step
-          </button>
-          <button type="button" class="prompt-pill" data-prompt="Compare ACE inhibitors and ARBs: mechanism, side effects, and nursing precautions.">
-            <span class="pill-ico">💊</span> ACE inhibitors vs. ARBs
-          </button>
-          <button type="button" class="prompt-pill" data-prompt="Give me a quick NCLEX-style practice question on electrolyte imbalances.">
-            <span class="pill-ico">⚡</span> NCLEX electrolyte practice
-          </button>
-        </div>
-      </div>
-    </div>
+  <div class="vipBox">
+    <div><b>👑 DELIGHT VIP</b><small>All notes • All quizzes • No ads</small></div>
+    <button onclick="toast('You are already VIP! Enjoy 💛')">VIP ACTIVE ✓</button>
+  </div>
 
-    <div class="ai-mode-bar">
-      <button type="button" class="mode-chip active" data-mode="explain">💡 Explain</button>
-      <button type="button" class="mode-chip" data-mode="pharm">💊 Drug Card</button>
-      <button type="button" class="mode-chip" data-mode="quiz">⚡ Quick Quiz</button>
-    </div>
+  <div class="list">
+    <h3>📋 Today - My Tasks</h3>
+    <div class="task" onclick="this.classList.toggle('done')"><input type="checkbox"><div><b>Revise Amikacin Dose Calculation</b><small>Pharmacy • 15 min • 💊</small></div></div>
+    <div class="task" onclick="this.classList.toggle('done')"><input type="checkbox"><div><b>Read Anatomy: Heart & Blood</b><small>Anatomy • 20 min • ❤️</small></div></div>
+    <div class="task" onclick="this.classList.toggle('done')"><input type="checkbox"><div><b>Do 10 Quiz Questions</b><small>Quiz • 10 min • 🎯</small></div></div>
+  </div>
 
-    <form id="aiForm" class="ai-input-bar">
-      <input id="aiInput" type="text" placeholder="Ask Delight AI anything about nursing..." autocomplete="off" />
-      <button type="submit" id="sendBtn" class="send-btn" aria-label="Send">➤</button>
-    </form>
-  </aside>
+  <div class="nav">
+    <div class="active" onclick="nav(this,'Home')"><span>🏠</span>Home</div>
+    <div onclick="nav(this,'My Notes')"><span>📚</span>Notes</div>
+    <div onclick="nav(this,'Quiz')"><span>🎯</span>Quiz</div>
+    <div onclick="nav(this,'Profile')"><span>👤</span>Profile</div>
+  </div>
+</div>
 
-  <script>
-    (function initTypewriter() {
-      const texts = [
-        "💡 Welcome to DELIGHT...",
-        "🩺 Nursing & Biomedical study made joyful...",
-        "✨ Your light is brighter than you think...",
-        "💊 Pharmacology, anatomy & clinical care...",
-        "🎓 Let's study smart together today!"
-      ];
-      let ti = 0, ci = 0, del = false;
-      const el = document.getElementById("typeText");
-      function tick() {
-        if (!el) return;
-        const current = texts[ti];
-        el.innerHTML = current.substring(0, ci) + "<b>|</b>";
-        if (!del) {
-          ci++;
-          if (ci > current.length) {
-            del = true;
-            setTimeout(tick, 1300);
-            return;
-          }
-        } else {
-          ci--;
-          if (ci === 0) {
-            del = false;
-            ti = (ti + 1) % texts.length;
-          }
-        }
-        setTimeout(tick, del ? 25 : 50);
-      }
-      tick();
-    })();
-
-    window.showToast = function showToast(msg) {
-      const el = document.getElementById("toast");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2200);
-    };
-
-    window.confettiRain = function confettiRain() {
-      const colors = ["#FFC107", "#FF006E", "#8338EC", "#3A86FF", "#06D6A0", "#FF6B00"];
-      for (let i = 0; i < 70; i++) {
-        const c = document.createElement("div");
-        c.className = "confetti";
-        c.style.left = Math.random() * 100 + "vw";
-        c.style.background = colors[Math.floor(Math.random() * colors.length)];
-        c.style.animationDuration = (Math.random() * 1 + 1) + "s";
-        c.style.borderRadius = Math.random() > 0.5 ? "50%" : "0";
-        document.body.appendChild(c);
-        setTimeout(() => c.remove(), 2200);
-      }
-    };
-
-    window.bulbBoom = function bulbBoom(el) {
-      window.confettiRain();
-      el.style.transform = "scale(1.25) rotate(360deg)";
-      setTimeout(() => { el.style.transform = ""; }, 600);
-      window.showToast("💡 BOOM! Your idea lit up!");
-      if (navigator.vibrate) navigator.vibrate(80);
-    };
-
-    (function initCarousel() {
-      let cur = 0, startX = 0;
-      const swipe = document.getElementById("swipe");
-      const wrap = document.getElementById("swipeWrap");
-      const dots = document.getElementById("dots");
-      if (!swipe || !wrap || !dots) return;
-
-      for (let i = 0; i < 4; i++) {
-        const d = document.createElement("div");
-        d.className = "dot" + (i === 0 ? " active" : "");
-        dots.appendChild(d);
-      }
-
-      function updateSlide() {
-        swipe.style.transform = `translateX(-${cur * 100}%)`;
-        dots.querySelectorAll(".dot").forEach((d, idx) => {
-          d.className = "dot" + (idx === cur ? " active" : "");
-        });
-      }
-
-      wrap.addEventListener("touchstart", (e) => {
-        startX = e.touches[0].clientX;
-      }, { passive: true });
-
-      wrap.addEventListener("touchend", (e) => {
-        const endX = e.changedTouches[0].clientX;
-        if (startX - endX > 50) cur = Math.min(3, cur + 1);
-        if (endX - startX > 50) cur = Math.max(0, cur - 1);
-        updateSlide();
-        if (cur === 3) window.confettiRain();
-      }, { passive: true });
-
-      setInterval(() => {
-        cur = (cur + 1) % 4;
-        updateSlide();
-      }, 4200);
-    })();
-
-    (function initTouchMagic() {
-      const colors = ["#FFC107", "#FF006E", "#3A86FF", "#06D6A0"];
-      document.addEventListener("touchmove", (e) => {
-        const t = document.createElement("div");
-        t.className = "trail";
-        t.style.left = e.touches[0].clientX + "px";
-        t.style.top = e.touches[0].clientY + "px";
-        t.style.background = colors[Math.floor(Math.random() * colors.length)];
-        document.body.appendChild(t);
-        setTimeout(() => t.remove(), 700);
-      }, { passive: true });
-
-      let lastTap = 0;
-      document.addEventListener("touchend", () => {
-        const now = Date.now();
-        if (now - lastTap < 300) {
-          window.confettiRain();
-          window.showToast("Double Tap! ❤️❤️❤️");
-        }
-        lastTap = now;
-      }, { passive: true });
-    })();
-  </script>
-
-  <script type="module" src="app.js?v=9"></script>
+<script>
+function toast(t){let el=document.getElementById('toast');el.innerText=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+function login(){
+  let name=document.getElementById('name').value.trim();
+  let email=document.getElementById('email').value.trim();
+  let pass=document.getElementById('pass').value.trim();
+  if(!name||!email||!pass){document.getElementById('msg').innerText='❌ Fill Name, Email & Password';document.getElementById('msg').style.color='#FF5252';return}
+  localStorage.setItem('delight_vip',JSON.stringify({name,email}));
+  goDash(name);
+}
+function goDash(name){
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('dashPage').style.display='block';
+  document.getElementById('userName').innerText=name;
+  document.getElementById('helloName').innerText=name;
+  document.getElementById('avatar').innerText=name.charAt(0).toUpperCase();
+  toast('Welcome back, '+name+'! 👑 VIP'); window.scrollTo(0,0);
+}
+function logout(){localStorage.removeItem('delight_vip');document.getElementById('dashPage').style.display='none';document.getElementById('loginPage').style.display='flex';toast('Logged out. See you soon 💡')}
+function nav(el,name){document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));el.classList.add('active');toast(name+' opened')}
+window.onload=()=>{let u=JSON.parse(localStorage.getItem('delight_vip')||'null');if(u) goDash(u.name)}
+</script>
 </body>
 </html>
