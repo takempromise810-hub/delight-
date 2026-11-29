@@ -654,8 +654,6 @@ const VISITOR_ID_KEY = "delight_visitor_id_v1";
 
 const app = initializeApp(firebaseConfig);
 
-// App Check setup (uncomment debug token line for local/staging testing if needed)
-// self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
 if (RECAPTCHA_ENTERPRISE_SITE_KEY && !RECAPTCHA_ENTERPRISE_SITE_KEY.startsWith("YOUR_")) {
   try {
     initializeAppCheck(app, {
@@ -673,16 +671,16 @@ const ai = getAI(app, { backend: new GoogleAIBackend() });
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 
-// DELIGHT'S AI STREAMING CHAT WITH TIMESTAMPS
-const MODEL_CANDIDATES = ["gemini-3.8-flash", "gemini-2.5-flash"];
+// DELIGHT'S AI STREAMING CHAT WITH AUTO-FALLBACK & TIMESTAMPS
+const MODEL_CANDIDATES = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
 const MODE_PROMPTS = {
   teacher: "You are Delight's AI in Teacher mode. Explain pharmacy, anatomy, nursing, and study topics clearly, calmly, and accurately for a student.",
   learner: "You are Delight's AI in Learner mode. Study alongside the student, ask 1-2 short check-for-understanding questions, and reinforce recall.",
   helper: "You are Delight's AI in Homework Helper mode. Break questions and calculations down step by step with clear units."
 };
 
-let chatSession = null;
-let activeMode = null;
+let chatHistory = [];
+let activeMode = "teacher";
 
 function formatSentDate(dateObj = new Date()) {
   return dateObj.toLocaleString([], {
@@ -730,23 +728,13 @@ if (chatBoxInit && chatBoxInit.children.length === 0) {
   );
 }
 
-async function getStreamChat(mode) {
-  if (chatSession && activeMode === mode) return chatSession;
-  const systemInstruction = MODE_PROMPTS[mode] || MODE_PROMPTS.teacher;
-  for (const modelName of MODEL_CANDIDATES) {
-    try {
-      const model = getGenerativeModel(ai, {
-        model: modelName,
-        systemInstruction
-      });
-      chatSession = model.startChat();
-      activeMode = mode;
-      return chatSession;
-    } catch (err) {
-      console.warn("Model fallback:", modelName, err);
-    }
-  }
-  throw new Error("Could not initialize Gemini model.");
+function withTimeout(promise, ms = 20000) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("Request timed out (20s). Check internet or reCAPTCHA allowed domain.")), ms)
+    )
+  ]);
 }
 
 window.sendAI = async function () {
@@ -754,36 +742,57 @@ window.sendAI = async function () {
   const promptText = inputEl.value.trim();
   if (!promptText) return;
 
+  const mode = window.currentAiMode || "teacher";
+  if (mode !== activeMode) {
+    chatHistory = [];
+    activeMode = mode;
+  }
+
   appendChatMessage("user", escapeAndFormat(promptText), new Date());
   inputEl.value = "";
 
   const botMsg = appendChatMessage("bot", "⏳ Delight's AI is typing...", new Date());
+  let lastError = null;
 
-  try {
-    const mode = window.currentAiMode || "teacher";
-    const chat = await getStreamChat(mode);
-    const streamResult = await chat.sendMessageStream(promptText);
+  for (const modelName of MODEL_CANDIDATES) {
+    try {
+      const model = getGenerativeModel(ai, {
+        model: modelName,
+        systemInstruction: MODE_PROMPTS[mode] || MODE_PROMPTS.teacher
+      });
+      const chat = model.startChat({ history: chatHistory });
+      const streamResult = await withTimeout(chat.sendMessageStream(promptText), 20000);
 
-    let fullText = "";
-    for await (const chunk of streamResult.stream) {
-      const part = chunk.text();
-      if (part) {
-        fullText += part;
-        botMsg.contentDiv.innerHTML = escapeAndFormat(fullText);
-        document.getElementById("chatBox").scrollTop = document.getElementById("chatBox").scrollHeight;
+      let fullText = "";
+      for await (const chunk of streamResult.stream) {
+        const part = chunk.text();
+        if (part) {
+          fullText += part;
+          botMsg.contentDiv.innerHTML = escapeAndFormat(fullText);
+          document.getElementById("chatBox").scrollTop = document.getElementById("chatBox").scrollHeight;
+        }
       }
-    }
 
-    if (!fullText) {
-      const finalRes = await streamResult.response;
-      botMsg.contentDiv.innerHTML = escapeAndFormat(finalRes.text() || "No reply returned.");
+      if (!fullText) {
+        const finalRes = await streamResult.response;
+        fullText = finalRes.text() || "No reply returned.";
+        botMsg.contentDiv.innerHTML = escapeAndFormat(fullText);
+      }
+
+      chatHistory.push({ role: "user", parts: [{ text: promptText }] });
+      chatHistory.push({ role: "model", parts: [{ text: fullText }] });
+      botMsg.metaDiv.innerText = formatSentDate(new Date());
+      return;
+    } catch (err) {
+      console.warn(`Model ${modelName} failed:`, err);
+      lastError = err;
     }
-    botMsg.metaDiv.innerText = formatSentDate(new Date());
-  } catch (err) {
-    console.error("Delight's AI error:", err);
-    botMsg.contentDiv.innerHTML = `⚠️ <b>Delight's AI error:</b> ${escapeAndFormat(err.message || "Check Firebase AI Logic & App Check in Firebase Console.")}`;
-    botMsg.metaDiv.innerText = formatSentDate(new Date());
   }
+
+  botMsg.contentDiv.innerHTML = `⚠️ <b>Delight's AI error:</b> ${escapeAndFormat(
+    (lastError && lastError.message) || "Could not reach Gemini. Verify Firebase AI Logic & App Check."
+  )}`;
+  botMsg.metaDiv.innerText = formatSentDate(new Date());
 };
 
 // AUTH, VISITOR TRACKING & ADMIN TIER GRADUATION
