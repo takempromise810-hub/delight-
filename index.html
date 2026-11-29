@@ -2,41 +2,49 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DELIGHT • VIP &amp; Premium Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>DELIGHT • Study Companion</title>
 <link rel="icon" href="20261129_131632.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden}
+body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bottom:92px}
 .gold{background:linear-gradient(90deg,#FFD700,#FFB300,#FF8F00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hidden{display:none !important}
+
+/* SPARKS */
+.spark{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;animation:sparkFly .8s ease-out forwards}
+@keyframes sparkFly{0%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0) rotate(180deg);opacity:0}}
+.sparkStar{position:fixed;pointer-events:none;z-index:9999;font-size:14px;animation:starFly 1s ease-out forwards}
+@keyframes starFly{0%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(200deg);opacity:0}}
+
+/* LOGIN PAGE */
 #loginPage{padding:24px 20px;max-width:420px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
 .logo{text-align:center}
-.logoCircle{width:96px;height:96px;border-radius:50%;margin:0 auto;padding:4px;background:linear-gradient(135deg,#FFD700,#FF8F00);box-shadow:0 0 35px rgba(255,193,7,.6);animation:float 3s ease-in-out infinite;display:flex;align-items:center;justify-content:center}
+.logoCircle{width:92px;height:92px;border-radius:50%;margin:0 auto;padding:4px;background:linear-gradient(135deg,#FFD700,#FF8F00);box-shadow:0 0 32px rgba(255,193,7,.5);animation:floatLogo 3s ease-in-out infinite;display:flex;align-items:center;justify-content:center}
 .logoCircle img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#000}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.logo h1{font-size:32px;letter-spacing:2px;margin-top:10px}
+@keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.logo h1{font-size:30px;letter-spacing:2px;margin-top:10px}
 .logo h1 span{color:#FFC107}
-.logo p{font-size:12px;color:#aaa;letter-spacing:1px;margin-top:4px}
-.vipBadge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;margin-top:12px;box-shadow:0 6px 18px rgba(255,193,7,.4)}
-.card{background:#1A1D24;border:1px solid #2A2E38;border-radius:20px;padding:20px;margin-top:20px}
+.logo p{font-size:11px;color:#aaa;letter-spacing:1.2px;margin-top:4px}
+.vipBadge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:900;margin-top:12px}
+.card{background:#1A1D24;border:1px solid #2A2E38;border-radius:20px;padding:20px;margin-top:18px}
 .card h3{font-size:16px}
-.card p{font-size:12px;color:#999;margin:4px 0 14px}
+.card>p{font-size:12px;color:#999;margin:4px 0 14px}
 .modeTabs{display:grid;grid-template-columns:1fr 1.35fr;gap:6px;background:#0F1115;padding:4px;border-radius:12px;margin-bottom:12px;border:1px solid #2A2E38}
 .modeTab{border:none;background:transparent;color:#999;padding:8px 6px;border-radius:9px;font-size:11.5px;font-weight:800;cursor:pointer}
 .modeTab.active{background:#252934;color:#FFD700}
-.input{background:#0F1115;border:1px solid #2A2E38;border-radius:12px;display:flex;align-items:center;padding:13px;margin-bottom:10px}
+.input{background:#0F1115;border:1px solid #2A2E38;border-radius:12px;display:flex;align-items:center;padding:12px 13px;margin-bottom:10px}
 .input:focus-within{border-color:#FFC107}
 .input span{margin-right:10px}
-.input input{border:none;outline:none;background:transparent;color:white;width:100%;font-size:14px}
+.input input{border:none;outline:none;background:transparent;color:#fff;width:100%;font-size:14px}
 .input input::placeholder{color:#666}
-.btn{width:100%;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn{width:100%;border:none;padding:13px 14px;border-radius:12px;font-weight:900;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn:disabled{opacity:.6;cursor:not-allowed}
 .btnGold{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111}
 .btnDark{background:#252934;color:#FFD700;border:1px solid #383E4D;margin-bottom:10px}
-.btnVisitor{background:#161920;color:#ccc;border:1px solid #2F3544;margin-top:10px;font-size:13px;padding:12px}
-.hidden{display:none !important}
+.btnVisitor{background:#14171D;color:#ccc;border:1px solid #2A2E38;margin-top:10px;padding:12px;font-size:13px}
 .codeSection{margin-top:6px;padding-top:10px;border-top:1px dashed #2A2E38}
-.codeNote{font-size:11.5px;color:#FFC107;margin-bottom:8px;line-height:1.4;background:rgba(255,193,7,.1);padding:8px 10px;border-radius:10px;border:1px solid rgba(255,193,7,.3)}
+.codeNote{font-size:11.5px;color:#FFC107;margin-bottom:8px;background:rgba(255,193,7,.1);padding:8px 10px;border-radius:10px;border:1px solid rgba(255,193,7,.3)}
 .divider{display:flex;align-items:center;text-align:center;margin:14px 0 12px;color:#777;font-size:11px;font-weight:800}
 .divider::before,.divider::after{content:'';flex:1;border-bottom:1px solid #2A2E38}
 .divider span{padding:0 10px}
@@ -44,70 +52,136 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden}
 .gBadge{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#4285F4,#34A853,#FBBC05,#EA4335);color:#fff;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
 .msg{text-align:center;font-size:12px;margin-top:10px;min-height:16px;font-weight:700}
 
-/* DASHBOARD */
-#dashPage{display:none;padding:0 0 96px;max-width:480px;margin:0 auto}
-.topBar{display:flex;justify-content:space-between;align-items:center;padding:16px 18px}
-.user{display:flex;align-items:center;gap:10px;min-width:0}
-.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#FF8F00);display:flex;align-items:center;justify-content:center;font-size:20px;color:#111;font-weight:900;flex-shrink:0}
-.user b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.user small{font-size:11px;color:#FFC107;font-weight:800;letter-spacing:.4px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.iconBtn{width:40px;height:40px;border-radius:50%;background:#1A1D24;border:1px solid #2A2E38;color:white;font-size:16px;cursor:pointer;flex-shrink:0}
-.welcomeCard{margin:6px 16px;background:linear-gradient(135deg,#1E1B08,#2A2305);border:1px solid #FFC10733;border-radius:20px;padding:18px;position:relative;overflow:hidden}
-.welcomeCard::after{content:'💡';position:absolute;right:10px;top:0;font-size:70px;opacity:.15}
-.welcomeCard small{color:#FFC107;letter-spacing:1px;font-size:11px;font-weight:700}
-.welcomeCard h2{font-size:22px;line-height:1.2;margin:6px 0}
-.welcomeCard p{font-size:12px;color:#BBB;line-height:1.5}
-.progress{height:8px;background:#333;border-radius:20px;margin-top:12px;overflow:hidden}
-.progress i{display:block;height:100%;width:72%;background:linear-gradient(90deg,#FFD700,#FF8F00);border-radius:20px;animation:grow 1.5s ease}
-@keyframes grow{from{width:0}to{width:72%}}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
-.item{background:#1A1D24;border:1px solid #2A2E38;border-radius:18px;padding:16px;cursor:pointer;transition:.2s}
-.item:active{transform:scale(.95)}
-.item span{font-size:28px}
-.item b{display:block;margin-top:8px;font-size:14px}
-.item small{font-size:11px;color:#888;line-height:1.4;display:block}
-.item .tag{font-size:10px;background:#FFC10722;color:#FFC107;padding:3px 8px;border-radius:20px;display:inline-block;margin-top:6px}
-.vipBox{margin:0 16px;background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center}
-.vipBox b{font-size:15px}
-.vipBox small{font-size:11px;display:block}
-.vipBox button{background:#111;color:#FFD700;border:none;padding:10px 16px;border-radius:20px;font-weight:900;cursor:pointer;font-size:12px}
-.list{padding:0 16px;margin-top:16px}
-.list h3{font-size:14px;margin-bottom:10px}
-.task{background:#1A1D24;border:1px solid #2A2E38;border-radius:14px;padding:13px;display:flex;gap:10px;align-items:center;margin-bottom:8px;cursor:pointer}
-.task input{width:18px;height:18px;accent-color:#FFC107}
-.task b{font-size:13px}
-.task small{font-size:11px;color:#888;display:block}
-.task.done{opacity:.5}
-.task.done b{text-decoration:line-through}
+/* STUDY COMPANION DASHBOARD (DARK GOLD) */
+#dashPage{display:none;max-width:520px;margin:0 auto}
+.topbar{display:flex;align-items:center;gap:12px;padding:16px 18px 10px}
+.topText{flex:1;min-width:0}
+.topText small{font-size:10.5px;letter-spacing:1.6px;color:#FFC107;font-weight:800;display:block}
+.topText h2{font-size:19px;line-height:1.15;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconPill{width:40px;height:40px;border-radius:50%;background:#1A1D24;border:1px solid #2A2E38;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;flex-shrink:0}
+
+/* FLOATING AI CIRCLE + LONG PRESS RING */
+.magicBtn{width:62px;height:62px;border-radius:50%;border:2px solid #FFC107;background:#1A1D24;box-shadow:0 10px 25px rgba(255,143,0,.38),0 0 20px rgba(255,193,7,.45);cursor:grab;position:fixed;z-index:120;right:16px;bottom:86px;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .6s,box-shadow .3s,transform .2s;overflow:visible}
+.magicBtn img{width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none;background:#000}
+.magicBtn.dimmed{opacity:.2;box-shadow:none;border-color:rgba(255,193,7,.45)}
+.magicBtn.dragging{cursor:grabbing;transform:scale(1.14);box-shadow:0 15px 35px rgba(255,143,0,.6),0 0 28px #FFC107;opacity:1 !important;transition:none}
+.magicBtn.waking{animation:wake .4s ease}
+@keyframes wake{0%{transform:scale(.85);opacity:.2}100%{transform:scale(1);opacity:1}}
+.magicBtn.pulse::after{content:'';position:absolute;inset:-6px;border:2px solid rgba(255,193,7,.75);border-radius:50%;animation:ring 1.8s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(.82);opacity:1}100%{transform:scale(1.48);opacity:0}}
+.longRing{position:absolute;inset:-8px;border-radius:50%;pointer-events:none;transform:rotate(-90deg);opacity:0;transition:opacity .2s}
+.magicBtn.holding .longRing{opacity:1}
+.magicBtn.holding{transform:scale(1.08)}
+.aiBadge{position:fixed;z-index:119;background:#1A1D24;color:#FFD700;border:1px solid rgba(255,193,7,.45);font-size:11px;font-weight:700;padding:6px 10px;border-radius:20px;pointer-events:none;transition:opacity .5s;box-shadow:0 6px 16px rgba(0,0,0,.45);white-space:nowrap}
+.aiBadge.hide{opacity:0}
+.longHint{position:fixed;z-index:122;background:#111;color:#FFD700;border:1px solid #FFC107;font-size:11px;padding:6px 12px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .2s;font-weight:800;white-space:nowrap}
+.longHint.show{opacity:1}
+
+.hint{margin:4px 18px 0;background:rgba(255,193,7,.09);border:1px solid rgba(255,193,7,.28);border-radius:12px;padding:10px 12px;font-size:12px;color:#E2E8F0;display:flex;gap:8px;align-items:center}
+.hint b{color:#FFD700}
+
+.hero{margin:14px 18px;background:linear-gradient(135deg,#1E1B08,#2A2305);border:1px solid rgba(255,193,7,.32);color:#fff;border-radius:22px;padding:18px;position:relative;overflow:hidden}
+.hero::after{content:'💡';position:absolute;right:10px;bottom:-10px;font-size:88px;opacity:.14;pointer-events:none}
+.hero small{color:#FFC107;letter-spacing:1.1px;font-size:11px;font-weight:800}
+.hero h1{font-size:23px;line-height:1.2;margin:6px 0}
+.hero p{font-size:12px;line-height:1.5;color:#CBD5E1}
+.heroBtn{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;border:none;padding:10px 18px;border-radius:20px;font-weight:900;font-size:12px;margin-top:12px;cursor:pointer}
+.heroBtn2{background:#1A1D24;color:#FFD700;border:1px solid rgba(255,193,7,.4);padding:10px 14px;border-radius:20px;font-weight:700;font-size:12px;margin-top:12px;margin-left:6px;cursor:pointer}
+
+.sec{padding:6px 18px}
+.secTitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.secTitle b{font-size:15px;color:#fff}
+.secTitle span{font-size:12px;color:#FFC107;font-weight:700;cursor:pointer}
+
+.continueCard{background:#1A1D24;border:1px solid #2A2E38;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.continueCard:active{transform:scale(.98)}
+.continueCard .thumb{width:54px;height:54px;border-radius:14px;background:rgba(255,193,7,.14);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.continueCard b{font-size:14px;color:#fff}
+.continueCard small{font-size:11px;color:#94A3B8;display:block;line-height:1.4}
+.bar{height:6px;background:#2A2E38;border-radius:20px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:65%;background:linear-gradient(90deg,#FFD700,#FF8F00);border-radius:20px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.subj{background:#1A1D24;border:1px solid #2A2E38;border-radius:18px;padding:14px;cursor:pointer;transition:.15s}
+.subj:active{transform:scale(.97)}
+.subj span{font-size:26px}
+.subj b{display:block;margin-top:6px;font-size:14px;color:#fff}
+.subj small{font-size:11px;color:#94A3B8;line-height:1.4;display:block}
+.subj .count{font-size:10px;background:rgba(255,193,7,.14);color:#FFC107;padding:3px 8px;border-radius:20px;display:inline-block;margin-top:8px;font-weight:800}
+
+.daily{margin:14px 18px;background:#1A1D24;border:1px dashed rgba(255,193,7,.45);border-radius:18px;padding:14px;display:flex;gap:10px}
+.daily span{font-size:26px}
+.daily b{font-size:13px;color:#FFD700}
+.daily small{font-size:12px;color:#CBD5E1;line-height:1.5;display:block}
 
 /* ADMIN PANEL */
-.adminSection{margin:16px;background:#161922;border:1px solid rgba(255,215,0,.45);border-radius:20px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
-.adminHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.adminHeader h3{font-size:15px;color:#FFD700;display:flex;align-items:center;gap:6px}
+.adminSection{margin:14px 18px;background:#161922;border:1px solid rgba(255,215,0,.45);border-radius:20px;padding:16px}
+.adminHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.adminHeader h3{font-size:14px;color:#FFD700}
 .countPill{background:#FFD700;color:#111;font-size:11px;font-weight:900;padding:3px 10px;border-radius:20px}
-.adminSub{font-size:11.5px;color:#aaa;margin-bottom:12px}
-.memberCard{background:#0F1115;border:1px solid #2A2E38;border-radius:14px;padding:12px;margin-bottom:10px}
+.adminSub{font-size:11.5px;color:#94A3B8;margin-bottom:10px}
+.memberCard{background:#0F1115;border:1px solid #2A2E38;border-radius:14px;padding:11px;margin-bottom:8px}
 .memberTop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.memberName{font-size:13.5px;font-weight:800;color:#fff}
-.memberMeta{font-size:11px;color:#999;margin-top:2px;word-break:break-all}
+.memberName{font-size:13px;font-weight:800;color:#fff}
+.memberMeta{font-size:11px;color:#94A3B8;margin-top:2px;word-break:break-all}
 .tierBadge{font-size:10px;font-weight:900;padding:3px 9px;border-radius:20px;text-transform:uppercase;flex-shrink:0}
 .tier-classic{background:#2A2E38;color:#CBD5E1}
 .tier-vip{background:rgba(255,193,7,.2);color:#FFC107;border:1px solid rgba(255,193,7,.45)}
 .tier-premium{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111}
-.tierActions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.tierActions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
 .tierBtn{border:1px solid #2F3544;background:#1A1D24;color:#ccc;padding:7px 4px;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer}
 .tierBtn.current{border-color:#FFD700;background:rgba(255,215,0,.16);color:#FFD700}
 
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#14161C;border-top:1px solid #2A2E38;display:flex;justify-content:space-around;padding:12px 0;z-index:10}
-.nav div{text-align:center;font-size:11px;color:#888;cursor:pointer}
+/* LONG-PRESS MENU DRAWER */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:130;opacity:0;pointer-events:none;transition:.3s}
+.overlay.open{opacity:1;pointer-events:auto}
+.menu{position:fixed;top:0;left:0;height:100%;width:86%;max-width:340px;background:#14171D;border-right:1px solid #2A2E38;z-index:140;transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);overflow-y:auto;padding:0 0 30px}
+.menu.open{transform:translateX(0)}
+.menuHead{background:linear-gradient(135deg,#1E1B08,#2A2305);border-bottom:1px solid rgba(255,193,7,.25);color:#fff;padding:20px 18px 16px;display:flex;gap:12px;align-items:center}
+.menuHead img{width:50px;height:50px;border-radius:50%;border:2px solid #FFC107;background:#000}
+.menuHead b{font-size:15px;display:block}
+.menuHead small{font-size:11px;color:#FFC107;font-weight:700}
+.menuHead p{font-size:11px;color:#94A3B8}
+.closeBtn{margin-left:auto;background:#1A1D24;border:1px solid #2A2E38;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px}
+.menuSec{padding:14px 14px 0}
+.menuSec small{font-size:10px;letter-spacing:1.8px;color:#FFC107;font-weight:900}
+.opt{display:flex;gap:12px;align-items:center;background:#1A1D24;border:1px solid #2A2E38;border-radius:14px;padding:11px 12px;margin-top:8px;cursor:pointer}
+.opt:active{transform:scale(.98);border-color:#FFC107}
+.opt .ic{width:40px;height:40px;border-radius:12px;background:rgba(255,193,7,.12);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.opt b{font-size:13px;color:#fff;display:block}
+.opt small{font-size:11px;color:#94A3B8;display:block;line-height:1.35}
+.opt .arrow{margin-left:auto;color:#FFC107;font-weight:900}
+.vipMenu{background:linear-gradient(90deg,#FFD700,#FF8F00);border-radius:14px;padding:13px;margin:14px;display:flex;justify-content:space-between;align-items:center;color:#111}
+.vipMenu b{font-size:13px}
+.vipMenu small{font-size:11px;display:block}
+.vipMenu button{background:#111;color:#FFD700;border:none;padding:8px 14px;border-radius:20px;font-weight:900;font-size:11px;cursor:pointer}
+
+/* AI CHAT SHEET */
+.aiChat{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:150;background:#1A1D24;border:1px solid #2A2E38;border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.65);padding:14px 16px 20px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:76vh;overflow-y:auto}
+.aiChat.open{transform:translateY(0)}
+.aiChatHead{display:flex;gap:10px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #2A2E38}
+.aiChatHead img{width:40px;height:40px;border-radius:50%;border:2px solid #FFC107;background:#000}
+.aiChatHead b{font-size:14px;color:#fff;display:block}
+.aiChatHead small{font-size:11px;color:#FFC107}
+.aiMsg{background:#0F1115;border:1px solid #2A2E38;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:13px;line-height:1.5;margin-bottom:8px;color:#E2E8F0;max-width:90%}
+.aiMsg.user{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;font-weight:600;border:none;border-radius:14px 14px 4px 14px;margin-left:auto}
+.aiInputRow{display:flex;gap:8px;margin-top:10px}
+.aiInputRow input{flex:1;background:#0F1115;border:1px solid #2A2E38;color:#fff;border-radius:20px;padding:11px 14px;outline:none;font-size:13.5px}
+.aiInputRow input:focus{border-color:#FFC107}
+.aiInputRow button{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;font-weight:900;border:none;width:44px;height:44px;border-radius:50%;font-size:16px;cursor:pointer;flex-shrink:0}
+
+/* BOTTOM NAV (MATCHING DARK GOLD BAR) */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#14161C;border-top:1px solid #2A2E38;display:flex;justify-content:space-around;padding:11px 0;z-index:110}
+.nav div{text-align:center;font-size:11px;color:#888;cursor:pointer;font-weight:600}
 .nav div.active{color:#FFC107}
 .nav div span{font-size:20px;display:block}
-.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-80px);background:#FFD700;color:#111;padding:11px 18px;border-radius:30px;font-weight:800;font-size:13px;transition:.4s;z-index:100;text-align:center;max-width:90%}
+
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-90px);background:#FFD700;color:#111;padding:11px 18px;border-radius:30px;font-weight:800;font-size:12.5px;transition:.35s;z-index:200;text-align:center;max-width:90%}
 .toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
-<div class="toast" id="toast">Welcome to DELIGHT VIP 💡</div>
+<div class="toast" id="toast">Welcome to DELIGHT 💡</div>
 
 <!-- LOGIN -->
 <div id="loginPage">
@@ -116,38 +190,34 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden}
       <img src="20261129_131632.png" alt="DELIGHT Logo">
     </div>
     <h1>DELIGHT<span>.</span></h1>
-    <p>LEARN WITH JOY • STUDY WITH LIGHT</p>
+    <p>STUDY CALM • LEARN WITH CLARITY</p>
     <div class="vipBadge">👑 CLASSIC • VIP • PREMIUM</div>
   </div>
 
   <div class="card">
     <h3 id="authTitle">Welcome back, Star 👋</h3>
-    <p id="authSub">Login to your study dashboard with Email, Google, or as a Visitor.</p>
+    <p id="authSub">Sign in with Email, Google, or enter as a Visitor.</p>
 
     <div class="modeTabs">
       <button type="button" id="tabLogin" class="modeTab active">Log In</button>
       <button type="button" id="tabCreateForgot" class="modeTab">Create Account / Forgot Password</button>
     </div>
 
-    <!-- STANDARD LOGIN FORM -->
     <form id="emailForm">
       <div class="input"><span>✉️</span><input id="email" type="email" placeholder="Email Address" autocomplete="email" required></div>
       <div class="input"><span>🔒</span><input id="pass" type="password" placeholder="Password" autocomplete="current-password" required></div>
-      <button type="submit" id="emailBtn" class="btn btnGold">LOGIN TO DASHBOARD</button>
+      <button type="submit" id="emailBtn" class="btn btnGold">ENTER STUDY SPACE</button>
     </form>
 
-    <!-- CREATE ACCOUNT / FORGOT PASSWORD 6-DIGIT CODE FORM -->
     <div id="createForgotForm" class="hidden">
       <div class="input"><span>👤</span><input id="regName" type="text" placeholder="Your Full Name" autocomplete="name"></div>
       <div class="input"><span>📱</span><input id="regPhone" type="tel" placeholder="Your Phone Number" autocomplete="tel"></div>
       <div class="input"><span>✉️</span><input id="regEmail" type="email" placeholder="Your Email Address" autocomplete="email"></div>
-
       <button type="button" id="sendCodeBtn" class="btn btnDark">📩 SEND 6-DIGIT CODE</button>
-
       <div id="codeStep" class="codeSection hidden">
         <div id="codeHint" class="codeNote"></div>
         <div class="input"><span>🔢</span><input id="codeInput" type="text" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit code"></div>
-        <button type="button" id="verifyEnterBtn" class="btn btnGold">VERIFY &amp; ENTER DASHBOARD</button>
+        <button type="button" id="verifyEnterBtn" class="btn btnGold">VERIFY &amp; ENTER</button>
       </div>
     </div>
 
@@ -158,69 +228,432 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden}
       <span>Continue with Google</span>
     </button>
 
-    <button type="button" id="visitorBtn" class="btn btnVisitor">
-      👁️ Continue as Visitor
-    </button>
-
+    <button type="button" id="visitorBtn" class="btn btnVisitor">👁️ Continue as Visitor</button>
     <div class="msg" id="msg"></div>
-    <p style="text-align:center;font-size:11px;color:#666;margin-top:12px">Start Classic • Upgrade to VIP or Premium anytime</p>
   </div>
 </div>
 
-<!-- DASHBOARD -->
+<!-- STUDY COMPANION DASHBOARD -->
 <div id="dashPage">
-  <div class="topBar">
-    <div class="user">
-      <div class="avatar" id="avatar">J</div>
-      <div><b id="userName">Student</b><small id="userSub">⭐ CLASSIC MEMBER</small></div>
+  <!-- FLOATING AI CIRCLE WITH 1-SECOND LONG PRESS RING -->
+  <button type="button" class="magicBtn pulse" id="magicBtn" aria-label="Delight AI">
+    <svg class="longRing" id="longRing" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="36" fill="none" stroke="#FFD700" stroke-width="4" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226" id="ringCircle"/>
+    </svg>
+    <img src="20261129_131632.png" alt="AI">
+  </button>
+  <div class="aiBadge" id="aiBadge">🤖 Tap = AI • Hold 1s = Menu</div>
+  <div class="longHint" id="longHint">Hold... Opening Menu...</div>
+
+  <header class="topbar">
+    <div class="topText">
+      <small id="topTierLabel">DELIGHT • STUDY CALM • CLASSIC</small>
+      <h2>Good Morning, <span class="gold" id="helloName">Jean</span> 👋</h2>
     </div>
-    <button type="button" class="iconBtn" id="logoutBtn" title="Logout">🚪</button>
+    <button type="button" class="iconPill" id="searchTrigger" title="Quick Topic Search">🔍</button>
+    <button type="button" class="iconPill" id="logoutBtn" title="Logout">🚪</button>
+  </header>
+
+  <div class="hint">
+    💡 <span><b>Tap</b> the circle = AI Chat. <b>Hold 1 sec</b> = Study Menu (AI Teacher, AI Learner, Videos...). <b>Drag</b> = Move anywhere.</span>
   </div>
 
-  <!-- ADMIN CONTROL PANEL (ONLY VISIBLE TO takemmpromise810@gmail.com) -->
+  <!-- ADMIN CONTROL PANEL (ONLY FOR takemmpromise810@gmail.com) -->
   <section id="adminPanel" class="adminSection hidden">
     <div class="adminHeader">
-      <h3>🛡️ Admin Control • All Members &amp; Visitors</h3>
+      <h3>🛡️ Admin Control • All Users &amp; Visitors</h3>
       <span class="countPill" id="memberCount">0</span>
     </div>
-    <p class="adminSub">You are signed in as <b>Admin (Premium)</b>. Graduate any student or visitor between <b>Classic</b>, <b>VIP</b>, and <b>Premium</b> below.</p>
+    <p class="adminSub">Admin is <b>Premium</b>. Graduate any member or visitor to <b>Classic</b>, <b>VIP</b>, or <b>Premium</b>.</p>
     <div id="memberList"></div>
   </section>
 
-  <div class="welcomeCard">
-    <small id="tierBannerSmall">✨ CLASSIC ACCESS</small>
-    <h2>Hello, <span class="gold" id="helloName">Student</span>!<br>Ready to shine today?</h2>
-    <p id="dashSub">Your brain is ready. Pick a module or check your tasks below.</p>
-    <div style="font-size:12px;margin-top:8px;color:#FFC107;font-weight:700">Your Progress: 72% • Keep going! 🔥</div>
-    <div class="progress"><i></i></div>
+  <section class="hero">
+    <small>✨ TODAY'S FOCUS</small>
+    <h1>Learn Pharmacy<br>Without Fear.</h1>
+    <p>Short notes, clear breakdowns, and smart AI that explains like a calm tutor. No noise—just focused study.</p>
+    <button type="button" class="heroBtn" onclick="openAIChat('teacher')">Ask AI Teacher</button>
+    <button type="button" class="heroBtn2" onclick="toast('▶️ Playing: Amikacin in 5 mins')">▶ Watch Video</button>
+  </section>
+
+  <section class="sec">
+    <div class="secTitle"><b>Continue Learning</b><span onclick="toast('All active lessons')">See all</span></div>
+    <div class="continueCard" onclick="toast('Opening: Amikacin Dose Calculation 💊')">
+      <div class="thumb">💊</div>
+      <div style="flex:1">
+        <b>Pharmacy • Amikacin Dose</b>
+        <small>Lesson 4 of 12 • You stopped at 65%</small>
+        <div class="bar"><i></i></div>
+      </div>
+      <span style="color:#FFC107;font-weight:900">▶</span>
+    </div>
+  </section>
+
+  <section class="sec" style="margin-top:12px">
+    <div class="secTitle"><b>Your Subjects</b><span onclick="toast('All subjects unlocked by tier')">View all</span></div>
+    <div class="grid">
+      <div class="subj" onclick="openAIChat('teacher', 'Explain Pharmacology drug calculations and key nursing checks simply.')">
+        <span>💊</span><b>Pharmacy</b><small>Drugs &amp; doses made easy</small><span class="count">12 LESSONS</span>
+      </div>
+      <div class="subj" onclick="openAIChat('teacher', 'Explain human Anatomy & Physiology step by step.')">
+        <span>🧠</span><b>Anatomy</b><small>Systems &amp; functions clearly</small><span class="count">8 LESSONS</span>
+      </div>
+      <div class="subj" onclick="openAIChat('teacher', 'Walk through core Nursing care priorities and clinical reasoning.')">
+        <span>🩺</span><b>Nursing</b><small>Care &amp; clinical practice</small><span class="count">10 LESSONS</span>
+      </div>
+      <div class="subj" onclick="openAIChat('learner', 'Quiz me with a step-by-step dosage or clinical calculation problem.')">
+        <span>🧮</span><b>Calculations</b><small>Dosage &amp; math without fear</small><span class="count">6 LESSONS</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="daily">
+    <span>🌟</span>
+    <div>
+      <b>Delight of the Day</b>
+      <small>"You don't have to know everything at once to make real progress. One clear concept at a time is enough."</small>
+    </div>
+  </section>
+
+  <!-- OVERLAY & LONG-PRESS STUDY MENU -->
+  <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+  <aside class="menu" id="menu">
+    <div class="menuHead">
+      <img src="20261129_131632.png" alt="Delight">
+      <div>
+        <b id="menuUserName">Jean</b>
+        <small id="menuTierLabel">⭐ CLASSIC</small>
+        <p>Focused Study Mode ✨</p>
+      </div>
+      <button type="button" class="closeBtn" onclick="closeMenu()">✕</button>
+    </div>
+
+    <div class="vipMenu">
+      <div><b id="menuPlanTitle">DELIGHT CLASSIC</b><small id="menuPlanSub">Tier managed by Admin</small></div>
+      <button type="button" id="menuPlanBadge">ACTIVE</button>
+    </div>
+
+    <div class="menuSec">
+      <small>🤖 STUDY AI MODES</small>
+      <div class="opt" onclick="openAIChat('learner')">
+        <div class="ic">🎓</div>
+        <div><b>AI as Learner</b><small>AI studies with you &amp; asks questions</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt" onclick="openAIChat('teacher')">
+        <div class="ic">👨‍🏫</div>
+        <div><b>AI as Teacher</b><small>Clear explanations like a calm tutor</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt" onclick="openAIChat('helper')">
+        <div class="ic">✍️</div>
+        <div><b>AI Homework Helper</b><small>Paste a question, get step-by-step help</small></div>
+        <span class="arrow">›</span>
+      </div>
+    </div>
+
+    <div class="menuSec">
+      <small>📚 LEARNING TOOLS</small>
+      <div class="opt" onclick="toast('🎥 Video per Topic opened')">
+        <div class="ic">🎥</div>
+        <div><b>Video per Topic</b><small>Short focused video lessons</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt" onclick="toast('📚 My Notes opened')">
+        <div class="ic">📚</div>
+        <div><b>My Notes</b><small>Your saved study summaries</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt" onclick="openAIChat('learner', 'Give me 3 practice questions to test my understanding.')">
+        <div class="ic">🎯</div>
+        <div><b>Quiz &amp; Practice</b><small>Test your recall &amp; reasoning</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt" onclick="openAIChat('helper', 'Help me calculate a drug dosage step by step.')">
+        <div class="ic">🧮</div>
+        <div><b>Dose Calculator</b><small>Guided drug dose steps</small></div>
+        <span class="arrow">›</span>
+      </div>
+    </div>
+
+    <div class="menuSec">
+      <small>📅 STAY ON TRACK</small>
+      <div class="opt" onclick="toast('📅 Study Planner opened')">
+        <div class="ic">📅</div>
+        <div><b>Study Planner</b><small>Organize daily revision blocks</small></div>
+        <span class="arrow">›</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- SLIDE-UP AI CHAT PANEL -->
+  <div class="aiChat" id="aiChat">
+    <div class="aiChatHead">
+      <img src="20261129_131632.png" alt="AI">
+      <div>
+        <b id="aiTitle">🤖 AI Teacher</b>
+        <small>Study Assistant • Ready</small>
+      </div>
+      <button type="button" onclick="closeAIChat()" style="margin-left:auto;background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+    <div id="chatBox">
+      <div class="aiMsg">Hi! 💡 Ask me any Pharmacy, Anatomy, Nursing, or Calculation question—or try: <b>"Explain Amikacin dosing"</b></div>
+    </div>
+    <div class="aiInputRow">
+      <input id="aiInput" placeholder="Ask AI anything... e.g. Explain Amikacin" onkeydown="if(event.key==='Enter') sendAI()">
+      <button type="button" onclick="sendAI()">➤</button>
+    </div>
+    <p style="font-size:11px;color:#888;text-align:center;margin-top:8px">Tap = AI Chat • Hold 1 sec = Menu • Drag = Move ✨</p>
   </div>
 
-  <div class="grid">
-    <div class="item" data-toast="Opening Pharmacy Notes 💊"><span>💊</span><b>Pharmacy</b><small>Drugs, doses, easy notes</small><span class="tag">12 LESSONS</span></div>
-    <div class="item" data-toast="Opening Anatomy 🧠"><span>🧠</span><b>Anatomy</b><small>Body in pictures</small><span class="tag">8 LESSONS</span></div>
-    <div class="item" data-toast="Opening Nursing 🩺"><span>🩺</span><b>Nursing</b><small>Care &amp; practice</small><span class="tag">10 LESSONS</span></div>
-    <div class="item" data-toast="Opening Quiz 🎯"><span>🎯</span><b>Quiz</b><small>Test yourself</small><span class="tag" id="quizTag">CLASSIC</span></div>
-  </div>
-
-  <div class="vipBox">
-    <div><b id="tierBoxTitle">⭐ DELIGHT CLASSIC</b><small id="tierBoxSub">Ask Admin to graduate to VIP or Premium</small></div>
-    <button type="button" id="vipBtn">CLASSIC ✓</button>
-  </div>
-
-  <div class="list">
-    <h3>📋 Today - My Tasks</h3>
-    <div class="task"><input type="checkbox"><div><b>Revise Amikacin Dose Calculation</b><small>Pharmacy • 15 min • 💊</small></div></div>
-    <div class="task"><input type="checkbox"><div><b>Read Anatomy: Heart &amp; Blood</b><small>Anatomy • 20 min • ❤️</small></div></div>
-    <div class="task"><input type="checkbox"><div><b>Do 10 Quiz Questions</b><small>Quiz • 10 min • 🎯</small></div></div>
-  </div>
-
-  <div class="nav">
-    <div class="active" data-nav="Home"><span>🏠</span>Home</div>
-    <div data-nav="My Notes"><span>📚</span>Notes</div>
-    <div data-nav="Quiz"><span>🎯</span>Quiz</div>
-    <div data-nav="Profile"><span>👤</span>Profile</div>
-  </div>
+  <!-- BOTTOM NAV BAR -->
+  <nav class="nav">
+    <div class="active" onclick="nav(this,'Home')"><span>🏠</span>Home</div>
+    <div onclick="nav(this,'Notes')"><span>📚</span>Notes</div>
+    <div onclick="nav(this,'Quiz')"><span>🎯</span>Quiz</div>
+    <div onclick="nav(this,'Profile')"><span>👤</span>Profile</div>
+  </nav>
 </div>
+
+<script>
+// Floating circle, sparks, idle dim, 1s long-press ring, menu & study chat controls
+const btn = document.getElementById('magicBtn');
+const badge = document.getElementById('aiBadge');
+const longHint = document.getElementById('longHint');
+const ringCircle = document.getElementById('ringCircle');
+const menuEl = document.getElementById('menu');
+const overlayEl = document.getElementById('overlay');
+const aiChatEl = document.getElementById('aiChat');
+const chatBoxEl = document.getElementById('chatBox');
+const aiInputEl = document.getElementById('aiInput');
+const aiTitleEl = document.getElementById('aiTitle');
+
+let isDragging = false, moved = 0, startX = 0, startY = 0;
+let btnX = Math.max(16, window.innerWidth - 78);
+let btnY = Math.max(80, window.innerHeight - 150);
+let idleTimer = null, menuOpen = false;
+let longPressTimer = null, longPressDone = false, ringAnim = null;
+let currentAiMode = 'teacher';
+
+const savedPos = JSON.parse(localStorage.getItem('delight_btn_pos') || 'null');
+if (savedPos && typeof savedPos.x === 'number' && typeof savedPos.y === 'number') {
+  btnX = savedPos.x;
+  btnY = savedPos.y;
+}
+
+function placeBtn() {
+  const maxX = Math.max(8, window.innerWidth - 70);
+  const maxY = Math.max(70, window.innerHeight - 140);
+  btnX = Math.min(Math.max(8, btnX), maxX);
+  btnY = Math.min(Math.max(70, btnY), maxY);
+  btn.style.left = btnX + 'px';
+  btn.style.top = btnY + 'px';
+  btn.style.right = 'auto';
+  btn.style.bottom = 'auto';
+
+  if (btnX > window.innerWidth - 195) {
+    badge.style.left = Math.max(8, btnX - 152) + 'px';
+  } else {
+    badge.style.left = (btnX + 70) + 'px';
+  }
+  badge.style.top = (btnY + 18) + 'px';
+
+  const r = btn.getBoundingClientRect();
+  longHint.style.left = Math.max(8, r.left + r.width / 2 - 72) + 'px';
+  longHint.style.top = Math.max(10, r.top - 30) + 'px';
+}
+
+placeBtn();
+window.addEventListener('resize', placeBtn);
+setTimeout(() => badge.classList.add('hide'), 6000);
+
+let lastSpark = 0;
+function createSparks(x, y) {
+  const now = Date.now();
+  if (now - lastSpark < 32) return;
+  lastSpark = now;
+  const colors = ['#FFD700', '#FF8F00', '#FFC107', '#F59E0B', '#FFF59D'];
+  const c = colors[Math.floor(Math.random() * colors.length)];
+  const s = document.createElement('div');
+  s.className = 'spark';
+  const size = Math.random() * 7 + 4;
+  s.style.width = size + 'px';
+  s.style.height = size + 'px';
+  s.style.left = (x - size / 2) + 'px';
+  s.style.top = (y - size / 2) + 'px';
+  s.style.background = c;
+  s.style.boxShadow = '0 0 10px ' + c;
+  s.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+  s.style.setProperty('--dy', (Math.random() * 60 + 10) + 'px');
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 800);
+
+  if (Math.random() > 0.65) {
+    const st = document.createElement('div');
+    st.className = 'sparkStar';
+    st.innerText = ['✨', '⭐', '💡', '🌟'][Math.floor(Math.random() * 4)];
+    st.style.left = (x - 7) + 'px';
+    st.style.top = (y - 7) + 'px';
+    st.style.setProperty('--dx', (Math.random() * 75 - 37) + 'px');
+    st.style.setProperty('--dy', (Math.random() * 75 - 20) + 'px');
+    document.body.appendChild(st);
+    setTimeout(() => st.remove(), 1000);
+  }
+}
+
+document.addEventListener('pointermove', (e) => createSparks(e.clientX, e.clientY), { passive: true });
+
+function goDim() {
+  if (menuOpen || isDragging) return;
+  btn.classList.add('dimmed');
+  btn.classList.remove('pulse');
+  badge.classList.add('hide');
+}
+function wakeUp() {
+  btn.classList.remove('dimmed');
+  btn.classList.add('waking');
+  setTimeout(() => btn.classList.remove('waking'), 400);
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(goDim, 4000);
+}
+idleTimer = setTimeout(goDim, 4000);
+
+function openMenu() {
+  menuOpen = true;
+  wakeUp();
+  menuEl.classList.add('open');
+  overlayEl.classList.add('open');
+}
+function closeMenu() {
+  menuOpen = false;
+  menuEl.classList.remove('open');
+  overlayEl.classList.remove('open');
+  aiChatEl.classList.remove('open');
+  idleTimer = setTimeout(goDim, 4000);
+}
+
+function openAIChat(mode = 'teacher', presetPrompt = '') {
+  currentAiMode = mode;
+  closeMenu();
+  const labels = {
+    teacher: '👨‍🏫 AI Teacher',
+    learner: '🎓 AI Learner (Study Partner)',
+    helper: '✍️ AI Homework Helper'
+  };
+  aiTitleEl.innerText = labels[mode] || '🤖 Delight AI';
+  aiChatEl.classList.add('open');
+  if (presetPrompt) {
+    aiInputEl.value = presetPrompt;
+    sendAI();
+  } else {
+    setTimeout(() => aiInputEl.focus(), 180);
+  }
+}
+function closeAIChat() {
+  aiChatEl.classList.remove('open');
+}
+
+function sendAI() {
+  const q = aiInputEl.value.trim();
+  if (!q) return;
+  const userDiv = document.createElement('div');
+  userDiv.className = 'aiMsg user';
+  userDiv.innerText = q;
+  chatBoxEl.appendChild(userDiv);
+  aiInputEl.value = '';
+
+  const replyDiv = document.createElement('div');
+  replyDiv.className = 'aiMsg';
+  const prefix = currentAiMode === 'learner'
+    ? '🎓 Study Check: '
+    : currentAiMode === 'helper'
+    ? '✍️ Step-by-Step Guide: '
+    : '👨‍🏫 Explanation: ';
+  replyDiv.innerHTML = `${prefix}Here is a focused study breakdown on <b>${q.replace(/</g, '&lt;')}</b>:<br>• Identify the core concept or formula first.<br>• Check key clinical/nursing safety priorities.<br>• Try one practice example before moving on.`;
+  chatBoxEl.appendChild(replyDiv);
+  chatBoxEl.scrollTop = chatBoxEl.scrollHeight;
+}
+
+function startLongPress() {
+  longPressDone = false;
+  btn.classList.add('holding');
+  longHint.innerText = 'Hold... Opening Menu...';
+  longHint.classList.add('show');
+  const start = Date.now();
+  clearInterval(ringAnim);
+  ringAnim = setInterval(() => {
+    const p = Math.min(1, (Date.now() - start) / 1000);
+    ringCircle.style.strokeDashoffset = 226 - (226 * p);
+    if (p >= 1) clearInterval(ringAnim);
+  }, 16);
+
+  longPressTimer = setTimeout(() => {
+    longPressDone = true;
+    longHint.innerText = '✨ Menu Opened!';
+    if (navigator.vibrate) navigator.vibrate(60);
+    const r = btn.getBoundingClientRect();
+    for (let i = 0; i < 10; i++) {
+      createSparks(r.left + 31 + (Math.random() * 20 - 10), r.top + 31 + (Math.random() * 20 - 10));
+    }
+    openMenu();
+    setTimeout(() => longHint.classList.remove('show'), 700);
+  }, 1000);
+}
+
+function cancelLongPress() {
+  clearTimeout(longPressTimer);
+  clearInterval(ringAnim);
+  btn.classList.remove('holding');
+  longHint.classList.remove('show');
+  ringCircle.style.strokeDashoffset = 226;
+}
+
+btn.addEventListener('pointerdown', (e) => {
+  isDragging = true;
+  moved = 0;
+  startX = e.clientX - btnX;
+  startY = e.clientY - btnY;
+  btn.classList.add('dragging');
+  wakeUp();
+  startLongPress();
+});
+
+document.addEventListener('pointermove', (e) => {
+  if (!isDragging) return;
+  const nx = e.clientX - startX;
+  const ny = e.clientY - startY;
+  moved += Math.hypot(nx - btnX, ny - btnY);
+  if (moved > 8) cancelLongPress();
+  btnX = nx;
+  btnY = ny;
+  placeBtn();
+});
+
+document.addEventListener('pointerup', () => {
+  if (!isDragging) return;
+  isDragging = false;
+  btn.classList.remove('dragging');
+  cancelLongPress();
+  localStorage.setItem('delight_btn_pos', JSON.stringify({ x: btnX, y: btnY }));
+  if (moved < 8 && !longPressDone) {
+    openAIChat(currentAiMode);
+  }
+});
+
+document.getElementById('searchTrigger').addEventListener('click', () => {
+  openAIChat('teacher', 'Help me find key study points for ');
+});
+
+window.nav = function(el, label) {
+  document.querySelectorAll('.nav div').forEach((d) => d.classList.remove('active'));
+  el.classList.add('active');
+  if (label === 'Quiz') {
+    openAIChat('learner', 'Give me a short practice quiz.');
+  } else {
+    toast(label + ' • Study View');
+  }
+};
+</script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
@@ -289,7 +722,6 @@ const verifyEnterBtn = document.getElementById("verifyEnterBtn");
 const googleBtn = document.getElementById("googleBtn");
 const visitorBtn = document.getElementById("visitorBtn");
 const logoutBtn = document.getElementById("logoutBtn");
-const vipBtn = document.getElementById("vipBtn");
 const msgEl = document.getElementById("msg");
 
 const adminPanel = document.getElementById("adminPanel");
@@ -301,14 +733,14 @@ let pendingUser = null;
 let lastGreetedKey = null;
 let unsubCurrentUser = null;
 let unsubAllMembers = null;
-let currentMemberData = null;
 
 function toast(t) {
   const el = document.getElementById("toast");
   el.innerText = t;
   el.classList.add("show");
-  setTimeout(() => el.classList.remove("show"), 2500);
+  setTimeout(() => el.classList.remove("show"), 2400);
 }
+window.toast = toast;
 
 function setMsg(text, isError = false) {
   msgEl.innerText = text;
@@ -342,56 +774,8 @@ function clearAllInputs() {
 }
 
 function cleanupListeners() {
-  if (unsubCurrentUser) {
-    unsubCurrentUser();
-    unsubCurrentUser = null;
-  }
-  if (unsubAllMembers) {
-    unsubAllMembers();
-    unsubAllMembers = null;
-  }
-}
-
-function applyTierUI(member) {
-  currentMemberData = member;
-  const adminFlag = isAdminEmail(member.email);
-  const tier = adminFlag ? "premium" : (member.tier || "classic").toLowerCase();
-  const displayName = member.name || (member.email ? member.email.split("@")[0] : "Visitor");
-
-  document.getElementById("userName").innerText = displayName;
-  document.getElementById("helloName").innerText = displayName;
-  document.getElementById("avatar").innerText = displayName.charAt(0).toUpperCase();
-
-  if (adminFlag) {
-    document.getElementById("userSub").innerText = "🛡️ ADMIN • 💎 PREMIUM";
-    document.getElementById("tierBannerSmall").innerText = "🛡️ ADMIN • 💎 PREMIUM ACCESS";
-    document.getElementById("quizTag").innerText = "PREMIUM";
-    document.getElementById("tierBoxTitle").innerText = "💎 DELIGHT PREMIUM (ADMIN)";
-    document.getElementById("tierBoxSub").innerText = "Full Admin Control • All modules unlocked";
-    vipBtn.innerText = "PREMIUM ✓";
-  } else if (tier === "premium") {
-    document.getElementById("userSub").innerText = "💎 PREMIUM MEMBER";
-    document.getElementById("tierBannerSmall").innerText = "💎 PREMIUM ACCESS";
-    document.getElementById("quizTag").innerText = "PREMIUM";
-    document.getElementById("tierBoxTitle").innerText = "💎 DELIGHT PREMIUM";
-    document.getElementById("tierBoxSub").innerText = "All notes • All quizzes • Priority AI";
-    vipBtn.innerText = "PREMIUM ✓";
-  } else if (tier === "vip") {
-    document.getElementById("userSub").innerText = "👑 VIP MEMBER";
-    document.getElementById("tierBannerSmall").innerText = "👑 VIP ACCESS";
-    document.getElementById("quizTag").innerText = "VIP FREE";
-    document.getElementById("tierBoxTitle").innerText = "👑 DELIGHT VIP";
-    document.getElementById("tierBoxSub").innerText = "All notes • Quizzes unlocked • No ads";
-    vipBtn.innerText = "VIP ACTIVE ✓";
-  } else {
-    document.getElementById("userSub").innerText =
-      member.accessType === "visitor" ? "👁️ VISITOR • CLASSIC" : "⭐ CLASSIC MEMBER";
-    document.getElementById("tierBannerSmall").innerText = "⭐ CLASSIC ACCESS";
-    document.getElementById("quizTag").innerText = "CLASSIC";
-    document.getElementById("tierBoxTitle").innerText = "⭐ DELIGHT CLASSIC";
-    document.getElementById("tierBoxSub").innerText = "Admin can graduate you to VIP or Premium";
-    vipBtn.innerText = "CLASSIC";
-  }
+  if (unsubCurrentUser) { unsubCurrentUser(); unsubCurrentUser = null; }
+  if (unsubAllMembers) { unsubAllMembers(); unsubAllMembers = null; }
 }
 
 function escapeHtml(str) {
@@ -402,101 +786,109 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function applyTierUI(member) {
+  const adminFlag = isAdminEmail(member.email);
+  const tier = adminFlag ? "premium" : (member.tier || "classic").toLowerCase();
+  const displayName = member.name || (member.email ? member.email.split("@")[0] : "Visitor");
+
+  document.getElementById("helloName").innerText = displayName;
+  document.getElementById("menuUserName").innerText = displayName;
+
+  if (adminFlag) {
+    document.getElementById("topTierLabel").innerText = "DELIGHT • STUDY CALM • 🛡️ ADMIN PREMIUM";
+    document.getElementById("menuTierLabel").innerText = "🛡️ ADMIN • 💎 PREMIUM";
+    document.getElementById("menuPlanTitle").innerText = "💎 DELIGHT PREMIUM (ADMIN)";
+    document.getElementById("menuPlanSub").innerText = "Full Admin Access • All tools active";
+  } else if (tier === "premium") {
+    document.getElementById("topTierLabel").innerText = "DELIGHT • STUDY CALM • 💎 PREMIUM";
+    document.getElementById("menuTierLabel").innerText = "💎 PREMIUM MEMBER";
+    document.getElementById("menuPlanTitle").innerText = "💎 DELIGHT PREMIUM";
+    document.getElementById("menuPlanSub").innerText = "All study modules & AI unlocked";
+  } else if (tier === "vip") {
+    document.getElementById("topTierLabel").innerText = "DELIGHT • STUDY CALM • 👑 VIP";
+    document.getElementById("menuTierLabel").innerText = "👑 VIP MEMBER";
+    document.getElementById("menuPlanTitle").innerText = "👑 DELIGHT VIP";
+    document.getElementById("menuPlanSub").innerText = "VIP study access active";
+  } else {
+    document.getElementById("topTierLabel").innerText = "DELIGHT • STUDY CALM • ⭐ CLASSIC";
+    document.getElementById("menuTierLabel").innerText = "⭐ CLASSIC";
+    document.getElementById("menuPlanTitle").innerText = "⭐ DELIGHT CLASSIC";
+    document.getElementById("menuPlanSub").innerText = "Admin can graduate you to VIP/Premium";
+  }
+}
+
 function startAdminDirectoryListener() {
   adminPanel.classList.remove("hidden");
   if (unsubAllMembers) unsubAllMembers();
 
-  unsubAllMembers = onSnapshot(
-    collection(db, "users"),
-    (snapshot) => {
-      const members = [];
-      snapshot.forEach((docSnap) => {
-        members.push({ id: docSnap.id, ...docSnap.data() });
-      });
+  unsubAllMembers = onSnapshot(collection(db, "users"), (snapshot) => {
+    const members = [];
+    snapshot.forEach((docSnap) => members.push({ id: docSnap.id, ...docSnap.data() }));
 
-      // Sort Admin first, then newest active
-      members.sort((a, b) => {
-        if (isAdminEmail(a.email)) return -1;
-        if (isAdminEmail(b.email)) return 1;
-        const tA = a.lastSeen && a.lastSeen.seconds ? a.lastSeen.seconds : 0;
-        const tB = b.lastSeen && b.lastSeen.seconds ? b.lastSeen.seconds : 0;
-        return tB - tA;
-      });
+    members.sort((a, b) => {
+      if (isAdminEmail(a.email)) return -1;
+      if (isAdminEmail(b.email)) return 1;
+      const tA = a.lastSeen && a.lastSeen.seconds ? a.lastSeen.seconds : 0;
+      const tB = b.lastSeen && b.lastSeen.seconds ? b.lastSeen.seconds : 0;
+      return tB - tA;
+    });
 
-      memberCountEl.innerText = `${members.length} Active`;
-      if (members.length === 0) {
-        memberListEl.innerHTML = `<p style="font-size:12px;color:#888">No members or visitors recorded yet.</p>`;
-        return;
-      }
+    memberCountEl.innerText = `${members.length} Active`;
+    memberListEl.innerHTML = members.map((m) => {
+      const mAdmin = isAdminEmail(m.email);
+      const tier = mAdmin ? "premium" : (m.tier || "classic").toLowerCase();
+      const name = escapeHtml(m.name || "Unnamed");
+      const meta = m.email ? escapeHtml(m.email) : `Visitor: ${escapeHtml(m.id)}`;
+      const phone = m.phone ? ` • ${escapeHtml(m.phone)}` : "";
 
-      memberListEl.innerHTML = members
-        .map((m) => {
-          const mAdmin = isAdminEmail(m.email);
-          const tier = mAdmin ? "premium" : (m.tier || "classic").toLowerCase();
-          const name = escapeHtml(m.name || "Unnamed User");
-          const emailOrType = m.email
-            ? escapeHtml(m.email)
-            : `Visitor ID: ${escapeHtml(m.id)}`;
-          const phone = m.phone ? ` • 📱 ${escapeHtml(m.phone)}` : "";
-          const roleLabel = mAdmin
-            ? "🛡️ ADMIN"
-            : m.accessType === "visitor"
-            ? "👁️ Visitor"
-            : "🎓 Member";
-
-          return `
-            <div class="memberCard">
-              <div class="memberTop">
-                <div>
-                  <div class="memberName">${name} <span style="font-size:11px;color:#FFC107">(${roleLabel})</span></div>
-                  <div class="memberMeta">${emailOrType}${phone}</div>
-                </div>
-                <span class="tierBadge tier-${tier}">${tier.toUpperCase()}</span>
-              </div>
-              ${
-                mAdmin
-                  ? `<div style="font-size:11px;color:#FFD700;margin-top:8px;font-weight:700">👑 Permanent Admin • Premium Tier</div>`
-                  : `<div class="tierActions">
-                      <button type="button" class="tierBtn ${tier === "classic" ? "current" : ""}" data-uid="${escapeHtml(m.id)}" data-tier="classic">⭐ Classic</button>
-                      <button type="button" class="tierBtn ${tier === "vip" ? "current" : ""}" data-uid="${escapeHtml(m.id)}" data-tier="vip">👑 VIP</button>
-                      <button type="button" class="tierBtn ${tier === "premium" ? "current" : ""}" data-uid="${escapeHtml(m.id)}" data-tier="premium">💎 Premium</button>
-                    </div>`
-              }
+      return `
+        <div class="memberCard">
+          <div class="memberTop">
+            <div>
+              <div class="memberName">${name} ${mAdmin ? '<span style="color:#FFD700">• ADMIN</span>' : ''}</div>
+              <div class="memberMeta">${meta}${phone}</div>
             </div>
-          `;
-        })
-        .join("");
-
-      memberListEl.querySelectorAll(".tierBtn").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const targetId = btn.dataset.uid;
-          const newTier = btn.dataset.tier;
-          btn.disabled = true;
-          try {
-            await updateDoc(doc(db, "users", targetId), {
-              tier: newTier,
-              updatedByAdminAt: serverTimestamp()
-            });
-            toast(`Graduated user to ${newTier.toUpperCase()}! ✨`);
-          } catch (err) {
-            toast("❌ Could not update tier: " + (err.message || "Check Firestore rules"));
-          } finally {
-            btn.disabled = false;
+            <span class="tierBadge tier-${tier}">${tier.toUpperCase()}</span>
+          </div>
+          ${
+            mAdmin
+              ? `<div style="font-size:11px;color:#FFD700;margin-top:6px;font-weight:700">👑 Admin is already in Premium</div>`
+              : `<div class="tierActions">
+                  <button type="button" class="tierBtn ${tier === "classic" ? "current" : ""}" data-uid="${escapeHtml(m.id)}" data-tier="classic">⭐ Classic</button>
+                  <button type="button" class="tierBtn ${tier === "vip" ? "current" : ""}" data-uid="${escapeHtml(m.id)}" data-tier="vip">👑 VIP</button>
+                  <button type="button" class="tierBtn ${tier === "premium" ? "current" : ""}" data-uid="${escapeHtml(m.id)}" data-tier="premium">💎 Premium</button>
+                </div>`
           }
-        });
+        </div>
+      `;
+    }).join("");
+
+    memberListEl.querySelectorAll(".tierBtn").forEach((btnEl) => {
+      btnEl.addEventListener("click", async () => {
+        const targetId = btnEl.dataset.uid;
+        const newTier = btnEl.dataset.tier;
+        btnEl.disabled = true;
+        try {
+          await updateDoc(doc(db, "users", targetId), {
+            tier: newTier,
+            updatedByAdminAt: serverTimestamp()
+          });
+          toast(`Graduated to ${newTier.toUpperCase()} ✨`);
+        } catch (err) {
+          toast("❌ Update failed: " + (err.message || "Firestore error"));
+        } finally {
+          btnEl.disabled = false;
+        }
       });
-    },
-    (err) => {
-      console.error("Admin directory listener error:", err);
-      memberListEl.innerHTML = `<p style="font-size:12px;color:#FF5252">⚠️ Enable Firestore Database in Firebase Console to view live members.</p>`;
-    }
-  );
+    });
+  });
 }
 
 async function enterDashboard(sessionData) {
   cleanupListeners();
   loginPage.style.display = "none";
   dashPage.style.display = "block";
+  if (typeof placeBtn === "function") placeBtn();
 
   const docId = sessionData.id;
   const adminFlag = isAdminEmail(sessionData.email);
@@ -510,17 +902,14 @@ async function enterDashboard(sessionData) {
     role: adminFlag ? "admin" : "user",
     lastSeen: serverTimestamp()
   };
-
-  if (adminFlag) {
-    initialRecord.tier = "premium";
-  }
+  if (adminFlag) initialRecord.tier = "premium";
 
   applyTierUI({ ...initialRecord, tier: adminFlag ? "premium" : "classic" });
 
   try {
     await setDoc(userRef, initialRecord, { merge: true });
   } catch (err) {
-    console.warn("Firestore profile sync note:", err);
+    console.warn("Firestore sync note:", err);
   }
 
   unsubCurrentUser = onSnapshot(userRef, (snap) => {
@@ -541,11 +930,7 @@ async function enterDashboard(sessionData) {
 
   if (lastGreetedKey !== docId) {
     lastGreetedKey = docId;
-    toast(
-      adminFlag
-        ? `Welcome Admin ${initialRecord.name}! 🛡️💎`
-        : `Welcome, ${initialRecord.name}! 💡`
-    );
+    toast(adminFlag ? `Welcome Admin ${initialRecord.name}! 🛡️💎` : `Good Morning, ${initialRecord.name} 👋`);
     window.scrollTo(0, 0);
   }
 }
@@ -564,7 +949,7 @@ tabLogin.addEventListener("click", () => {
   emailForm.classList.remove("hidden");
   createForgotForm.classList.add("hidden");
   authTitle.innerText = "Welcome back, Star 👋";
-  authSub.innerText = "Login to your study dashboard with Email, Google, or as a Visitor.";
+  authSub.innerText = "Sign in with Email, Google, or enter as a Visitor.";
   setMsg("");
 });
 
@@ -574,7 +959,7 @@ tabCreateForgot.addEventListener("click", () => {
   emailForm.classList.add("hidden");
   createForgotForm.classList.remove("hidden");
   authTitle.innerText = "Create Account / Recovery 🔐";
-  authSub.innerText = "Enter your name, phone number & email to get a 6-digit code.";
+  authSub.innerText = "Enter your name, phone number & email for a 6-digit code.";
   setMsg("");
 });
 
@@ -582,15 +967,9 @@ emailForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const email = emailInput.value.trim();
   const pass = passInput.value;
-
-  if (!email || !pass) {
-    setMsg("❌ Fill Email & Password", true);
-    return;
-  }
-
+  if (!email || !pass) return setMsg("❌ Fill Email & Password", true);
   emailBtn.disabled = true;
   setMsg("Signing in...");
-
   try {
     await signInWithEmailAndPassword(auth, email, pass);
     clearAllInputs();
@@ -606,38 +985,24 @@ sendCodeBtn.addEventListener("click", () => {
   const name = regNameInput.value.trim();
   const phone = regPhoneInput.value.trim();
   const email = regEmailInput.value.trim();
-
   if (!name || !phone || !email) {
-    setMsg("❌ Please enter your Name, Phone Number, and Email", true);
-    return;
+    return setMsg("❌ Enter Name, Phone Number & Email", true);
   }
-
   const code = String(Math.floor(100000 + Math.random() * 900000));
   active6DigitCode = code;
   pendingUser = { name, phone, email };
-
   codeStep.classList.remove("hidden");
-  codeHint.innerText = `🔐 Your 6-digit verification code for ${email} is: ${code} — enter it below to enter the dashboard.`;
+  codeHint.innerText = `🔐 6-digit code for ${email}: ${code} — enter below to enter.`;
   setMsg("📩 Enter the 6-digit code below!");
   codeInput.focus();
 });
 
 verifyEnterBtn.addEventListener("click", async () => {
   const entered = codeInput.value.trim();
-
-  if (!active6DigitCode || !pendingUser) {
-    setMsg("❌ Tap 'Send 6-Digit Code' first", true);
-    return;
-  }
-
-  if (entered !== active6DigitCode) {
-    setMsg("❌ Incorrect 6-digit code. Try again.", true);
-    return;
-  }
+  if (!active6DigitCode || !pendingUser) return setMsg("❌ Tap 'Send 6-Digit Code' first", true);
+  if (entered !== active6DigitCode) return setMsg("❌ Incorrect 6-digit code", true);
 
   verifyEnterBtn.disabled = true;
-  setMsg("✅ Verified! Entering dashboard...");
-
   const cleanEmail = pendingUser.email.toLowerCase();
   const sessionObj = {
     id: `email_${cleanEmail.replace(/[^a-z0-9]/g, "_")}`,
@@ -646,18 +1011,12 @@ verifyEnterBtn.addEventListener("click", async () => {
     email: pendingUser.email,
     accessType: "member"
   };
-
   localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessionObj));
 
   try {
-    const tempPass = `Delight#${active6DigitCode}`;
-    const cred = await createUserWithEmailAndPassword(auth, pendingUser.email, tempPass);
-    if (cred.user) {
-      await updateProfile(cred.user, { displayName: pendingUser.name });
-    }
-  } catch {
-    // Existing Firebase Auth user or custom code session continues seamlessly
-  }
+    const cred = await createUserWithEmailAndPassword(auth, pendingUser.email, `Delight#${active6DigitCode}`);
+    if (cred.user) await updateProfile(cred.user, { displayName: pendingUser.name });
+  } catch {}
 
   clearAllInputs();
   setMsg("");
@@ -680,11 +1039,10 @@ googleBtn.addEventListener("click", async () => {
 });
 
 visitorBtn.addEventListener("click", () => {
-  const visitorId = getOrCreateVisitorId();
-  const shortTag = visitorId.slice(-4).toUpperCase();
+  const vid = getOrCreateVisitorId();
   const sessionObj = {
-    id: visitorId,
-    name: `Visitor #${shortTag}`,
+    id: vid,
+    name: `Visitor #${vid.slice(-4).toUpperCase()}`,
     email: "",
     phone: "",
     accessType: "visitor"
@@ -698,53 +1056,18 @@ visitorBtn.addEventListener("click", () => {
 logoutBtn.addEventListener("click", async () => {
   localStorage.removeItem(SESSION_STORAGE_KEY);
   lastGreetedKey = null;
-  try {
-    if (auth.currentUser) await signOut(auth);
-  } catch {}
+  try { if (auth.currentUser) await signOut(auth); } catch {}
   goLogin();
-  toast("Logged out. See you soon 💡");
-});
-
-vipBtn.addEventListener("click", () => {
-  const t = currentMemberData && isAdminEmail(currentMemberData.email)
-    ? "premium"
-    : (currentMemberData && currentMemberData.tier) || "classic";
-  toast(`Your current plan: ${t.toUpperCase()} ✨`);
-});
-
-document.querySelectorAll(".item[data-toast]").forEach((el) => {
-  el.addEventListener("click", () => toast(el.dataset.toast));
-});
-
-document.querySelectorAll(".task").forEach((task) => {
-  const cb = task.querySelector("input[type='checkbox']");
-  task.addEventListener("click", (e) => {
-    if (e.target !== cb) cb.checked = !cb.checked;
-    task.classList.toggle("done", cb.checked);
-  });
-});
-
-document.querySelectorAll(".nav div[data-nav]").forEach((el) => {
-  el.addEventListener("click", () => {
-    document.querySelectorAll(".nav div").forEach((d) => d.classList.remove("active"));
-    el.classList.add("active");
-    toast(el.dataset.nav + " opened");
-  });
+  toast("Logged out 💡");
 });
 
 onAuthStateChanged(auth, (user) => {
   const savedSession = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
   if (user) {
     const cleanEmail = (user.email || "").toLowerCase();
-    const docId = cleanEmail
-      ? `email_${cleanEmail.replace(/[^a-z0-9]/g, "_")}`
-      : user.uid;
     enterDashboard({
-      id: docId,
-      name:
-        user.displayName ||
-        (savedSession && savedSession.name) ||
-        (user.email ? user.email.split("@")[0] : "Student"),
+      id: cleanEmail ? `email_${cleanEmail.replace(/[^a-z0-9]/g, "_")}` : user.uid,
+      name: user.displayName || (savedSession && savedSession.name) || (user.email ? user.email.split("@")[0] : "Student"),
       email: user.email || "",
       phone: (savedSession && savedSession.phone) || "",
       accessType: "member"
