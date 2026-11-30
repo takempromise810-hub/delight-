@@ -50,12 +50,17 @@ body.theme-light .forumBody{color:#111827}
 /* LOGIN PAGE */
 #loginPage{padding:24px 20px;max-width:420px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
 .logo{text-align:center}
-.logoCircle{width:92px;height:92px;border-radius:50%;margin:0 auto;padding:4px;background:linear-gradient(135deg,#FFD700,#FF8F00);box-shadow:0 0 32px rgba(255,193,7,.5);animation:floatLogo 3s ease-in-out infinite;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.logoCircle{width:92px;height:92px;border-radius:50%;margin:0 auto;padding:4px;background:linear-gradient(135deg,#FFD700,#FF8F00);box-shadow:0 0 32px rgba(255,193,7,.5);animation:floatLogo 3s ease-in-out infinite;display:flex;align-items:center;justify-content:center;position:relative}
 .logoCircle img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#000}
 @keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.logo h1{font-size:30px;letter-spacing:2px;margin-top:10px}
-.logo h1 span{color:#FFC107}
-.logo p{font-size:11px;color:#aaa;letter-spacing:1.2px;margin-top:4px}
+
+/* FASCINATING ANIMATED BRAND TITLE */
+.brandTitle{font-size:34px;letter-spacing:3.5px;margin-top:12px;font-weight:900;display:inline-block;background:linear-gradient(110deg,#FFF3A1 0%,#FFD700 24%,#FF6B00 48%,#00E5FF 72%,#FFD700 100%);background-size:240% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:delightShimmer 4.2s linear infinite,delightPulseFloat 2.8s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(255,193,7,.42))}
+.brandTitle span{font-size:38px;font-weight:900}
+@keyframes delightShimmer{0%{background-position:0% center}100%{background-position:240% center}}
+@keyframes delightPulseFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.03)}}
+
+.logo p{font-size:11px;color:#aaa;letter-spacing:1.2px;margin-top:5px}
 .vipBadge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:900;margin-top:12px}
 .card{background:#1A1D24;border:1px solid #2A2E38;border-radius:20px;padding:20px;margin-top:18px}
 .card h3{font-size:16px}
@@ -79,11 +84,12 @@ body.theme-light .forumBody{color:#111827}
 .input span{margin-right:10px}
 .input input{border:none;outline:none;background:transparent;color:#fff;width:100%;font-size:14px}
 .input input::placeholder{color:#666}
+.eyeToggleBtn{background:transparent;border:none;color:#FFC107;font-size:16px;line-height:1;padding:0 0 0 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.eyeToggleBtn:active{transform:scale(.9)}
 .btn{width:100%;border:none;padding:13px 14px;border-radius:12px;font-weight:900;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn:disabled{opacity:.6;cursor:not-allowed}
 .btnGold{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111}
 .btnDark{background:#252934;color:#FFD700;border:1px solid #383E4D;margin-bottom:10px}
-.btnVisitor{background:#14171D;color:#ccc;border:1px solid #2A2E38;margin-top:10px;padding:12px;font-size:13px}
 .codeSection{margin-top:6px;padding-top:10px;border-top:1px dashed #2A2E38}
 .codeNote{font-size:11.5px;color:#FFC107;margin-bottom:8px;background:rgba(255,193,7,.1);padding:8px 10px;border-radius:10px;border:1px solid rgba(255,193,7,.3)}
 .divider{display:flex;align-items:center;text-align:center;margin:14px 0 12px;color:#777;font-size:11px;font-weight:800}
@@ -309,23 +315,23 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
 <!-- LOGIN -->
 <div id="loginPage">
   <div class="logo">
-    <div class="logoCircle" id="loginLogoCircle" title="Choose photo from Camera or Gallery">
+    <div class="logoCircle" id="loginLogoCircle" title="DELIGHT Logo">
       <img id="loginLogoImg" src="20261129_131632.png" alt="DELIGHT Logo">
     </div>
-    <h1>DELIGHT<span>.</span></h1>
+    <h1 class="brandTitle">DELIGHT<span>.</span></h1>
     <p>STUDY CALM • LEARN WITH CLARITY</p>
     <div class="vipBadge">👑 CLASSIC • VIP • PREMIUM</div>
   </div>
 
   <div class="card">
     <h3 id="authTitle">Welcome back, Star 👋</h3>
-    <p id="authSub">Choose your photo (optional), then sign in with Email, Google, or as a Visitor.</p>
+    <p id="authSub">Choose your photo (optional), then sign in with Email or Google.</p>
 
     <div class="photoPickerBox">
       <img id="loginPhotoPreview" class="photoPreview" src="20261129_131632.png" alt="Profile Photo Preview">
       <div class="photoPickerInfo">
         <b id="photoPickerStatus">Your Profile Photo</b>
-        <small>Snap with Camera or pick from Gallery for your header.</small>
+        <small>Snap with Camera or pick from Gallery for your profile.</small>
         <div class="photoBtns">
           <button type="button" class="miniPickBtn" id="pickCameraBtn">📷 Camera</button>
           <button type="button" class="miniPickBtn" id="pickGalleryBtn">🖼️ Gallery</button>
@@ -340,7 +346,11 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
 
     <form id="emailForm">
       <div class="input"><span>✉️</span><input id="email" type="email" placeholder="Email Address" autocomplete="email" required></div>
-      <div class="input"><span>🔒</span><input id="pass" type="password" placeholder="Password" autocomplete="current-password" required></div>
+      <div class="input">
+        <span>🔒</span>
+        <input id="pass" type="password" placeholder="Password" autocomplete="current-password" required>
+        <button type="button" class="eyeToggleBtn" id="togglePassBtn" aria-label="Show or hide password" title="Show or hide password">👁️</button>
+      </div>
       <button type="submit" id="emailBtn" class="btn btnGold">ENTER STUDY SPACE</button>
     </form>
 
@@ -363,7 +373,6 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
       <span>Continue with Google</span>
     </button>
 
-    <button type="button" id="visitorBtn" class="btn btnVisitor">👁️ Continue as Visitor</button>
     <div class="msg" id="msg"></div>
   </div>
 </div>
@@ -411,10 +420,10 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
     <!-- ADMIN CONTROL PANEL (ONLY FOR takemmpromise810@gmail.com) -->
     <section id="adminPanel" class="adminSection hidden">
       <div class="adminHeader">
-        <h3>🛡️ Admin Control • All Users &amp; Visitors</h3>
+        <h3>🛡️ Admin Control • All Users</h3>
         <span class="countPill" id="memberCount">0</span>
       </div>
-      <p class="adminSub">Admin is <b>Premium</b>. Graduate any member or visitor to <b>Classic</b>, <b>VIP</b>, or <b>Premium</b>.</p>
+      <p class="adminSub">Admin is <b>Premium</b>. Graduate any member to <b>Classic</b>, <b>VIP</b>, or <b>Premium</b>.</p>
       <div id="memberList"></div>
     </section>
 
@@ -482,7 +491,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
     <div class="profileHeroCard">
       <div class="profileLeftInfo" id="hubNameEmailBox" onclick="openHubNameEditor()">
         <b id="hubDisplayName">DELIGHT STUDENT</b>
-        <small id="hubDisplayEmail">No email linked (Visitor)</small>
+        <small id="hubDisplayEmail">No email linked</small>
         <span>✏️ Tap name to edit (Email locked)</span>
       </div>
       <div class="profileRightAvatar" id="hubRightAvatar" onclick="openHubPhotoOptions()" title="Change Photo">
@@ -734,7 +743,6 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
         <span>Add Google Account</span>
       </button>
 
-      <button type="button" id="addVisitorBtn" class="btn btnVisitor">👁️ Add New Visitor Profile</button>
       <div class="msg" id="addMsg"></div>
     </div>
   </div>
@@ -1173,7 +1181,6 @@ const DEFAULT_ADMIN_PROPOSER = "Takem Promise";
 const DEFAULT_LOGO = "20261129_131632.png";
 const SESSION_STORAGE_KEY = "delight_session_v2";
 const SAVED_ACCOUNTS_KEY = "delight_saved_accounts_v1";
-const VISITOR_ID_KEY = "delight_visitor_id_v1";
 const PHOTO_STORAGE_KEY = "delight_user_photo_v1";
 const FORUM_LOCAL_KEY = "delight_forum_posts_v1";
 const NOTIFS_LOCAL_KEY = "delight_notifs_v1";
@@ -1204,12 +1211,37 @@ const ai = getAI(app, { backend: new GoogleAIBackend() });
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 
-// PHOTO PICKER (CAMERA OR GALLERY) WITH COMPRESSION
+function formatFriendlyAuthError(err, fallback = "Unable to sign in. Please try again.") {
+  const code = String((err && err.code) || "").toLowerCase();
+  const rawMsg = String((err && err.message) || "").toLowerCase();
+  if (
+    code.includes("invalid-credential") ||
+    code.includes("wrong-password") ||
+    code.includes("user-not-found") ||
+    code.includes("invalid-email") ||
+    rawMsg.includes("invalid-credential") ||
+    rawMsg.includes("wrong-password") ||
+    rawMsg.includes("user-not-found")
+  ) {
+    return "Wrong email or password";
+  }
+  if (code.includes("network-request-failed") || rawMsg.includes("network")) {
+    return "Connection problem. Please check your internet and try again.";
+  }
+  if (code.includes("popup-closed-by-user")) {
+    return "Sign-in was cancelled.";
+  }
+  if (code.includes("too-many-requests")) {
+    return "Too many attempts. Please wait a moment and try again.";
+  }
+  return fallback;
+}
+
+// PHOTO PICKER (CAMERA OR GALLERY) — UPDATES USER PROFILE AVATAR ONLY, NEVER THE APP LOGO
 const cameraInput = document.getElementById("cameraInput");
 const galleryInput = document.getElementById("galleryInput");
 const pickCameraBtn = document.getElementById("pickCameraBtn");
 const pickGalleryBtn = document.getElementById("pickGalleryBtn");
-const loginLogoCircle = document.getElementById("loginLogoCircle");
 const loginLogoImg = document.getElementById("loginLogoImg");
 const loginPhotoPreview = document.getElementById("loginPhotoPreview");
 const photoPickerStatus = document.getElementById("photoPickerStatus");
@@ -1222,15 +1254,17 @@ let selectedPhotoDataUrl = localStorage.getItem(PHOTO_STORAGE_KEY) || "";
 let activeSession = null;
 let allKnownMembers = [];
 
-function applyPhotoToUI(photoUrl) {
-  const src = photoUrl || DEFAULT_LOGO;
-  loginLogoImg.src = src;
-  loginPhotoPreview.src = src;
-  headerAvatarImg.src = src;
-  menuAvatarImg.src = src;
-  forumMyAvatar.src = src;
-  hubAvatarImg.src = src;
-  if (photoUrl) {
+loginLogoImg.src = DEFAULT_LOGO;
+
+function applyUserPhotoOnly(photoUrl) {
+  const userSrc = photoUrl || DEFAULT_LOGO;
+  loginLogoImg.src = DEFAULT_LOGO;
+  loginPhotoPreview.src = userSrc;
+  headerAvatarImg.src = userSrc;
+  menuAvatarImg.src = userSrc;
+  forumMyAvatar.src = userSrc;
+  hubAvatarImg.src = userSrc;
+  if (photoUrl && photoUrl !== DEFAULT_LOGO) {
     photoPickerStatus.innerText = "Photo Selected ✓";
   } else {
     photoPickerStatus.innerText = "Your Profile Photo";
@@ -1238,7 +1272,7 @@ function applyPhotoToUI(photoUrl) {
 }
 
 if (selectedPhotoDataUrl) {
-  applyPhotoToUI(selectedPhotoDataUrl);
+  applyUserPhotoOnly(selectedPhotoDataUrl);
 }
 
 function triggerPhotoPick(source = "gallery") {
@@ -1253,7 +1287,6 @@ function triggerPhotoPick(source = "gallery") {
 
 pickCameraBtn.addEventListener("click", () => triggerPhotoPick("camera"));
 pickGalleryBtn.addEventListener("click", () => triggerPhotoPick("gallery"));
-loginLogoCircle.addEventListener("click", () => triggerPhotoPick("gallery"));
 
 async function compressImageFile(file) {
   return new Promise((resolve, reject) => {
@@ -1291,7 +1324,7 @@ async function handleChosenPhoto(file) {
     const dataUrl = await compressImageFile(file);
     selectedPhotoDataUrl = dataUrl;
     localStorage.setItem(PHOTO_STORAGE_KEY, dataUrl);
-    applyPhotoToUI(dataUrl);
+    applyUserPhotoOnly(dataUrl);
     toast("Profile photo updated 📸");
 
     if (activeSession && activeSession.id) {
@@ -1336,7 +1369,7 @@ function getSelectedPeerForAdmin() {
 
 function syncProfileHubData(focusMode = "") {
   const currentName = activeSession
-    ? (activeSession.name || (activeSession.email ? activeSession.email.split("@")[0] : "Visitor"))
+    ? (activeSession.name || (activeSession.email ? activeSession.email.split("@")[0] : "Member"))
     : "DELIGHT STUDENT";
   const currentEmail = activeSession && activeSession.email
     ? activeSession.email
@@ -1347,7 +1380,7 @@ function syncProfileHubData(focusMode = "") {
   hubDisplayEmailEl.innerText = currentEmail;
   hubNameInput.value = currentName;
   hubEmailLockedInput.value = currentEmail;
-  applyPhotoToUI(selectedPhotoDataUrl || (activeSession && activeSession.photoURL) || "");
+  applyUserPhotoOnly(selectedPhotoDataUrl || (activeSession && activeSession.photoURL) || "");
 
   if (adminFlag) {
     const peer = getSelectedPeerForAdmin();
@@ -1848,7 +1881,7 @@ function renderSavedAccounts() {
     .map((acc) => {
       const isCurrent = acc.id === currentId;
       const label = escapeHtml(acc.name || (acc.email ? acc.email.split("@")[0] : "Account"));
-      const detail = escapeHtml(acc.email || (acc.phone ? acc.phone : "Visitor Profile"));
+      const detail = escapeHtml(acc.email || (acc.phone ? acc.phone : "Member"));
       const tier = escapeHtml((acc.tier || (isAdminEmail(acc.email) ? "PREMIUM" : "CLASSIC")).toUpperCase());
       const av = escapeHtml(acc.photoURL || DEFAULT_LOGO);
       return `
@@ -1874,7 +1907,7 @@ function renderSavedAccounts() {
         selectedPhotoDataUrl = chosen.photoURL;
         localStorage.setItem(PHOTO_STORAGE_KEY, chosen.photoURL);
       }
-      applyPhotoToUI(chosen.photoURL || "");
+      applyUserPhotoOnly(chosen.photoURL || "");
       closeSheets();
       lastGreetedKey = null;
       enterDashboard(chosen);
@@ -1903,7 +1936,6 @@ const addCodeHint = document.getElementById("addCodeHint");
 const addCodeInput = document.getElementById("addCodeInput");
 const addVerifyEnterBtn = document.getElementById("addVerifyEnterBtn");
 const addGoogleBtn = document.getElementById("addGoogleBtn");
-const addVisitorBtn = document.getElementById("addVisitorBtn");
 const addMsgEl = document.getElementById("addMsg");
 
 let addCodeValue = "";
@@ -1976,7 +2008,7 @@ addEmailForm.addEventListener("submit", async (e) => {
       accessType: "member"
     });
   } catch (err) {
-    setAddMsg("❌ " + (err.message || "Could not sign in"), true);
+    setAddMsg("❌ " + formatFriendlyAuthError(err), true);
   } finally {
     addEmailBtn.disabled = false;
   }
@@ -2039,23 +2071,10 @@ addGoogleBtn.addEventListener("click", async () => {
       accessType: "member"
     });
   } catch (err) {
-    setAddMsg("❌ " + (err.message || "Google sign-in failed"), true);
+    setAddMsg("❌ " + formatFriendlyAuthError(err, "Google sign-in could not be completed."), true);
   } finally {
     addGoogleBtn.disabled = false;
   }
-});
-
-addVisitorBtn.addEventListener("click", () => {
-  const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
-  const vid = `visitor_${suffix.toLowerCase()}_${Date.now().toString(36).slice(-3)}`;
-  activateAddedSession({
-    id: vid,
-    name: `Visitor #${suffix}`,
-    email: "",
-    phone: "",
-    photoURL: selectedPhotoDataUrl || DEFAULT_LOGO,
-    accessType: "visitor"
-  });
 });
 
 // ADMIN-ONLY NOTIFICATIONS (HEADING + BODY) WITH MANDATORY 🙏🏻 REACTION & BLUR LOCK
@@ -2490,7 +2509,7 @@ window.sendForumMessage = async function () {
   if (!text) return;
 
   const senderName = activeSession
-    ? (activeSession.name || (activeSession.email ? activeSession.email.split("@")[0] : "Visitor"))
+    ? (activeSession.name || (activeSession.email ? activeSession.email.split("@")[0] : "Member"))
     : "Member";
   const senderId = activeSession ? activeSession.id : "guest";
   const tierLabel = activeSession && isAdminEmail(activeSession.email)
@@ -2587,7 +2606,7 @@ function withTimeout(promise, ms = 20000) {
   return Promise.race([
     promise,
     new Promise((_, reject) =>
-      setTimeout(() => reject(new Error("Request timed out (20s). Check internet or reCAPTCHA allowed domain.")), ms)
+      setTimeout(() => reject(new Error("Request timed out. Please check your connection and try again.")), ms)
     )
   ]);
 }
@@ -2644,13 +2663,11 @@ window.sendAI = async function () {
     }
   }
 
-  botMsg.contentDiv.innerHTML = `⚠️ <b>Delight's AI error:</b> ${escapeAndFormat(
-    (lastError && lastError.message) || "Could not reach Gemini. Verify Firebase AI Logic & App Check."
-  )}`;
+  botMsg.contentDiv.innerHTML = `⚠️ <b>Delight's AI:</b> Unable to respond right now. Please try again.`;
   botMsg.metaDiv.innerText = formatSentDate(new Date());
 };
 
-// AUTH, VISITOR TRACKING & ADMIN TIER GRADUATION
+// AUTH & ADMIN TIER GRADUATION
 const loginPage = document.getElementById("loginPage");
 const dashPage = document.getElementById("dashPage");
 const tabLogin = document.getElementById("tabLogin");
@@ -2661,6 +2678,7 @@ const authSub = document.getElementById("authSub");
 const emailForm = document.getElementById("emailForm");
 const emailInput = document.getElementById("email");
 const passInput = document.getElementById("pass");
+const togglePassBtn = document.getElementById("togglePassBtn");
 const emailBtn = document.getElementById("emailBtn");
 
 const createForgotForm = document.getElementById("createForgotForm");
@@ -2674,7 +2692,6 @@ const codeInput = document.getElementById("codeInput");
 const verifyEnterBtn = document.getElementById("verifyEnterBtn");
 
 const googleBtn = document.getElementById("googleBtn");
-const visitorBtn = document.getElementById("visitorBtn");
 const menuLogoutBtn = document.getElementById("menuLogoutBtn");
 const msgEl = document.getElementById("msg");
 
@@ -2687,6 +2704,14 @@ let pendingUser = null;
 let lastGreetedKey = null;
 let unsubCurrentUser = null;
 let unsubAllMembers = null;
+
+togglePassBtn.addEventListener("click", () => {
+  const isHidden = passInput.type === "password";
+  passInput.type = isHidden ? "text" : "password";
+  togglePassBtn.innerText = isHidden ? "🙈" : "👁️";
+  togglePassBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+  togglePassBtn.setAttribute("title", isHidden ? "Hide password" : "Show password");
+});
 
 function toast(t) {
   const el = document.getElementById("toast");
@@ -2705,18 +2730,11 @@ function isAdminEmail(email) {
   return (email || "").trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
 }
 
-function getOrCreateVisitorId() {
-  let vid = localStorage.getItem(VISITOR_ID_KEY);
-  if (!vid) {
-    vid = "visitor_" + Math.random().toString(36).slice(2, 10);
-    localStorage.setItem(VISITOR_ID_KEY, vid);
-  }
-  return vid;
-}
-
 function clearAllInputs() {
   emailInput.value = "";
   passInput.value = "";
+  passInput.type = "password";
+  togglePassBtn.innerText = "👁️";
   regNameInput.value = "";
   regPhoneInput.value = "";
   regEmailInput.value = "";
@@ -2736,7 +2754,7 @@ function cleanupListeners() {
 function applyTierUI(member) {
   const adminFlag = isAdminEmail(member.email);
   const tier = adminFlag ? "premium" : (member.tier || "classic").toLowerCase();
-  const displayName = (member.name || (member.email ? member.email.split("@")[0] : "VISITOR")).toUpperCase();
+  const displayName = (member.name || (member.email ? member.email.split("@")[0] : "MEMBER")).toUpperCase();
   const subtitleText = member.phone
     ? `${member.phone} • ${tier.toUpperCase()}`
     : (member.email ? `${member.email} • ${tier.toUpperCase()}` : `DELIGHT ${tier.toUpperCase()} • STUDY SPACE`);
@@ -2748,10 +2766,10 @@ function applyTierUI(member) {
     upsertSavedAccount(activeSession);
   }
 
-  if (member.photoURL && !selectedPhotoDataUrl) {
+  if (member.photoURL && member.photoURL !== DEFAULT_LOGO && !selectedPhotoDataUrl) {
     selectedPhotoDataUrl = member.photoURL;
     localStorage.setItem(PHOTO_STORAGE_KEY, member.photoURL);
-    applyPhotoToUI(member.photoURL);
+    applyUserPhotoOnly(member.photoURL);
   }
 
   document.getElementById("helloName").innerText = displayName;
@@ -2812,7 +2830,7 @@ function startMembersDirectoryListener(showAdminPanel = false) {
       const mAdmin = isAdminEmail(m.email);
       const tier = mAdmin ? "premium" : (m.tier || "classic").toLowerCase();
       const name = escapeHtml(m.name || "Unnamed");
-      const meta = m.email ? escapeHtml(m.email) : `Visitor: ${escapeHtml(m.id)}`;
+      const meta = m.email ? escapeHtml(m.email) : `Member: ${escapeHtml(m.id)}`;
       const phone = m.phone ? ` • ${escapeHtml(m.phone)}` : "";
 
       return `
@@ -2848,8 +2866,8 @@ function startMembersDirectoryListener(showAdminPanel = false) {
             updatedByAdminAt: serverTimestamp()
           });
           toast(`Graduated to ${newTier.toUpperCase()} ✨`);
-        } catch (err) {
-          toast("❌ Update failed: " + (err.message || "Firestore error"));
+        } catch {
+          toast("❌ Could not update tier right now.");
         } finally {
           btnEl.disabled = false;
         }
@@ -2878,7 +2896,7 @@ async function enterDashboard(sessionData) {
   loginPage.style.display = "none";
   dashPage.style.display = "block";
   if (typeof placeBtn === "function") placeBtn();
-  applyPhotoToUI(activeSession.photoURL === DEFAULT_LOGO ? "" : activeSession.photoURL);
+  applyUserPhotoOnly(activeSession.photoURL === DEFAULT_LOGO ? "" : activeSession.photoURL);
   renderNotifications();
   renderDailyDelight();
 
@@ -2887,7 +2905,7 @@ async function enterDashboard(sessionData) {
   const userRef = doc(db, "users", docId);
 
   const initialRecord = {
-    name: activeSession.name || (activeSession.email ? activeSession.email.split("@")[0] : "Visitor"),
+    name: activeSession.name || (activeSession.email ? activeSession.email.split("@")[0] : "Member"),
     email: activeSession.email || "",
     phone: activeSession.phone || "",
     photoURL: activeSession.photoURL || "",
@@ -2902,7 +2920,7 @@ async function enterDashboard(sessionData) {
   try {
     await setDoc(userRef, initialRecord, { merge: true });
   } catch (err) {
-    console.warn("Firestore sync note:", err);
+    console.warn("Profile sync note:", err);
   }
 
   unsubCurrentUser = onSnapshot(userRef, (snap) => {
@@ -2926,6 +2944,7 @@ async function enterDashboard(sessionData) {
 
 function goLogin() {
   activeSession = null;
+  loginLogoImg.src = DEFAULT_LOGO;
   document.body.classList.remove("notif-locked");
   notifLockBanner.classList.add("hidden");
   setReplyTarget(null);
@@ -2942,7 +2961,7 @@ tabLogin.addEventListener("click", () => {
   emailForm.classList.remove("hidden");
   createForgotForm.classList.add("hidden");
   authTitle.innerText = "Welcome back, Star 👋";
-  authSub.innerText = "Choose your photo (optional), then sign in with Email, Google, or as a Visitor.";
+  authSub.innerText = "Choose your photo (optional), then sign in with Email or Google.";
   setMsg("");
 });
 
@@ -2968,7 +2987,7 @@ emailForm.addEventListener("submit", async (e) => {
     clearAllInputs();
     setMsg("");
   } catch (err) {
-    setMsg("❌ " + (err.message || "Login failed"), true);
+    setMsg("❌ " + formatFriendlyAuthError(err), true);
   } finally {
     emailBtn.disabled = false;
   }
@@ -3025,25 +3044,10 @@ googleBtn.addEventListener("click", async () => {
     clearAllInputs();
     setMsg("");
   } catch (err) {
-    setMsg("❌ " + (err.message || "Google sign-in failed"), true);
+    setMsg("❌ " + formatFriendlyAuthError(err, "Google sign-in could not be completed."), true);
   } finally {
     googleBtn.disabled = false;
   }
-});
-
-visitorBtn.addEventListener("click", () => {
-  const vid = getOrCreateVisitorId();
-  const sessionObj = {
-    id: vid,
-    name: `Visitor #${vid.slice(-4).toUpperCase()}`,
-    email: "",
-    phone: "",
-    accessType: "visitor"
-  };
-  localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessionObj));
-  clearAllInputs();
-  setMsg("");
-  enterDashboard(sessionObj);
 });
 
 menuLogoutBtn.addEventListener("click", async () => {
@@ -3060,7 +3064,7 @@ menuLogoutBtn.addEventListener("click", async () => {
       selectedPhotoDataUrl = nextAcct.photoURL;
       localStorage.setItem(PHOTO_STORAGE_KEY, nextAcct.photoURL);
     }
-    applyPhotoToUI(nextAcct.photoURL || "");
+    applyUserPhotoOnly(nextAcct.photoURL || "");
     toast(`Removed account • Opened ${nextAcct.name || "saved account"}`);
     enterDashboard(nextAcct);
     return;
