@@ -65,6 +65,17 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 
 /* STUDY COMPANION DASHBOARD (DARK GOLD) */
 #dashPage{display:none;max-width:520px;margin:0 auto}
+#dashContent{transition:filter .25s ease}
+body.notif-locked #dashContent,
+body.notif-locked .magicBtn,
+body.notif-locked .aiBadge,
+body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:none}
+
+.notifLockBanner{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:165;width:92%;max-width:480px;background:#1A1D24;border:2px solid #FFD700;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.75);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.notifLockBanner b{font-size:12.5px;color:#FFD700;display:block}
+.notifLockBanner small{font-size:11px;color:#E2E8F0;display:block;margin-top:2px}
+.notifLockBanner button{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;border:none;border-radius:12px;padding:8px 12px;font-size:11.5px;font-weight:900;cursor:pointer;flex-shrink:0}
+
 .topbar{display:flex;align-items:center;gap:11px;padding:14px 16px 10px;background:#14171D;border-bottom:1px solid rgba(255,193,7,.18)}
 .topAvatar{width:46px;height:46px;border-radius:50%;border:2px solid #FFC107;background:#1A1D24;overflow:hidden;flex-shrink:0;box-shadow:0 0 14px rgba(255,193,7,.25);cursor:pointer}
 .topAvatar img{width:100%;height:100%;object-fit:cover;display:block}
@@ -92,9 +103,6 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 .aiBadge.hide{opacity:0}
 .longHint{position:fixed;z-index:122;background:#111;color:#FFD700;border:1px solid #FFC107;font-size:11px;padding:6px 12px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .2s;font-weight:800;white-space:nowrap}
 .longHint.show{opacity:1}
-
-.hint{margin:12px 18px 0;background:rgba(255,193,7,.09);border:1px solid rgba(255,193,7,.28);border-radius:12px;padding:10px 12px;font-size:12px;color:#E2E8F0;display:flex;gap:8px;align-items:center}
-.hint b{color:#FFD700}
 
 .hero{margin:14px 18px;background:linear-gradient(135deg,#1E1B08,#2A2305);border:1px solid rgba(255,193,7,.32);color:#fff;border-radius:22px;padding:18px;position:relative;overflow:hidden}
 .hero::after{content:'💡';position:absolute;right:10px;bottom:-10px;font-size:88px;opacity:.14;pointer-events:none}
@@ -125,10 +133,14 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 .subj small{font-size:11px;color:#94A3B8;line-height:1.4;display:block}
 .subj .count{font-size:10px;background:rgba(255,193,7,.14);color:#FFC107;padding:3px 8px;border-radius:20px;display:inline-block;margin-top:8px;font-weight:800}
 
-.daily{margin:14px 18px;background:#1A1D24;border:1px dashed rgba(255,193,7,.45);border-radius:18px;padding:14px;display:flex;gap:10px}
-.daily span{font-size:26px}
-.daily b{font-size:13px;color:#FFD700}
-.daily small{font-size:12px;color:#CBD5E1;line-height:1.5;display:block}
+.daily{margin:14px 18px;background:#1A1D24;border:1px dashed rgba(255,193,7,.45);border-radius:18px;padding:14px;display:flex;gap:10px;align-items:flex-start}
+.daily span{font-size:26px;flex-shrink:0}
+.daily b{font-size:13px;color:#FFD700;display:block}
+.daily small{font-size:12px;color:#CBD5E1;line-height:1.5;display:block;margin-top:3px}
+.dailyAdminBox{margin-top:10px;padding-top:10px;border-top:1px solid #2A2E38}
+.dailyAdminBox textarea{width:100%;background:#0F1115;border:1px solid #2A2E38;border-radius:10px;color:#fff;padding:8px 10px;font-size:12px;resize:vertical;min-height:60px;outline:none}
+.dailyAdminBox textarea:focus{border-color:#FFC107}
+.dailyAdminBox button{margin-top:7px;background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;border:none;border-radius:10px;padding:7px 12px;font-size:11.5px;font-weight:900;cursor:pointer}
 
 /* ADMIN PANEL */
 .adminSection{margin:14px 18px;background:#161922;border:1px solid rgba(255,215,0,.45);border-radius:20px;padding:16px}
@@ -176,11 +188,19 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 .vipMenu button{background:#111;color:#FFD700;border:none;padding:8px 14px;border-radius:20px;font-weight:900;font-size:11px;cursor:pointer}
 
 /* NOTIFICATIONS SHEET */
-.notifSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:150;background:#1A1D24;border:1px solid rgba(255,193,7,.32);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.65);padding:16px 16px 24px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:70vh;overflow-y:auto}
+.notifSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:170;background:#1A1D24;border:1px solid rgba(255,193,7,.35);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.75);padding:16px 16px 24px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:82vh;overflow-y:auto}
 .notifSheet.open{transform:translateY(0)}
+.notifCreateBox{background:#0F1115;border:1px solid rgba(255,215,0,.35);border-radius:14px;padding:12px;margin-top:10px}
+.notifCreateBox label{font-size:10.5px;font-weight:900;color:#FFD700;letter-spacing:1px;display:block;margin-bottom:4px}
+.notifCreateBox input,.notifCreateBox textarea{width:100%;background:#1A1D24;border:1px solid #2A2E38;border-radius:10px;color:#fff;padding:9px 11px;font-size:12.5px;margin-bottom:8px;outline:none}
+.notifCreateBox input:focus,.notifCreateBox textarea:focus{border-color:#FFC107}
 .notifItem{background:#0F1115;border:1px solid #2A2E38;border-radius:14px;padding:12px;margin-top:10px}
-.notifItem b{font-size:13px;color:#FFD700;display:block}
-.notifItem small{font-size:11.5px;color:#CBD5E1;display:block;margin-top:3px;line-height:1.4}
+.notifItem.unreacted{border-color:#FFD700;background:#17150C}
+.notifItem b{font-size:13.5px;color:#FFD700;display:block}
+.notifItem small{font-size:12px;color:#CBD5E1;display:block;margin-top:4px;line-height:1.45}
+.notifFooter{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #252934}
+.prayBtn{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;border:none;border-radius:20px;padding:6px 13px;font-size:12px;font-weight:900;cursor:pointer}
+.prayBtn.done{background:#252934;color:#FFD700;border:1px solid rgba(255,215,0,.45)}
 
 /* ACCOUNT SHEETS (ADD ACCOUNT & SWITCH ACCOUNT) */
 .acctSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:155;background:#1A1D24;border:1px solid rgba(255,193,7,.35);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.75);padding:16px 16px 24px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:84vh;overflow-y:auto}
@@ -302,6 +322,15 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 
 <!-- STUDY COMPANION DASHBOARD -->
 <div id="dashPage">
+  <!-- UNREACTED NOTIFICATION BLUR LOCK BANNER -->
+  <div class="notifLockBanner hidden" id="notifLockBanner">
+    <div>
+      <b>🔒 Screen Blurred • React to Notification</b>
+      <small>You must tap 🙏🏻 on the notification to return your screen to normal.</small>
+    </div>
+    <button type="button" onclick="openNotifs()">Open 🔔</button>
+  </div>
+
   <!-- FLOATING AI CIRCLE WITH 1-SECOND LONG PRESS RING -->
   <button type="button" class="magicBtn pulse" id="magicBtn" aria-label="Delight's AI">
     <svg class="longRing" id="longRing" viewBox="0 0 80 80">
@@ -325,74 +354,76 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
       <button type="button" class="iconPill" id="forumTrigger" title="DELIGHT Member Forum" onclick="openForum()">💬</button>
       <button type="button" class="iconPill" id="notifTrigger" title="Notifications" onclick="openNotifs()">
         🔔
-        <span class="bellBadge" id="bellCount">2</span>
+        <span class="bellBadge" id="bellCount">0</span>
       </button>
     </div>
   </header>
 
-  <div class="hint">
-    💡 <span><b>Tap</b> the circle = Delight's AI. <b>Hold 1 sec</b> = Study Menu (AI Teacher, AI Learner, Videos...). <b>Drag</b> = Move anywhere.</span>
+  <div id="dashContent">
+    <!-- ADMIN CONTROL PANEL (ONLY FOR takemmpromise810@gmail.com) -->
+    <section id="adminPanel" class="adminSection hidden">
+      <div class="adminHeader">
+        <h3>🛡️ Admin Control • All Users &amp; Visitors</h3>
+        <span class="countPill" id="memberCount">0</span>
+      </div>
+      <p class="adminSub">Admin is <b>Premium</b>. Graduate any member or visitor to <b>Classic</b>, <b>VIP</b>, or <b>Premium</b>.</p>
+      <div id="memberList"></div>
+    </section>
+
+    <section class="hero">
+      <small>✨ TODAY'S FOCUS</small>
+      <h1>Learn Pharmacy<br>Without Fear.</h1>
+      <p>Short notes, clear breakdowns, and smart AI that explains like a calm tutor. No noise—just focused study.</p>
+      <button type="button" class="heroBtn" onclick="openAIChat('teacher')">Ask Delight's AI</button>
+      <button type="button" class="heroBtn2" onclick="toast('▶️ Playing: Amikacin in 5 mins')">▶ Watch Video</button>
+    </section>
+
+    <section class="sec">
+      <div class="secTitle"><b>Continue Learning</b><span onclick="toast('All active lessons')">See all</span></div>
+      <div class="continueCard" onclick="toast('Opening: Amikacin Dose Calculation 💊')">
+        <div class="thumb">💊</div>
+        <div style="flex:1">
+          <b>Pharmacy • Amikacin Dose</b>
+          <small>Lesson 4 of 12 • You stopped at 65%</small>
+          <div class="bar"><i></i></div>
+        </div>
+        <span style="color:#FFC107;font-weight:900">▶</span>
+      </div>
+    </section>
+
+    <section class="sec" style="margin-top:12px">
+      <div class="secTitle"><b>Your Subjects</b><span onclick="toast('All subjects unlocked by tier')">View all</span></div>
+      <div class="grid">
+        <div class="subj" onclick="openAIChat('teacher', 'Explain Pharmacology drug calculations and key nursing checks simply.')">
+          <span>💊</span><b>Pharmacy</b><small>Drugs &amp; doses made easy</small><span class="count">12 LESSONS</span>
+        </div>
+        <div class="subj" onclick="openAIChat('teacher', 'Explain human Anatomy & Physiology step by step.')">
+          <span>🧠</span><b>Anatomy</b><small>Systems &amp; functions clearly</small><span class="count">8 LESSONS</span>
+        </div>
+        <div class="subj" onclick="openAIChat('teacher', 'Walk through core Nursing care priorities and clinical reasoning.')">
+          <span>🩺</span><b>Nursing</b><small>Care &amp; clinical practice</small><span class="count">10 LESSONS</span>
+        </div>
+        <div class="subj" onclick="openAIChat('learner', 'Quiz me with a step-by-step dosage or clinical calculation problem.')">
+          <span>🧮</span><b>Calculations</b><small>Dosage &amp; math without fear</small><span class="count">6 LESSONS</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="daily">
+      <span>🌟</span>
+      <div style="flex:1">
+        <b>Delight of the Day</b>
+        <small id="dailyQuoteText">"You don't have to know everything at once to make real progress. One clear concept at a time is enough."</small>
+        <div class="dailyAdminBox hidden" id="dailyAdminBox">
+          <textarea id="dailyInput" placeholder="Write today's Delight of the Day message (Admin only)..."></textarea>
+          <button type="button" id="publishDailyBtn">📌 Post Delight of the Day</button>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <!-- ADMIN CONTROL PANEL (ONLY FOR takemmpromise810@gmail.com) -->
-  <section id="adminPanel" class="adminSection hidden">
-    <div class="adminHeader">
-      <h3>🛡️ Admin Control • All Users &amp; Visitors</h3>
-      <span class="countPill" id="memberCount">0</span>
-    </div>
-    <p class="adminSub">Admin is <b>Premium</b>. Graduate any member or visitor to <b>Classic</b>, <b>VIP</b>, or <b>Premium</b>.</p>
-    <div id="memberList"></div>
-  </section>
-
-  <section class="hero">
-    <small>✨ TODAY'S FOCUS</small>
-    <h1>Learn Pharmacy<br>Without Fear.</h1>
-    <p>Short notes, clear breakdowns, and smart AI that explains like a calm tutor. No noise—just focused study.</p>
-    <button type="button" class="heroBtn" onclick="openAIChat('teacher')">Ask Delight's AI</button>
-    <button type="button" class="heroBtn2" onclick="toast('▶️ Playing: Amikacin in 5 mins')">▶ Watch Video</button>
-  </section>
-
-  <section class="sec">
-    <div class="secTitle"><b>Continue Learning</b><span onclick="toast('All active lessons')">See all</span></div>
-    <div class="continueCard" onclick="toast('Opening: Amikacin Dose Calculation 💊')">
-      <div class="thumb">💊</div>
-      <div style="flex:1">
-        <b>Pharmacy • Amikacin Dose</b>
-        <small>Lesson 4 of 12 • You stopped at 65%</small>
-        <div class="bar"><i></i></div>
-      </div>
-      <span style="color:#FFC107;font-weight:900">▶</span>
-    </div>
-  </section>
-
-  <section class="sec" style="margin-top:12px">
-    <div class="secTitle"><b>Your Subjects</b><span onclick="toast('All subjects unlocked by tier')">View all</span></div>
-    <div class="grid">
-      <div class="subj" onclick="openAIChat('teacher', 'Explain Pharmacology drug calculations and key nursing checks simply.')">
-        <span>💊</span><b>Pharmacy</b><small>Drugs &amp; doses made easy</small><span class="count">12 LESSONS</span>
-      </div>
-      <div class="subj" onclick="openAIChat('teacher', 'Explain human Anatomy & Physiology step by step.')">
-        <span>🧠</span><b>Anatomy</b><small>Systems &amp; functions clearly</small><span class="count">8 LESSONS</span>
-      </div>
-      <div class="subj" onclick="openAIChat('teacher', 'Walk through core Nursing care priorities and clinical reasoning.')">
-        <span>🩺</span><b>Nursing</b><small>Care &amp; clinical practice</small><span class="count">10 LESSONS</span>
-      </div>
-      <div class="subj" onclick="openAIChat('learner', 'Quiz me with a step-by-step dosage or clinical calculation problem.')">
-        <span>🧮</span><b>Calculations</b><small>Dosage &amp; math without fear</small><span class="count">6 LESSONS</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="daily">
-    <span>🌟</span>
-    <div>
-      <b>Delight of the Day</b>
-      <small>"You don't have to know everything at once to make real progress. One clear concept at a time is enough."</small>
-    </div>
-  </section>
-
   <!-- OVERLAY & LONG-PRESS STUDY MENU -->
-  <div class="overlay" id="overlay" onclick="closeSheets()"></div>
+  <div class="overlay" id="overlay" onclick="handleOverlayClick()"></div>
   <aside class="menu" id="menu">
     <div class="menuHead">
       <img id="menuAvatarImg" src="20261129_131632.png" alt="Delight">
@@ -475,7 +506,7 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
       </div>
       <div class="opt logoutOpt" id="menuLogoutBtn">
         <div class="ic">🚪</div>
-        <div><b>Log Out</b><small>Sign out of your study session</small></div>
+        <div><b>Log Out</b><small id="logoutSubText">Sign out of your study session</small></div>
         <span class="arrow">›</span>
       </div>
     </div>
@@ -539,20 +570,25 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
     <div id="savedAccountsList" style="margin-top:8px"></div>
   </div>
 
-  <!-- NOTIFICATIONS SHEET -->
+  <!-- NOTIFICATIONS SHEET (ADMIN CREATES HEADING + BODY; USERS REACT WITH 🙏🏻) -->
   <div class="notifSheet" id="notifSheet">
     <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2A2E38">
-      <b style="font-size:15px;color:#FFD700">🔔 Study Notifications</b>
-      <button type="button" onclick="closeSheets()" style="background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+      <div>
+        <b style="font-size:15px;color:#FFD700;display:block">🔔 Study Notifications</b>
+        <small style="font-size:11px;color:#94A3B8" id="notifHelperSub">React with 🙏🏻 to clear screen blur</small>
+      </div>
+      <button type="button" onclick="handleNotifClose()" style="background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
     </div>
-    <div class="notifItem">
-      <b>💊 Amikacin Dose Calculation (65%)</b>
-      <small>Resume Lesson 4 of 12 and ask Delight's AI to quiz you on renal dosing.</small>
+
+    <div id="adminNotifCreator" class="notifCreateBox hidden">
+      <label for="notifHeadingInput">HEADING</label>
+      <input id="notifHeadingInput" type="text" placeholder="Enter notification heading...">
+      <label for="notifBodyInput">BODY</label>
+      <textarea id="notifBodyInput" placeholder="Enter notification message body..."></textarea>
+      <button type="button" id="sendAdminNotifBtn" class="btn btnGold">📢 SEND TO ALL DEVICES</button>
     </div>
-    <div class="notifItem">
-      <b>💬 DELIGHT Member Forum Live</b>
-      <small>Tap the chat icon at the top to ask questions and reply to fellow members.</small>
-    </div>
+
+    <div id="notifList"></div>
   </div>
 
   <!-- DELIGHT MEMBER FORUM SHEET (COMMUNITY Q&A & CHAT — NO AI) -->
@@ -714,6 +750,26 @@ function closeSheets() {
 }
 window.closeMenu = closeSheets;
 
+window.handleOverlayClick = function () {
+  if (typeof window.hasUnreactedNotifications === "function" && window.hasUnreactedNotifications()) {
+    if (typeof window.toast === "function") {
+      window.toast("React with 🙏🏻 to the notification first!");
+    }
+    return;
+  }
+  closeSheets();
+};
+
+window.handleNotifClose = function () {
+  if (typeof window.hasUnreactedNotifications === "function" && window.hasUnreactedNotifications()) {
+    if (typeof window.toast === "function") {
+      window.toast("Tap 🙏🏻 on the notification so your screen becomes clear!");
+    }
+    return;
+  }
+  closeSheets();
+};
+
 function openMenu() {
   closeSheets();
   menuOpen = true;
@@ -745,6 +801,7 @@ window.openSwitchAccountSheet = function () {
 window.openNotifs = function () {
   closeSheets();
   menuOpen = true;
+  if (typeof window.renderNotifications === 'function') window.renderNotifications();
   notifSheetEl.classList.add('open');
   overlayEl.classList.add('open');
 };
@@ -896,6 +953,9 @@ const SAVED_ACCOUNTS_KEY = "delight_saved_accounts_v1";
 const VISITOR_ID_KEY = "delight_visitor_id_v1";
 const PHOTO_STORAGE_KEY = "delight_user_photo_v1";
 const FORUM_LOCAL_KEY = "delight_forum_posts_v1";
+const NOTIFS_LOCAL_KEY = "delight_notifs_v1";
+const REACTED_NOTIFS_KEY = "delight_reacted_notifs_v1";
+const DAILY_DELIGHT_KEY = "delight_daily_quote_v1";
 
 const app = initializeApp(firebaseConfig);
 
@@ -1025,7 +1085,7 @@ async function handleChosenPhoto(file) {
 cameraInput.addEventListener("change", (e) => handleChosenPhoto(e.target.files[0]));
 galleryInput.addEventListener("change", (e) => handleChosenPhoto(e.target.files[0]));
 
-// MULTI-ACCOUNT STORAGE ("Add Account" & "Switch Account")
+// MULTI-ACCOUNT STORAGE ("Add Account", "Switch Account" & Smart Logout)
 function getSavedAccounts() {
   try {
     const raw = JSON.parse(localStorage.getItem(SAVED_ACCOUNTS_KEY) || "[]");
@@ -1056,12 +1116,14 @@ function upsertSavedAccount(accountObj) {
   }
   saveAccountsList(list);
   syncSwitchAccountVisibility();
+  syncLogoutSubtext();
 }
 
 const menuAddAccountBtn = document.getElementById("menuAddAccountBtn");
 const menuSwitchAccountBtn = document.getElementById("menuSwitchAccountBtn");
 const switchAccountSub = document.getElementById("switchAccountSub");
 const savedAccountsListEl = document.getElementById("savedAccountsList");
+const logoutSubTextEl = document.getElementById("logoutSubText");
 
 function syncSwitchAccountVisibility() {
   const list = getSavedAccounts();
@@ -1073,6 +1135,17 @@ function syncSwitchAccountVisibility() {
   }
 }
 window.syncSwitchAccountVisibility = syncSwitchAccountVisibility;
+
+function syncLogoutSubtext() {
+  const list = getSavedAccounts();
+  const currentId = activeSession ? activeSession.id : "";
+  const others = list.filter((a) => a.id !== currentId);
+  if (others.length > 0) {
+    logoutSubTextEl.innerText = "Removes this account & opens another saved account";
+  } else {
+    logoutSubTextEl.innerText = "Sign out of your study session";
+  }
+}
 
 function renderSavedAccounts() {
   const list = getSavedAccounts();
@@ -1293,6 +1366,237 @@ addVisitorBtn.addEventListener("click", () => {
     photoURL: selectedPhotoDataUrl || DEFAULT_LOGO,
     accessType: "visitor"
   });
+});
+
+// ADMIN-ONLY NOTIFICATIONS (HEADING + BODY) WITH MANDATORY 🙏🏻 REACTION & BLUR LOCK
+const notifListEl = document.getElementById("notifList");
+const adminNotifCreator = document.getElementById("adminNotifCreator");
+const notifHeadingInput = document.getElementById("notifHeadingInput");
+const notifBodyInput = document.getElementById("notifBodyInput");
+const sendAdminNotifBtn = document.getElementById("sendAdminNotifBtn");
+const bellCountEl = document.getElementById("bellCount");
+const notifLockBanner = document.getElementById("notifLockBanner");
+const notifHelperSub = document.getElementById("notifHelperSub");
+
+let notificationsList = JSON.parse(localStorage.getItem(NOTIFS_LOCAL_KEY) || "[]");
+let unsubNotifs = null;
+
+function getReactedMap() {
+  try {
+    return JSON.parse(localStorage.getItem(REACTED_NOTIFS_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveReactedMap(map) {
+  localStorage.setItem(REACTED_NOTIFS_KEY, JSON.stringify(map));
+}
+
+function hasUnreactedNotifications() {
+  if (!activeSession || !notificationsList.length) return false;
+  const reacted = getReactedMap()[activeSession.id] || {};
+  return notificationsList.some((n) => n && n.id && !reacted[n.id]);
+}
+window.hasUnreactedNotifications = hasUnreactedNotifications;
+
+function syncNotificationBlurLock() {
+  const locked = hasUnreactedNotifications();
+  document.body.classList.toggle("notif-locked", locked);
+  notifLockBanner.classList.toggle("hidden", !locked);
+  const unreactedCount = !activeSession
+    ? 0
+    : notificationsList.filter((n) => n && n.id && !(getReactedMap()[activeSession.id] || {})[n.id]).length;
+  bellCountEl.innerText = String(unreactedCount > 0 ? unreactedCount : notificationsList.length);
+}
+
+function renderNotifications() {
+  const adminFlag = activeSession && isAdminEmail(activeSession.email);
+  adminNotifCreator.classList.toggle("hidden", !adminFlag);
+  notifHelperSub.innerText = adminFlag
+    ? "Admin mode: Post HEADING & BODY to all users"
+    : "Tap 🙏🏻 on each notification to clear screen blur";
+
+  const reacted = activeSession ? (getReactedMap()[activeSession.id] || {}) : {};
+  if (!notificationsList.length) {
+    notifListEl.innerHTML = `<p style="font-size:12px;color:#94A3B8;margin-top:12px">No notifications yet.</p>`;
+    syncNotificationBlurLock();
+    return;
+  }
+
+  const ordered = [...notificationsList].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+  notifListEl.innerHTML = ordered
+    .map((n) => {
+      const isReacted = Boolean(reacted[n.id]);
+      const prayCount = Number(n.prayCount || 0) + (isReacted ? 1 : 0);
+      return `
+        <div class="notifItem ${isReacted ? "" : "unreacted"}">
+          <b>${escapeHtml(n.heading || "HEADING")}</b>
+          <small>${escapeHtml(n.body || "").replace(/\n/g, "<br>")}</small>
+          <div class="notifFooter">
+            <span style="font-size:10.5px;color:${isReacted ? "#94A3B8" : "#FFD700"};font-weight:700">
+              ${isReacted ? "Reacted 🙏🏻" : "Required: Tap 🙏🏻 to restore screen"}
+            </span>
+            <button type="button" class="prayBtn ${isReacted ? "done" : ""}" data-nid="${escapeHtml(n.id)}">
+              🙏🏻 ${prayCount > 0 ? prayCount : ""}
+            </button>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  notifListEl.querySelectorAll(".prayBtn").forEach((btnEl) => {
+    btnEl.addEventListener("click", async () => {
+      if (!activeSession) return;
+      const nid = btnEl.dataset.nid;
+      const allMap = getReactedMap();
+      const userMap = allMap[activeSession.id] || {};
+      if (userMap[nid]) {
+        toast("Already reacted 🙏🏻");
+        return;
+      }
+      userMap[nid] = Date.now();
+      allMap[activeSession.id] = userMap;
+      saveReactedMap(allMap);
+      renderNotifications();
+      toast("Thank you for reacting 🙏🏻");
+
+      const target = notificationsList.find((item) => item.id === nid);
+      if (target) {
+        const nextCount = Number(target.prayCount || 0) + 1;
+        target.prayCount = nextCount;
+        localStorage.setItem(NOTIFS_LOCAL_KEY, JSON.stringify(notificationsList));
+        updateDoc(doc(db, "notifications", nid), { prayCount: nextCount }).catch(() => {});
+      }
+    });
+  });
+
+  syncNotificationBlurLock();
+}
+window.renderNotifications = renderNotifications;
+
+function startNotificationsListener() {
+  if (unsubNotifs) return;
+  try {
+    unsubNotifs = onSnapshot(
+      collection(db, "notifications"),
+      (snap) => {
+        const list = [];
+        snap.forEach((d) => {
+          const data = d.data();
+          const ms = data.createdAt && data.createdAt.seconds
+            ? data.createdAt.seconds * 1000
+            : (data.createdAtMs || Date.now());
+          list.push({ id: d.id, ...data, createdAtMs: ms });
+        });
+        notificationsList = list;
+        localStorage.setItem(NOTIFS_LOCAL_KEY, JSON.stringify(notificationsList));
+        renderNotifications();
+      },
+      () => {
+        renderNotifications();
+      }
+    );
+  } catch {
+    renderNotifications();
+  }
+}
+
+sendAdminNotifBtn.addEventListener("click", async () => {
+  if (!activeSession || !isAdminEmail(activeSession.email)) {
+    return toast("Only Admin can send notifications");
+  }
+  const heading = notifHeadingInput.value.trim();
+  const body = notifBodyInput.value.trim();
+  if (!heading || !body) {
+    return toast("Fill both HEADING and BODY");
+  }
+  sendAdminNotifBtn.disabled = true;
+  const nowMs = Date.now();
+  const localId = "notif_" + nowMs;
+  const newNotif = {
+    id: localId,
+    heading,
+    body,
+    prayCount: 0,
+    createdAtMs: nowMs
+  };
+
+  notifHeadingInput.value = "";
+  notifBodyInput.value = "";
+
+  try {
+    const docRef = await addDoc(collection(db, "notifications"), {
+      heading,
+      body,
+      prayCount: 0,
+      createdBy: ADMIN_EMAIL,
+      createdAtMs: nowMs,
+      createdAt: serverTimestamp()
+    });
+    newNotif.id = docRef.id;
+  } catch {
+    notificationsList.push(newNotif);
+    localStorage.setItem(NOTIFS_LOCAL_KEY, JSON.stringify(notificationsList));
+    renderNotifications();
+  }
+
+  sendAdminNotifBtn.disabled = false;
+  toast("Notification sent to everyone 📢");
+});
+
+// ADMIN-ONLY DELIGHT OF THE DAY
+const dailyQuoteTextEl = document.getElementById("dailyQuoteText");
+const dailyAdminBoxEl = document.getElementById("dailyAdminBox");
+const dailyInputEl = document.getElementById("dailyInput");
+const publishDailyBtn = document.getElementById("publishDailyBtn");
+let unsubDaily = null;
+
+const savedDaily = localStorage.getItem(DAILY_DELIGHT_KEY);
+if (savedDaily) {
+  dailyQuoteTextEl.innerText = `"${savedDaily.replace(/^"|"$/g, "")}"`;
+}
+
+function startDailyDelightListener() {
+  if (unsubDaily) return;
+  try {
+    unsubDaily = onSnapshot(
+      doc(db, "daily_delight", "current"),
+      (snap) => {
+        if (snap.exists() && snap.data().message) {
+          const cleanQuote = String(snap.data().message).replace(/^"|"$/g, "");
+          dailyQuoteTextEl.innerText = `"${cleanQuote}"`;
+          localStorage.setItem(DAILY_DELIGHT_KEY, cleanQuote);
+        }
+      },
+      () => {}
+    );
+  } catch {}
+}
+
+publishDailyBtn.addEventListener("click", async () => {
+  if (!activeSession || !isAdminEmail(activeSession.email)) {
+    return toast("Only Admin can post Delight of the Day");
+  }
+  const raw = dailyInputEl.value.trim().replace(/^"|"$/g, "");
+  if (!raw) return toast("Write a message first");
+  publishDailyBtn.disabled = true;
+  dailyQuoteTextEl.innerText = `"${raw}"`;
+  localStorage.setItem(DAILY_DELIGHT_KEY, raw);
+  dailyInputEl.value = "";
+  try {
+    await setDoc(
+      doc(db, "daily_delight", "current"),
+      { message: raw, updatedBy: ADMIN_EMAIL, updatedAt: serverTimestamp() },
+      { merge: true }
+    );
+    toast("Delight of the Day updated 🌟");
+  } catch {
+    toast("Saved locally 🌟");
+  } finally {
+    publishDailyBtn.disabled = false;
+  }
 });
 
 // DELIGHT MEMBER FORUM (COMMUNITY CHAT, QUESTIONS & REPLIES — SEPARATE FROM AI)
@@ -1679,6 +1983,9 @@ function applyTierUI(member) {
     ? `${member.phone} • ${tier.toUpperCase()}`
     : (member.email ? `${member.email} • ${tier.toUpperCase()}` : `DELIGHT ${tier.toUpperCase()} • STUDY SPACE`);
 
+  dailyAdminBoxEl.classList.toggle("hidden", !adminFlag);
+  adminNotifCreator.classList.toggle("hidden", !adminFlag);
+
   if (activeSession) {
     activeSession.tier = tier.toUpperCase();
     upsertSavedAccount(activeSession);
@@ -1789,13 +2096,18 @@ async function enterDashboard(sessionData) {
   };
   upsertSavedAccount(activeSession);
   syncSwitchAccountVisibility();
+  syncLogoutSubtext();
 
   cleanupListeners();
   startForumListener();
+  startNotificationsListener();
+  startDailyDelightListener();
+
   loginPage.style.display = "none";
   dashPage.style.display = "block";
   if (typeof placeBtn === "function") placeBtn();
   applyPhotoToUI(activeSession.photoURL === DEFAULT_LOGO ? "" : activeSession.photoURL);
+  renderNotifications();
 
   const docId = activeSession.id;
   const adminFlag = isAdminEmail(activeSession.email);
@@ -1845,6 +2157,8 @@ async function enterDashboard(sessionData) {
 
 function goLogin() {
   activeSession = null;
+  document.body.classList.remove("notif-locked");
+  notifLockBanner.classList.add("hidden");
   setReplyTarget(null);
   cleanupListeners();
   adminPanel.classList.add("hidden");
@@ -1965,8 +2279,25 @@ visitorBtn.addEventListener("click", () => {
 
 menuLogoutBtn.addEventListener("click", async () => {
   closeSheets();
-  localStorage.removeItem(SESSION_STORAGE_KEY);
+  const currentId = activeSession ? activeSession.id : "";
+  const remaining = getSavedAccounts().filter((a) => a.id !== currentId);
+  saveAccountsList(remaining);
   lastGreetedKey = null;
+
+  if (remaining.length > 0) {
+    const nextAcct = remaining[0];
+    localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(nextAcct));
+    if (nextAcct.photoURL && nextAcct.photoURL !== DEFAULT_LOGO) {
+      selectedPhotoDataUrl = nextAcct.photoURL;
+      localStorage.setItem(PHOTO_STORAGE_KEY, nextAcct.photoURL);
+    }
+    applyPhotoToUI(nextAcct.photoURL || "");
+    toast(`Removed account • Opened ${nextAcct.name || "saved account"}`);
+    enterDashboard(nextAcct);
+    return;
+  }
+
+  localStorage.removeItem(SESSION_STORAGE_KEY);
   try { if (auth.currentUser) await signOut(auth); } catch {}
   goLogin();
   toast("Logged out 💡");
