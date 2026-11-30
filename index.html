@@ -183,7 +183,7 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 .notifItem small{font-size:11.5px;color:#CBD5E1;display:block;margin-top:3px;line-height:1.4}
 
 /* MEMBER FORUM CHAT SHEET (NO AI) */
-.forumSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:150;background:#1A1D24;border:1px solid rgba(255,193,7,.35);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.65);padding:14px 16px 22px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:78vh;display:flex;flex-direction:column}
+.forumSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:150;background:#1A1D24;border:1px solid rgba(255,193,7,.35);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.65);padding:14px 16px 22px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:80vh;display:flex;flex-direction:column}
 .forumSheet.open{transform:translateY(0)}
 .forumMessages{flex:1;overflow-y:auto;padding-right:2px;margin:8px 0;max-height:46vh}
 .forumPost{background:#0F1115;border:1px solid #2A2E38;border-radius:14px;padding:10px 12px;margin-bottom:9px}
@@ -192,8 +192,15 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 .forumPostHead img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid #FFC107;background:#1A1D24;flex-shrink:0}
 .forumAuthor{font-size:12px;font-weight:800;color:#FFD700}
 .forumTierTag{font-size:9.5px;font-weight:900;background:rgba(255,193,7,.16);color:#FFC107;padding:2px 7px;border-radius:20px;text-transform:uppercase}
+.forumReplyBtn{margin-left:auto;background:#1A1D24;color:#FFD700;border:1px solid rgba(255,193,7,.35);border-radius:12px;padding:3px 8px;font-size:10.5px;font-weight:800;cursor:pointer}
+.forumReplyBtn:active{transform:scale(.95)}
+.forumQuote{background:rgba(255,193,7,.08);border-left:3px solid #FFC107;border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:11px;color:#CBD5E1}
+.forumQuote b{color:#FFD700;display:block;font-size:10.5px}
 .forumBody{font-size:13px;line-height:1.48;color:#E2E8F0;word-break:break-word}
 .forumTime{font-size:10px;color:#94A3B8;margin-top:5px}
+.replyBanner{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,193,7,.12);border:1px solid rgba(255,193,7,.38);border-radius:12px;padding:7px 10px;margin-bottom:6px;font-size:11.5px;color:#FFD700}
+.replyBanner span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.replyBanner button{background:transparent;border:none;color:#FFD700;font-weight:900;font-size:13px;cursor:pointer;padding:0 2px}
 
 /* SLIDE-UP DELIGHT'S AI CHAT SHEET */
 .aiChat{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:150;background:#1A1D24;border:1px solid #2A2E38;border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.65);padding:14px 16px 20px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:76vh;overflow-y:auto}
@@ -204,7 +211,7 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 .aiChatHead small{font-size:11px;color:#FFC107}
 .aiMsg{background:#0F1115;border:1px solid #2A2E38;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:13px;line-height:1.5;margin-bottom:8px;color:#E2E8F0;max-width:90%}
 .aiMsg.user{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;font-weight:600;border:none;border-radius:14px 14px 4px 14px;margin-left:auto}
-.aiInputRow{display:flex;gap:8px;margin-top:8px}
+.aiInputRow{display:flex;gap:8px;margin-top:6px}
 .aiInputRow input{flex:1;background:#0F1115;border:1px solid #2A2E38;color:#fff;border-radius:20px;padding:11px 14px;outline:none;font-size:13.5px}
 .aiInputRow input:focus{border-color:#FFC107}
 .aiInputRow button{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;font-weight:900;border:none;width:44px;height:44px;border-radius:50%;font-size:16px;cursor:pointer;flex-shrink:0}
@@ -461,7 +468,7 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
     </div>
     <div class="notifItem">
       <b>💬 DELIGHT Member Forum Live</b>
-      <small>Tap the chat icon at the top to ask questions and chat with fellow members.</small>
+      <small>Tap the chat icon at the top to ask questions and reply to fellow members.</small>
     </div>
   </div>
 
@@ -471,13 +478,17 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
       <img id="forumMyAvatar" src="20261129_131632.png" alt="Forum">
       <div>
         <b>💬 DELIGHT Member Forum</b>
-        <small>Ask questions &amp; chat with fellow members</small>
+        <small>Ask questions &amp; reply with fellow members</small>
       </div>
       <button type="button" onclick="closeSheets()" style="margin-left:auto;background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
     </div>
     <div class="forumMessages" id="forumMessages"></div>
+    <div class="replyBanner hidden" id="forumReplyBanner">
+      <span id="forumReplyText">Replying to...</span>
+      <button type="button" id="cancelReplyBtn" title="Cancel reply">✕</button>
+    </div>
     <div class="aiInputRow">
-      <input id="forumInput" placeholder="Ask a question or chat with members..." onkeydown="if(event.key==='Enter') sendForumMessage()">
+      <input id="forumInput" placeholder="Ask a question or reply to a member..." onkeydown="if(event.key==='Enter') sendForumMessage()">
       <button type="button" id="forumSendBtn" onclick="sendForumMessage()">➤</button>
     </div>
   </div>
@@ -905,19 +916,39 @@ async function handleChosenPhoto(file) {
 cameraInput.addEventListener("change", (e) => handleChosenPhoto(e.target.files[0]));
 galleryInput.addEventListener("change", (e) => handleChosenPhoto(e.target.files[0]));
 
-// DELIGHT MEMBER FORUM (COMMUNITY CHAT & Q&A — SEPARATE FROM AI)
+// DELIGHT MEMBER FORUM (COMMUNITY CHAT, QUESTIONS & REPLIES — SEPARATE FROM AI)
 const forumMessagesEl = document.getElementById("forumMessages");
+const forumReplyBanner = document.getElementById("forumReplyBanner");
+const forumReplyText = document.getElementById("forumReplyText");
+const cancelReplyBtn = document.getElementById("cancelReplyBtn");
+
+let replyTarget = null;
 let forumPosts = JSON.parse(localStorage.getItem(FORUM_LOCAL_KEY) || "null") || [
   {
     id: "welcome_1",
     author: "DELIGHT Study Desk",
     tier: "VIP",
     photoURL: DEFAULT_LOGO,
-    text: "Welcome to DELIGHT Member Forum! Ask study questions, share revision tips, or chat with fellow students.",
+    text: "Welcome to DELIGHT Forum! Ask any study question—everyone sees it, and anyone can tap Reply to answer.",
     createdAtMs: Date.now() - 3600000
   }
 ];
 let unsubForum = null;
+
+function setReplyTarget(target) {
+  replyTarget = target;
+  if (target) {
+    const preview = String(target.text || "").slice(0, 55);
+    forumReplyText.innerText = `Replying to ${target.author}: "${preview}"`;
+    forumReplyBanner.classList.remove("hidden");
+    document.getElementById("forumInput").focus();
+  } else {
+    forumReplyBanner.classList.add("hidden");
+    forumReplyText.innerText = "";
+  }
+}
+
+cancelReplyBtn.addEventListener("click", () => setReplyTarget(null));
 
 function formatSentDate(dateObj = new Date()) {
   return dateObj.toLocaleString([], {
@@ -948,19 +979,38 @@ function renderForum() {
       const tier = escapeHtml((p.tier || "CLASSIC").toUpperCase());
       const body = escapeHtml(p.text || "").replace(/\n/g, "<br>");
       const timeText = formatSentDate(new Date(p.createdAtMs || Date.now()));
+      const quoteHtml = p.replyToAuthor
+        ? `<div class="forumQuote"><b>↩ Reply to ${escapeHtml(p.replyToAuthor)}</b>${escapeHtml(p.replyToSnippet || "")}</div>`
+        : "";
       return `
         <div class="forumPost ${isMine ? "mine" : ""}">
           <div class="forumPostHead">
             <img src="${avatar}" alt="${author}">
             <span class="forumAuthor">${author}</span>
             <span class="forumTierTag">${tier}</span>
+            <button type="button" class="forumReplyBtn" data-post-id="${escapeHtml(p.id || "")}">↩ Reply</button>
           </div>
+          ${quoteHtml}
           <div class="forumBody">${body}</div>
           <div class="forumTime">${timeText}</div>
         </div>
       `;
     })
     .join("");
+
+  forumMessagesEl.querySelectorAll(".forumReplyBtn").forEach((btnEl) => {
+    btnEl.addEventListener("click", () => {
+      const pid = btnEl.dataset.postId;
+      const found = sorted.find((item) => String(item.id || "") === pid);
+      if (found) {
+        setReplyTarget({
+          author: found.author || "Member",
+          text: found.text || ""
+        });
+      }
+    });
+  });
+
   forumMessagesEl.scrollTop = forumMessagesEl.scrollHeight;
 }
 window.renderForum = renderForum;
@@ -1008,17 +1058,24 @@ window.sendForumMessage = async function () {
     : ((activeSession && activeSession.tier) || "CLASSIC").toUpperCase();
   const photo = selectedPhotoDataUrl || DEFAULT_LOGO;
   const nowMs = Date.now();
+  const replyToAuthor = replyTarget ? replyTarget.author : "";
+  const replyToSnippet = replyTarget ? String(replyTarget.text || "").slice(0, 90) : "";
 
   input.value = "";
-  forumPosts.push({
+  setReplyTarget(null);
+
+  const newPost = {
     id: "local_" + nowMs,
     senderId,
     author: senderName,
     tier: tierLabel,
     photoURL: photo,
     text,
+    replyToAuthor,
+    replyToSnippet,
     createdAtMs: nowMs
-  });
+  };
+  forumPosts.push(newPost);
   localStorage.setItem(FORUM_LOCAL_KEY, JSON.stringify(forumPosts));
   renderForum();
 
@@ -1029,6 +1086,8 @@ window.sendForumMessage = async function () {
       tier: tierLabel,
       photoURL: photo,
       text,
+      replyToAuthor,
+      replyToSnippet,
       createdAtMs: nowMs,
       createdAt: serverTimestamp()
     });
@@ -1398,6 +1457,7 @@ async function enterDashboard(sessionData) {
 
 function goLogin() {
   activeSession = null;
+  setReplyTarget(null);
   cleanupListeners();
   adminPanel.classList.add("hidden");
   dashPage.style.display = "none";
