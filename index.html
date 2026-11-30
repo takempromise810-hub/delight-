@@ -267,12 +267,13 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
 .acctCardInfo small{font-size:11px;color:#94A3B8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acctTag{font-size:10px;font-weight:900;padding:3px 8px;border-radius:20px;background:rgba(255,193,7,.18);color:#FFD700;flex-shrink:0}
 
-/* MEMBER FORUM CHAT SHEET (NO AI) */
+/* MEMBER FORUM CHAT SHEET */
 .forumSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:150;background:#1A1D24;border:1px solid rgba(255,193,7,.35);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.65);padding:14px 16px 22px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:80vh;display:flex;flex-direction:column}
 .forumSheet.open{transform:translateY(0)}
 .forumMessages{flex:1;overflow-y:auto;padding-right:2px;margin:8px 0;max-height:46vh}
 .forumPost{background:#0F1115;border:1px solid #2A2E38;border-radius:14px;padding:10px 12px;margin-bottom:9px}
 .forumPost.mine{border-color:rgba(255,215,0,.45);background:#17150C}
+.forumPost.aiAuto{border-color:rgba(0,229,255,.42);background:#0E171D}
 .forumPostHead{display:flex;align-items:center;gap:8px;margin-bottom:5px}
 .forumPostHead img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid #FFC107;background:#1A1D24;flex-shrink:0}
 .forumAuthor{font-size:12px;font-weight:800;color:#FFD700}
@@ -780,13 +781,13 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
     <div id="notifList"></div>
   </div>
 
-  <!-- DELIGHT MEMBER FORUM SHEET (COMMUNITY Q&A & CHAT — NO AI) -->
+  <!-- DELIGHT MEMBER FORUM SHEET (COMMUNITY Q&A + AUTO AI AFTER 5 MINS) -->
   <div class="forumSheet" id="forumSheet">
     <div class="aiChatHead">
       <img id="forumMyAvatar" src="20261129_131632.png" alt="Forum">
       <div>
         <b>💬 DELIGHT Member Forum</b>
-        <small>Ask questions &amp; reply with fellow members</small>
+        <small>Ask questions • AI answers automatically if unanswered after 5m</small>
       </div>
       <button type="button" onclick="closeSheets()" style="margin-left:auto;background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
     </div>
@@ -1177,6 +1178,7 @@ const firebaseConfig = {
 
 const RECAPTCHA_ENTERPRISE_SITE_KEY = "6Lc8DzkuAAAAAPxI-IFUlNEtgdKV4r9eAiQwW86C";
 const ADMIN_EMAIL = "takemmpromise810@gmail.com";
+const ADMIN_DOC_ID = `email_${ADMIN_EMAIL.toLowerCase().replace(/[^a-z0-9]/g, "_")}`;
 const DEFAULT_ADMIN_PROPOSER = "Takem Promise";
 const DEFAULT_LOGO = "20261129_131632.png";
 const SESSION_STORAGE_KEY = "delight_session_v2";
@@ -1186,10 +1188,12 @@ const FORUM_LOCAL_KEY = "delight_forum_posts_v1";
 const NOTIFS_LOCAL_KEY = "delight_notifs_v1";
 const REACTED_NOTIFS_KEY = "delight_reacted_notifs_v1";
 const DAILY_DELIGHT_KEY = "delight_daily_quote_v1";
+const AI_ANSWERED_FORUM_KEY = "delight_ai_answered_forum_v1";
 const APP_PREFS_KEY = "delight_app_prefs_v1";
 const VERSION_META_KEY = "delight_version_meta_v1";
 const PROPOSALS_LOCAL_KEY = "delight_proposals_v1";
 const ADMIN_DM_LOCAL_PREFIX = "delight_admin_dm_";
+const FIVE_MINUTES_MS = 5 * 60 * 1000;
 const FORTY_EIGHT_HOURS_MS = 48 * 60 * 60 * 1000;
 
 const app = initializeApp(firebaseConfig);
@@ -1235,6 +1239,26 @@ function formatFriendlyAuthError(err, fallback = "Unable to sign in. Please try 
     return "Too many attempts. Please wait a moment and try again.";
   }
   return fallback;
+}
+
+async function generateGeminiText(promptText, systemPrompt) {
+  const candidates = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+  for (const modelName of candidates) {
+    try {
+      const model = getGenerativeModel(ai, {
+        model: modelName,
+        systemInstruction: systemPrompt
+      });
+      const res = await model.generateContent(promptText);
+      const out = res && res.response && typeof res.response.text === "function"
+        ? res.response.text().trim()
+        : "";
+      if (out) return out;
+    } catch (err) {
+      console.warn(`Auto AI fallback (${modelName}):`, err);
+    }
+  }
+  return "";
 }
 
 // PHOTO PICKER (CAMERA OR GALLERY) — UPDATES USER PROFILE AVATAR ONLY, NEVER THE APP LOGO
@@ -1547,6 +1571,37 @@ function getDmThreadId() {
   return `admin_dm_${activeSession.id}`;
 }
 
+async function sendPrivateMessageToAdminThread(messageText, senderName = "Delight's AI") {
+  const adminThreadId = `admin_dm_${ADMIN_DOC_ID}`;
+  const nowMs = Date.now();
+  const item = {
+    senderId: "delight_ai_bot",
+    senderName,
+    text: messageText,
+    createdAtMs: nowMs
+  };
+  let existing = [];
+  try {
+    existing = JSON.parse(localStorage.getItem(ADMIN_DM_LOCAL_PREFIX + adminThreadId) || "[]");
+  } catch {
+    existing = [];
+  }
+  existing.push(item);
+  localStorage.setItem(ADMIN_DM_LOCAL_PREFIX + adminThreadId, JSON.stringify(existing));
+
+  if (getDmThreadId() === adminThreadId) {
+    adminDmList = existing;
+    renderAdminDm();
+  }
+
+  try {
+    await addDoc(collection(db, "admin_chats", adminThreadId, "messages"), {
+      ...item,
+      createdAt: serverTimestamp()
+    });
+  } catch {}
+}
+
 function syncAdminDmHeader() {
   const adminFlag = activeSession && isAdminEmail(activeSession.email);
   if (adminFlag) {
@@ -1596,7 +1651,7 @@ function renderAdminDm() {
         <div class="forumPost ${isMine ? "mine" : ""}">
           <div class="forumPostHead">
             <span class="forumAuthor">${escapeHtml(m.senderName || "Member")}</span>
-            <span class="forumTierTag">${isMine ? "YOU" : (isAdminEmail(activeSession && activeSession.email) ? "MEMBER" : "ADMIN")}</span>
+            <span class="forumTierTag">${isMine ? "YOU" : (m.senderId === "delight_ai_bot" ? "AI" : (isAdminEmail(activeSession && activeSession.email) ? "MEMBER" : "ADMIN"))}</span>
           </div>
           <div class="forumBody">${escapeHtml(m.text || "").replace(/\n/g, "<br>")}</div>
           <div class="forumTime">${formatSentDate(new Date(m.createdAtMs || Date.now()))}</div>
@@ -2264,7 +2319,7 @@ sendAdminNotifBtn.addEventListener("click", async () => {
   toast("Notification sent to everyone 📢");
 });
 
-// ADMIN-ONLY DELIGHT OF THE DAY (EXPIRES AFTER 48 HOURS)
+// DELIGHT OF THE DAY (EXPIRES AFTER 48H + AUTO AI AFTER 48H EMPTY + PRIVATE ADMIN DM)
 const dailyQuoteTextEl = document.getElementById("dailyQuoteText");
 const dailyExpiryTextEl = document.getElementById("dailyExpiryText");
 const dailyAdminBoxEl = document.getElementById("dailyAdminBox");
@@ -2272,11 +2327,92 @@ const dailyInputEl = document.getElementById("dailyInput");
 const publishDailyBtn = document.getElementById("publishDailyBtn");
 let unsubDaily = null;
 let currentDailyRecord = null;
+let isGeneratingAutoDaily = false;
 
 try {
   currentDailyRecord = JSON.parse(localStorage.getItem(DAILY_DELIGHT_KEY) || "null");
 } catch {
   currentDailyRecord = null;
+}
+
+const FALLBACK_DELIGHTS = [
+  "Master one mechanism at a time: understanding why a drug acts makes dosage and side effects click naturally.",
+  "Active recall beats passive re-reading—close your notes for 60 seconds and explain the concept out loud.",
+  "Clinical safety starts with calm checking: dose, route, patient, and clear reasoning every single time."
+];
+
+async function runAutoDailyDelightIfNeeded() {
+  if (!activeSession || isGeneratingAutoDaily) return;
+  const now = Date.now();
+  const hasActive =
+    currentDailyRecord &&
+    currentDailyRecord.message &&
+    Number(currentDailyRecord.expiresAtMs || 0) > now;
+  if (hasActive) return;
+
+  const emptySinceMs = Number(
+    (currentDailyRecord && currentDailyRecord.emptySinceMs) ||
+    (currentDailyRecord && currentDailyRecord.expiresAtMs) ||
+    now
+  );
+
+  if (!currentDailyRecord || !currentDailyRecord.emptySinceMs) {
+    currentDailyRecord = {
+      ...(currentDailyRecord || {}),
+      message: "",
+      expiresAtMs: 0,
+      emptySinceMs: now,
+      autoPostedForEmptyWindow: false
+    };
+    localStorage.setItem(DAILY_DELIGHT_KEY, JSON.stringify(currentDailyRecord));
+    return;
+  }
+
+  if (currentDailyRecord.autoPostedForEmptyWindow) return;
+  if (now - emptySinceMs < FORTY_EIGHT_HOURS_MS) return;
+
+  isGeneratingAutoDaily = true;
+  try {
+    const generated = await generateGeminiText(
+      "Write one short, encouraging, high-clarity study quote (1-2 sentences, under 35 words) for nursing, pharmacy, and biomedical students. No quotation marks.",
+      "You are Delight's AI writing a concise daily study inspiration note."
+    );
+    const finalQuote = generated || FALLBACK_DELIGHTS[Math.floor(Math.random() * FALLBACK_DELIGHTS.length)];
+    const expiresAtMs = now + FORTY_EIGHT_HOURS_MS;
+
+    currentDailyRecord = {
+      message: finalQuote,
+      createdAtMs: now,
+      expiresAtMs,
+      postedByAi: true,
+      autoPostedForEmptyWindow: true,
+      emptySinceMs: 0
+    };
+    localStorage.setItem(DAILY_DELIGHT_KEY, JSON.stringify(currentDailyRecord));
+    renderDailyDelight();
+
+    try {
+      await setDoc(
+        doc(db, "daily_delight", "current"),
+        {
+          message: finalQuote,
+          createdAtMs: now,
+          expiresAtMs,
+          postedByAi: true,
+          updatedBy: "Delight's AI",
+          updatedAt: serverTimestamp()
+        },
+        { merge: true }
+      );
+    } catch {}
+
+    await sendPrivateMessageToAdminThread(
+      `🌟 Delight of the Day had been empty for 48 hours, so I posted this automatically for the next 48 hours:\n"${finalQuote}"`,
+      "Delight's AI"
+    );
+  } finally {
+    isGeneratingAutoDaily = false;
+  }
 }
 
 function renderDailyDelight() {
@@ -2296,8 +2432,18 @@ function renderDailyDelight() {
       1,
       Math.ceil((Number(currentDailyRecord.expiresAtMs) - now) / (60 * 60 * 1000))
     );
-    dailyExpiryTextEl.innerText = `Expires in ~${hoursLeft}h (48h window)`;
+    const byTag = currentDailyRecord.postedByAi ? " • Auto-posted by Delight's AI" : "";
+    dailyExpiryTextEl.innerText = `Expires in ~${hoursLeft}h (48h window)${byTag}`;
   } else {
+    if (currentDailyRecord && !currentDailyRecord.emptySinceMs) {
+      currentDailyRecord = {
+        message: "",
+        expiresAtMs: 0,
+        emptySinceMs: now,
+        autoPostedForEmptyWindow: false
+      };
+      localStorage.setItem(DAILY_DELIGHT_KEY, JSON.stringify(currentDailyRecord));
+    }
     dailyQuoteTextEl.innerText = adminFlag
       ? "input the delight of the day"
       : "No active Delight of the Day right now (expired after 48 hours).";
@@ -2306,7 +2452,10 @@ function renderDailyDelight() {
 }
 
 setInterval(() => {
-  if (activeSession) renderDailyDelight();
+  if (activeSession) {
+    renderDailyDelight();
+    runAutoDailyDelightIfNeeded();
+  }
 }, 60000);
 
 function startDailyDelightListener() {
@@ -2322,16 +2471,24 @@ function startDailyDelightListener() {
           currentDailyRecord = {
             message: String(data.message).replace(/^"|"$/g, ""),
             createdAtMs,
-            expiresAtMs
+            expiresAtMs,
+            postedByAi: Boolean(data.postedByAi),
+            autoPostedForEmptyWindow: Boolean(data.postedByAi),
+            emptySinceMs: 0
           };
           localStorage.setItem(DAILY_DELIGHT_KEY, JSON.stringify(currentDailyRecord));
         }
         renderDailyDelight();
+        runAutoDailyDelightIfNeeded();
       },
-      () => renderDailyDelight()
+      () => {
+        renderDailyDelight();
+        runAutoDailyDelightIfNeeded();
+      }
     );
   } catch {
     renderDailyDelight();
+    runAutoDailyDelightIfNeeded();
   }
 }
 
@@ -2349,7 +2506,10 @@ publishDailyBtn.addEventListener("click", async () => {
   currentDailyRecord = {
     message: raw,
     createdAtMs: nowMs,
-    expiresAtMs
+    expiresAtMs,
+    postedByAi: false,
+    autoPostedForEmptyWindow: false,
+    emptySinceMs: 0
   };
   localStorage.setItem(DAILY_DELIGHT_KEY, JSON.stringify(currentDailyRecord));
   dailyInputEl.value = "";
@@ -2362,6 +2522,7 @@ publishDailyBtn.addEventListener("click", async () => {
         message: raw,
         createdAtMs: nowMs,
         expiresAtMs,
+        postedByAi: false,
         updatedBy: ADMIN_EMAIL,
         updatedAt: serverTimestamp()
       },
@@ -2375,7 +2536,7 @@ publishDailyBtn.addEventListener("click", async () => {
   }
 });
 
-// DELIGHT MEMBER FORUM (COMMUNITY CHAT, QUESTIONS & REPLIES — SEPARATE FROM AI)
+// DELIGHT MEMBER FORUM (COMMUNITY CHAT + AUTO AI ANSWER AFTER 5 MINUTES UNANSWERED)
 const forumMessagesEl = document.getElementById("forumMessages");
 const forumReplyBanner = document.getElementById("forumReplyBanner");
 const forumReplyText = document.getElementById("forumReplyText");
@@ -2385,14 +2546,21 @@ let replyTarget = null;
 let forumPosts = JSON.parse(localStorage.getItem(FORUM_LOCAL_KEY) || "null") || [
   {
     id: "welcome_1",
+    senderId: "system_desk",
     author: "DELIGHT Study Desk",
     tier: "VIP",
     photoURL: DEFAULT_LOGO,
-    text: "Welcome to DELIGHT Forum! Ask any study question—everyone sees it, and anyone can tap Reply to answer.",
+    text: "Welcome to DELIGHT Forum! Ask any study question—if nobody replies within 5 minutes, Delight's AI steps in automatically.",
     createdAtMs: Date.now() - 3600000
   }
 ];
+let aiAnsweredForumIds = JSON.parse(localStorage.getItem(AI_ANSWERED_FORUM_KEY) || "[]");
 let unsubForum = null;
+let isAnsweringForumPost = false;
+
+function saveAiAnsweredForumIds() {
+  localStorage.setItem(AI_ANSWERED_FORUM_KEY, JSON.stringify(aiAnsweredForumIds));
+}
 
 function setReplyTarget(target) {
   replyTarget = target;
@@ -2427,12 +2595,89 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function isPostAnswered(post, allPosts) {
+  if (!post || !post.id) return true;
+  if (post.senderId === "delight_ai_bot" || post.senderId === "system_desk") return true;
+  if (aiAnsweredForumIds.includes(post.id)) return true;
+
+  const postTime = Number(post.createdAtMs || 0);
+  return allPosts.some((other) => {
+    if (!other || other.id === post.id) return false;
+    const otherTime = Number(other.createdAtMs || 0);
+    if (otherTime <= postTime) return false;
+    const isExplicitReply = other.replyToAuthor && other.replyToAuthor === post.author;
+    const isHumanFollowUp = other.senderId && other.senderId !== post.senderId;
+    return Boolean(isExplicitReply || isHumanFollowUp);
+  });
+}
+
+async function checkAndAnswerUnansweredForumPosts() {
+  if (!activeSession || isAnsweringForumPost) return;
+  const now = Date.now();
+  const candidate = [...forumPosts]
+    .sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0))
+    .find((p) => {
+      if (!p || !p.id || !p.text) return false;
+      if (p.senderId === "delight_ai_bot" || p.senderId === "system_desk") return false;
+      if (aiAnsweredForumIds.includes(p.id)) return false;
+      const ageMs = now - Number(p.createdAtMs || now);
+      if (ageMs < FIVE_MINUTES_MS) return false;
+      return !isPostAnswered(p, forumPosts);
+    });
+
+  if (!candidate) return;
+
+  isAnsweringForumPost = true;
+  aiAnsweredForumIds.push(candidate.id);
+  saveAiAnsweredForumIds();
+
+  try {
+    const aiReplyText =
+      (await generateGeminiText(
+        `A student asked this in the study forum and 5 minutes passed without a reply:\n"${candidate.text}"\n\nGive a clear, accurate, concise study answer.`,
+        "You are Delight's AI stepping into a study forum after 5 minutes to answer an unanswered student question."
+      )) ||
+      `Here is a clear study breakdown on "${candidate.text}": break the concept down into its core definition, key mechanism/steps, and practical clinical or exam takeaway.`;
+
+    const nowMs = Date.now();
+    const botPost = {
+      id: "ai_forum_" + nowMs,
+      senderId: "delight_ai_bot",
+      author: "Delight's AI",
+      tier: "AUTO AI",
+      photoURL: DEFAULT_LOGO,
+      text: aiReplyText,
+      replyToAuthor: candidate.author || "Member",
+      replyToSnippet: String(candidate.text || "").slice(0, 90),
+      createdAtMs: nowMs
+    };
+
+    forumPosts.push(botPost);
+    localStorage.setItem(FORUM_LOCAL_KEY, JSON.stringify(forumPosts));
+    renderForum();
+
+    try {
+      await addDoc(collection(db, "forum_messages"), {
+        ...botPost,
+        createdAt: serverTimestamp()
+      });
+    } catch {}
+  } finally {
+    isAnsweringForumPost = false;
+  }
+}
+
+setInterval(() => {
+  if (activeSession) checkAndAnswerUnansweredForumPosts();
+}, 15000);
+
 function renderForum() {
   const myId = activeSession ? activeSession.id : "";
   const sorted = [...forumPosts].sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
   forumMessagesEl.innerHTML = sorted
     .map((p) => {
       const isMine = myId && p.senderId === myId;
+      const isAiAuto = p.senderId === "delight_ai_bot";
       const avatar = escapeHtml(p.photoURL || DEFAULT_LOGO);
       const author = escapeHtml(p.author || "Member");
       const tier = escapeHtml((p.tier || "CLASSIC").toUpperCase());
@@ -2442,7 +2687,7 @@ function renderForum() {
         ? `<div class="forumQuote"><b>↩ Reply to ${escapeHtml(p.replyToAuthor)}</b>${escapeHtml(p.replyToSnippet || "")}</div>`
         : "";
       return `
-        <div class="forumPost ${isMine ? "mine" : ""}">
+        <div class="forumPost ${isMine ? "mine" : ""} ${isAiAuto ? "aiAuto" : ""}">
           <div class="forumPostHead">
             <img src="${avatar}" alt="${author}">
             <span class="forumAuthor">${author}</span>
@@ -2493,13 +2738,16 @@ function startForumListener() {
           localStorage.setItem(FORUM_LOCAL_KEY, JSON.stringify(forumPosts));
         }
         renderForum();
+        checkAndAnswerUnansweredForumPosts();
       },
       () => {
         renderForum();
+        checkAndAnswerUnansweredForumPosts();
       }
     );
   } catch {
     renderForum();
+    checkAndAnswerUnansweredForumPosts();
   }
 }
 
@@ -2899,6 +3147,8 @@ async function enterDashboard(sessionData) {
   applyUserPhotoOnly(activeSession.photoURL === DEFAULT_LOGO ? "" : activeSession.photoURL);
   renderNotifications();
   renderDailyDelight();
+  runAutoDailyDelightIfNeeded();
+  checkAndAnswerUnansweredForumPosts();
 
   const docId = activeSession.id;
   const adminFlag = isAdminEmail(activeSession.email);
