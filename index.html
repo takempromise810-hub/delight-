@@ -270,6 +270,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
 /* MEMBER FORUM CHAT SHEET */
 .forumSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:150;background:#1A1D24;border:1px solid rgba(255,193,7,.35);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.65);padding:14px 16px 22px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:80vh;display:flex;flex-direction:column}
 .forumSheet.open{transform:translateY(0)}
+.forumHeaderIcon{width:40px;height:40px;border-radius:50%;border:2px solid #E2E8F0;background:#FFFFFF;object-fit:cover;flex-shrink:0}
 .forumMessages{flex:1;overflow-y:auto;padding-right:2px;margin:8px 0;max-height:46vh}
 .forumPost{background:#0F1115;border:1px solid #2A2E38;border-radius:14px;padding:10px 12px;margin-bottom:9px}
 .forumPost.mine{border-color:rgba(255,215,0,.45);background:#17150C}
@@ -784,7 +785,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
   <!-- DELIGHT MEMBER FORUM SHEET (COMMUNITY Q&A + AUTO AI AFTER 5 MINS) -->
   <div class="forumSheet" id="forumSheet">
     <div class="aiChatHead">
-      <img id="forumMyAvatar" src="20261129_131632.png" alt="Forum">
+      <img id="forumMyAvatar" class="forumHeaderIcon" src="20261129_131632.png" alt="Forum">
       <div>
         <b>💬 DELIGHT Member Forum</b>
         <small>Ask questions • AI answers automatically if unanswered after 5m</small>
@@ -1181,6 +1182,7 @@ const ADMIN_EMAIL = "takemmpromise810@gmail.com";
 const ADMIN_DOC_ID = `email_${ADMIN_EMAIL.toLowerCase().replace(/[^a-z0-9]/g, "_")}`;
 const DEFAULT_ADMIN_PROPOSER = "Takem Promise";
 const DEFAULT_LOGO = "20261129_131632.png";
+const FORUM_WHITE_ICON = "20261129_131632.png";
 const SESSION_STORAGE_KEY = "delight_session_v2";
 const SAVED_ACCOUNTS_KEY = "delight_saved_accounts_v1";
 const PHOTO_STORAGE_KEY = "delight_user_photo_v1";
@@ -1261,7 +1263,7 @@ async function generateGeminiText(promptText, systemPrompt) {
   return "";
 }
 
-// PHOTO PICKER (CAMERA OR GALLERY) — UPDATES USER PROFILE AVATAR ONLY, NEVER THE APP LOGO
+// PHOTO PICKER (CAMERA OR GALLERY) — UPDATES USER PROFILE AVATAR ONLY, NEVER FORUM HEADER OR APP LOGO
 const cameraInput = document.getElementById("cameraInput");
 const galleryInput = document.getElementById("galleryInput");
 const pickCameraBtn = document.getElementById("pickCameraBtn");
@@ -1279,14 +1281,15 @@ let activeSession = null;
 let allKnownMembers = [];
 
 loginLogoImg.src = DEFAULT_LOGO;
+forumMyAvatar.src = FORUM_WHITE_ICON;
 
 function applyUserPhotoOnly(photoUrl) {
   const userSrc = photoUrl || DEFAULT_LOGO;
   loginLogoImg.src = DEFAULT_LOGO;
+  forumMyAvatar.src = FORUM_WHITE_ICON;
   loginPhotoPreview.src = userSrc;
   headerAvatarImg.src = userSrc;
   menuAvatarImg.src = userSrc;
-  forumMyAvatar.src = userSrc;
   hubAvatarImg.src = userSrc;
   if (photoUrl && photoUrl !== DEFAULT_LOGO) {
     photoPickerStatus.innerText = "Photo Selected ✓";
@@ -2672,6 +2675,7 @@ setInterval(() => {
 }, 15000);
 
 function renderForum() {
+  forumMyAvatar.src = FORUM_WHITE_ICON;
   const myId = activeSession ? activeSession.id : "";
   const sorted = [...forumPosts].sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
   forumMessagesEl.innerHTML = sorted
@@ -3195,6 +3199,7 @@ async function enterDashboard(sessionData) {
 function goLogin() {
   activeSession = null;
   loginLogoImg.src = DEFAULT_LOGO;
+  forumMyAvatar.src = FORUM_WHITE_ICON;
   document.body.classList.remove("notif-locked");
   notifLockBanner.classList.add("hidden");
   setReplyTarget(null);
