@@ -20,7 +20,7 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 /* LOGIN PAGE */
 #loginPage{padding:24px 20px;max-width:420px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
 .logo{text-align:center}
-.logoCircle{width:92px;height:92px;border-radius:50%;margin:0 auto;padding:4px;background:linear-gradient(135deg,#FFD700,#FF8F00);box-shadow:0 0 32px rgba(255,193,7,.5);animation:floatLogo 3s ease-in-out infinite;display:flex;align-items:center;justify-content:center}
+.logoCircle{width:92px;height:92px;border-radius:50%;margin:0 auto;padding:4px;background:linear-gradient(135deg,#FFD700,#FF8F00);box-shadow:0 0 32px rgba(255,193,7,.5);animation:floatLogo 3s ease-in-out infinite;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
 .logoCircle img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#000}
 @keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .logo h1{font-size:30px;letter-spacing:2px;margin-top:10px}
@@ -30,6 +30,17 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 .card{background:#1A1D24;border:1px solid #2A2E38;border-radius:20px;padding:20px;margin-top:18px}
 .card h3{font-size:16px}
 .card>p{font-size:12px;color:#999;margin:4px 0 14px}
+
+/* PHOTO PICKER BOX ON LOGIN */
+.photoPickerBox{background:#0F1115;border:1px dashed rgba(255,193,7,.45);border-radius:14px;padding:11px 12px;margin-bottom:12px;display:flex;align-items:center;gap:11px}
+.photoPreview{width:48px;height:48px;border-radius:50%;border:2px solid #FFC107;object-fit:cover;background:#1A1D24;flex-shrink:0}
+.photoPickerInfo{flex:1;min-width:0}
+.photoPickerInfo b{font-size:12px;color:#FFD700;display:block}
+.photoPickerInfo small{font-size:10.5px;color:#94A3B8;display:block;margin-top:2px}
+.photoBtns{display:flex;gap:6px;margin-top:7px}
+.miniPickBtn{border:1px solid #383E4D;background:#1A1D24;color:#FFD700;padding:5px 9px;border-radius:8px;font-size:10.5px;font-weight:800;cursor:pointer}
+.miniPickBtn:active{transform:scale(.96)}
+
 .modeTabs{display:grid;grid-template-columns:1fr 1.35fr;gap:6px;background:#0F1115;padding:4px;border-radius:12px;margin-bottom:12px;border:1px solid #2A2E38}
 .modeTab{border:none;background:transparent;color:#999;padding:8px 6px;border-radius:9px;font-size:11.5px;font-weight:800;cursor:pointer}
 .modeTab.active{background:#252934;color:#FFD700}
@@ -140,10 +151,10 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 /* LONG-PRESS MENU DRAWER */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:130;opacity:0;pointer-events:none;transition:.3s}
 .overlay.open{opacity:1;pointer-events:auto}
-.menu{position:fixed;top:0;left:0;height:100%;width:86%;max-width:340px;background:#14171D;border-right:1px solid #2A2E38;z-index:140;transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);overflow-y:auto;padding:0 0 30px}
+.menu{position:fixed;top:0;left:0;height:100%;width:86%;max-width:340px;background:#14171D;border-right:1px solid #2A2E38;z-index:140;transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);overflow-y:auto;padding:0 0 36px}
 .menu.open{transform:translateX(0)}
 .menuHead{background:linear-gradient(135deg,#1E1B08,#2A2305);border-bottom:1px solid rgba(255,193,7,.25);color:#fff;padding:20px 18px 16px;display:flex;gap:12px;align-items:center}
-.menuHead img{width:50px;height:50px;border-radius:50%;border:2px solid #FFC107;background:#000}
+.menuHead img{width:50px;height:50px;border-radius:50%;border:2px solid #FFC107;background:#000;object-fit:cover}
 .menuHead b{font-size:15px;display:block}
 .menuHead small{font-size:11px;color:#FFC107;font-weight:700}
 .menuHead p{font-size:11px;color:#94A3B8}
@@ -156,6 +167,9 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 .opt b{font-size:13px;color:#fff;display:block}
 .opt small{font-size:11px;color:#94A3B8;display:block;line-height:1.35}
 .opt .arrow{margin-left:auto;color:#FFC107;font-weight:900}
+.logoutOpt{border-color:rgba(255,82,82,.35);background:rgba(255,82,82,.08)}
+.logoutOpt .ic{background:rgba(255,82,82,.16)}
+.logoutOpt b{color:#FF8A80}
 .vipMenu{background:linear-gradient(90deg,#FFD700,#FF8F00);border-radius:14px;padding:13px;margin:14px;display:flex;justify-content:space-between;align-items:center;color:#111}
 .vipMenu b{font-size:13px}
 .vipMenu small{font-size:11px;display:block}
@@ -168,16 +182,29 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 .notifItem b{font-size:13px;color:#FFD700;display:block}
 .notifItem small{font-size:11.5px;color:#CBD5E1;display:block;margin-top:3px;line-height:1.4}
 
-/* AI CHAT SHEET */
+/* MEMBER FORUM CHAT SHEET (NO AI) */
+.forumSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:150;background:#1A1D24;border:1px solid rgba(255,193,7,.35);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.65);padding:14px 16px 22px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:78vh;display:flex;flex-direction:column}
+.forumSheet.open{transform:translateY(0)}
+.forumMessages{flex:1;overflow-y:auto;padding-right:2px;margin:8px 0;max-height:46vh}
+.forumPost{background:#0F1115;border:1px solid #2A2E38;border-radius:14px;padding:10px 12px;margin-bottom:9px}
+.forumPost.mine{border-color:rgba(255,215,0,.45);background:#17150C}
+.forumPostHead{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.forumPostHead img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid #FFC107;background:#1A1D24;flex-shrink:0}
+.forumAuthor{font-size:12px;font-weight:800;color:#FFD700}
+.forumTierTag{font-size:9.5px;font-weight:900;background:rgba(255,193,7,.16);color:#FFC107;padding:2px 7px;border-radius:20px;text-transform:uppercase}
+.forumBody{font-size:13px;line-height:1.48;color:#E2E8F0;word-break:break-word}
+.forumTime{font-size:10px;color:#94A3B8;margin-top:5px}
+
+/* SLIDE-UP DELIGHT'S AI CHAT SHEET */
 .aiChat{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:150;background:#1A1D24;border:1px solid #2A2E38;border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.65);padding:14px 16px 20px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:76vh;overflow-y:auto}
 .aiChat.open{transform:translateY(0)}
 .aiChatHead{display:flex;gap:10px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #2A2E38}
-.aiChatHead img{width:40px;height:40px;border-radius:50%;border:2px solid #FFC107;background:#000}
+.aiChatHead img{width:40px;height:40px;border-radius:50%;border:2px solid #FFC107;background:#000;object-fit:cover}
 .aiChatHead b{font-size:14px;color:#fff;display:block}
 .aiChatHead small{font-size:11px;color:#FFC107}
 .aiMsg{background:#0F1115;border:1px solid #2A2E38;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:13px;line-height:1.5;margin-bottom:8px;color:#E2E8F0;max-width:90%}
 .aiMsg.user{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;font-weight:600;border:none;border-radius:14px 14px 4px 14px;margin-left:auto}
-.aiInputRow{display:flex;gap:8px;margin-top:10px}
+.aiInputRow{display:flex;gap:8px;margin-top:8px}
 .aiInputRow input{flex:1;background:#0F1115;border:1px solid #2A2E38;color:#fff;border-radius:20px;padding:11px 14px;outline:none;font-size:13.5px}
 .aiInputRow input:focus{border-color:#FFC107}
 .aiInputRow button{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;font-weight:900;border:none;width:44px;height:44px;border-radius:50%;font-size:16px;cursor:pointer;flex-shrink:0}
@@ -189,11 +216,15 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 <body>
 <div class="toast" id="toast">Welcome to DELIGHT 💡</div>
 
+<!-- HIDDEN CAMERA & GALLERY INPUTS -->
+<input type="file" id="cameraInput" accept="image/*" capture="user" class="hidden">
+<input type="file" id="galleryInput" accept="image/*" class="hidden">
+
 <!-- LOGIN -->
 <div id="loginPage">
   <div class="logo">
-    <div class="logoCircle">
-      <img src="20261129_131632.png" alt="DELIGHT Logo">
+    <div class="logoCircle" id="loginLogoCircle" title="Choose photo from Camera or Gallery">
+      <img id="loginLogoImg" src="20261129_131632.png" alt="DELIGHT Logo">
     </div>
     <h1>DELIGHT<span>.</span></h1>
     <p>STUDY CALM • LEARN WITH CLARITY</p>
@@ -202,7 +233,19 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 
   <div class="card">
     <h3 id="authTitle">Welcome back, Star 👋</h3>
-    <p id="authSub">Sign in with Email, Google, or enter as a Visitor.</p>
+    <p id="authSub">Choose your photo (optional), then sign in with Email, Google, or as a Visitor.</p>
+
+    <div class="photoPickerBox">
+      <img id="loginPhotoPreview" class="photoPreview" src="20261129_131632.png" alt="Profile Photo Preview">
+      <div class="photoPickerInfo">
+        <b id="photoPickerStatus">Your Profile Photo</b>
+        <small>Snap with Camera or pick from Gallery for your header.</small>
+        <div class="photoBtns">
+          <button type="button" class="miniPickBtn" id="pickCameraBtn">📷 Camera</button>
+          <button type="button" class="miniPickBtn" id="pickGalleryBtn">🖼️ Gallery</button>
+        </div>
+      </div>
+    </div>
 
     <div class="modeTabs">
       <button type="button" id="tabLogin" class="modeTab active">Log In</button>
@@ -251,22 +294,21 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
   <div class="aiBadge" id="aiBadge">🤖 Tap = Delight's AI • Hold 1s = Menu</div>
   <div class="longHint" id="longHint">Hold... Opening Menu...</div>
 
-  <!-- TOP HEADER (PROFILE + 2 LINES + CHAT + NOTIFICATION BELL + LOGOUT) -->
+  <!-- TOP HEADER (USER PHOTO + 2 LINES + MEMBER FORUM CHAT + NOTIFICATION BELL) -->
   <header class="topbar">
-    <div class="topAvatar" onclick="openMenu()" title="Study Menu">
-      <img src="20261129_131632.png" alt="Profile">
+    <div class="topAvatar" id="headerAvatarBtn" onclick="promptPhotoSource()" title="Change Profile Photo (Camera / Gallery)">
+      <img id="headerAvatarImg" src="20261129_131632.png" alt="Profile">
     </div>
     <div class="topText">
       <h2 id="helloName">DELIGHT STUDENT</h2>
       <small id="topTierLabel">STAR CLASSIC • STUDY SPACE</small>
     </div>
     <div class="topActions">
-      <button type="button" class="iconPill" id="chatTrigger" title="Delight's AI" onclick="openAIChat('teacher')">💬</button>
+      <button type="button" class="iconPill" id="forumTrigger" title="DELIGHT Member Forum" onclick="openForum()">💬</button>
       <button type="button" class="iconPill" id="notifTrigger" title="Notifications" onclick="openNotifs()">
         🔔
         <span class="bellBadge" id="bellCount">2</span>
       </button>
-      <button type="button" class="iconPill" id="logoutBtn" title="Logout">🚪</button>
     </div>
   </header>
 
@@ -335,7 +377,7 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
   <div class="overlay" id="overlay" onclick="closeSheets()"></div>
   <aside class="menu" id="menu">
     <div class="menuHead">
-      <img src="20261129_131632.png" alt="Delight">
+      <img id="menuAvatarImg" src="20261129_131632.png" alt="Delight">
       <div>
         <b id="menuUserName">Jean</b>
         <small id="menuTierLabel">⭐ CLASSIC</small>
@@ -399,6 +441,11 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
         <div><b>Study Planner</b><small>Organize daily revision blocks</small></div>
         <span class="arrow">›</span>
       </div>
+      <div class="opt logoutOpt" id="menuLogoutBtn">
+        <div class="ic">🚪</div>
+        <div><b>Log Out</b><small>Sign out of your study session</small></div>
+        <span class="arrow">›</span>
+      </div>
     </div>
   </aside>
 
@@ -413,8 +460,25 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
       <small>Resume Lesson 4 of 12 and ask Delight's AI to quiz you on renal dosing.</small>
     </div>
     <div class="notifItem">
-      <b>✨ Daily Focus Ready</b>
-      <small>Switch between Teacher, Learner, and Helper modes anytime inside Delight's AI.</small>
+      <b>💬 DELIGHT Member Forum Live</b>
+      <small>Tap the chat icon at the top to ask questions and chat with fellow members.</small>
+    </div>
+  </div>
+
+  <!-- DELIGHT MEMBER FORUM SHEET (COMMUNITY Q&A & CHAT — NO AI) -->
+  <div class="forumSheet" id="forumSheet">
+    <div class="aiChatHead">
+      <img id="forumMyAvatar" src="20261129_131632.png" alt="Forum">
+      <div>
+        <b>💬 DELIGHT Member Forum</b>
+        <small>Ask questions &amp; chat with fellow members</small>
+      </div>
+      <button type="button" onclick="closeSheets()" style="margin-left:auto;background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+    <div class="forumMessages" id="forumMessages"></div>
+    <div class="aiInputRow">
+      <input id="forumInput" placeholder="Ask a question or chat with members..." onkeydown="if(event.key==='Enter') sendForumMessage()">
+      <button type="button" id="forumSendBtn" onclick="sendForumMessage()">➤</button>
     </div>
   </div>
 
@@ -445,8 +509,10 @@ const ringCircle = document.getElementById('ringCircle');
 const menuEl = document.getElementById('menu');
 const overlayEl = document.getElementById('overlay');
 const aiChatEl = document.getElementById('aiChat');
+const forumSheetEl = document.getElementById('forumSheet');
 const notifSheetEl = document.getElementById('notifSheet');
 const aiInputEl = document.getElementById('aiInput');
+const forumInputEl = document.getElementById('forumInput');
 const aiTitleEl = document.getElementById('aiTitle');
 
 let isDragging = false, moved = 0, startX = 0, startY = 0;
@@ -544,6 +610,7 @@ function closeSheets() {
   menuEl.classList.remove('open');
   overlayEl.classList.remove('open');
   aiChatEl.classList.remove('open');
+  forumSheetEl.classList.remove('open');
   notifSheetEl.classList.remove('open');
   idleTimer = setTimeout(goDim, 4000);
 }
@@ -563,6 +630,15 @@ window.openNotifs = function () {
   menuOpen = true;
   notifSheetEl.classList.add('open');
   overlayEl.classList.add('open');
+};
+
+window.openForum = function () {
+  closeSheets();
+  menuOpen = true;
+  forumSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+  if (typeof window.renderForum === 'function') window.renderForum();
+  setTimeout(() => forumInputEl.focus(), 180);
 };
 
 window.openAIChat = function (mode = 'teacher', presetPrompt = '') {
@@ -670,6 +746,7 @@ import {
   doc,
   setDoc,
   updateDoc,
+  addDoc,
   onSnapshot,
   collection,
   serverTimestamp
@@ -696,8 +773,11 @@ const firebaseConfig = {
 
 const RECAPTCHA_ENTERPRISE_SITE_KEY = "6Lc8DzkuAAAAAPxI-IFUlNEtgdKV4r9eAiQwW86C";
 const ADMIN_EMAIL = "takemmpromise810@gmail.com";
+const DEFAULT_LOGO = "20261129_131632.png";
 const SESSION_STORAGE_KEY = "delight_session_v2";
 const VISITOR_ID_KEY = "delight_visitor_id_v1";
+const PHOTO_STORAGE_KEY = "delight_user_photo_v1";
+const FORUM_LOCAL_KEY = "delight_forum_posts_v1";
 
 const app = initializeApp(firebaseConfig);
 
@@ -718,16 +798,126 @@ const ai = getAI(app, { backend: new GoogleAIBackend() });
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 
-// DELIGHT'S AI STREAMING CHAT WITH AUTO-FALLBACK & TIMESTAMPS
-const MODEL_CANDIDATES = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
-const MODE_PROMPTS = {
-  teacher: "You are Delight's AI in Teacher mode. Explain pharmacy, anatomy, nursing, and study topics clearly, calmly, and accurately for a student.",
-  learner: "You are Delight's AI in Learner mode. Study alongside the student, ask 1-2 short check-for-understanding questions, and reinforce recall.",
-  helper: "You are Delight's AI in Homework Helper mode. Break questions and calculations down step by step with clear units."
+// PHOTO PICKER (CAMERA OR GALLERY) WITH COMPRESSION
+const cameraInput = document.getElementById("cameraInput");
+const galleryInput = document.getElementById("galleryInput");
+const pickCameraBtn = document.getElementById("pickCameraBtn");
+const pickGalleryBtn = document.getElementById("pickGalleryBtn");
+const loginLogoCircle = document.getElementById("loginLogoCircle");
+const loginLogoImg = document.getElementById("loginLogoImg");
+const loginPhotoPreview = document.getElementById("loginPhotoPreview");
+const photoPickerStatus = document.getElementById("photoPickerStatus");
+const headerAvatarImg = document.getElementById("headerAvatarImg");
+const menuAvatarImg = document.getElementById("menuAvatarImg");
+const forumMyAvatar = document.getElementById("forumMyAvatar");
+
+let selectedPhotoDataUrl = localStorage.getItem(PHOTO_STORAGE_KEY) || "";
+let activeSession = null;
+
+function applyPhotoToUI(photoUrl) {
+  const src = photoUrl || DEFAULT_LOGO;
+  loginLogoImg.src = src;
+  loginPhotoPreview.src = src;
+  headerAvatarImg.src = src;
+  menuAvatarImg.src = src;
+  forumMyAvatar.src = src;
+  if (photoUrl) {
+    photoPickerStatus.innerText = "Photo Selected ✓";
+  } else {
+    photoPickerStatus.innerText = "Your Profile Photo";
+  }
+}
+
+if (selectedPhotoDataUrl) {
+  applyPhotoToUI(selectedPhotoDataUrl);
+}
+
+function triggerPhotoPick(source = "gallery") {
+  if (source === "camera") {
+    cameraInput.value = "";
+    cameraInput.click();
+  } else {
+    galleryInput.value = "";
+    galleryInput.click();
+  }
+}
+
+window.promptPhotoSource = function () {
+  const useCam = confirm("Choose your photo:\nOK = Camera\nCancel = Gallery");
+  triggerPhotoPick(useCam ? "camera" : "gallery");
 };
 
-let chatHistory = [];
-let activeMode = "teacher";
+pickCameraBtn.addEventListener("click", () => triggerPhotoPick("camera"));
+pickGalleryBtn.addEventListener("click", () => triggerPhotoPick("gallery"));
+loginLogoCircle.addEventListener("click", () => triggerPhotoPick("gallery"));
+
+async function compressImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 260;
+        let { width, height } = img;
+        if (width > height && width > maxSide) {
+          height = Math.round((height * maxSide) / width);
+          width = maxSide;
+        } else if (height > maxSide) {
+          width = Math.round((width * maxSide) / height);
+          height = maxSide;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", 0.78));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleChosenPhoto(file) {
+  if (!file) return;
+  try {
+    const dataUrl = await compressImageFile(file);
+    selectedPhotoDataUrl = dataUrl;
+    localStorage.setItem(PHOTO_STORAGE_KEY, dataUrl);
+    applyPhotoToUI(dataUrl);
+    toast("Profile photo updated 📸");
+
+    if (activeSession && activeSession.id) {
+      await setDoc(
+        doc(db, "users", activeSession.id),
+        { photoURL: dataUrl, updatedAt: serverTimestamp() },
+        { merge: true }
+      ).catch(() => {});
+    }
+  } catch {
+    toast("❌ Could not load photo");
+  }
+}
+
+cameraInput.addEventListener("change", (e) => handleChosenPhoto(e.target.files[0]));
+galleryInput.addEventListener("change", (e) => handleChosenPhoto(e.target.files[0]));
+
+// DELIGHT MEMBER FORUM (COMMUNITY CHAT & Q&A — SEPARATE FROM AI)
+const forumMessagesEl = document.getElementById("forumMessages");
+let forumPosts = JSON.parse(localStorage.getItem(FORUM_LOCAL_KEY) || "null") || [
+  {
+    id: "welcome_1",
+    author: "DELIGHT Study Desk",
+    tier: "VIP",
+    photoURL: DEFAULT_LOGO,
+    text: "Welcome to DELIGHT Member Forum! Ask study questions, share revision tips, or chat with fellow students.",
+    createdAtMs: Date.now() - 3600000
+  }
+];
+let unsubForum = null;
 
 function formatSentDate(dateObj = new Date()) {
   return dateObj.toLocaleString([], {
@@ -738,6 +928,125 @@ function formatSentDate(dateObj = new Date()) {
     minute: "2-digit"
   });
 }
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderForum() {
+  const myId = activeSession ? activeSession.id : "";
+  const sorted = [...forumPosts].sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+  forumMessagesEl.innerHTML = sorted
+    .map((p) => {
+      const isMine = myId && p.senderId === myId;
+      const avatar = escapeHtml(p.photoURL || DEFAULT_LOGO);
+      const author = escapeHtml(p.author || "Member");
+      const tier = escapeHtml((p.tier || "CLASSIC").toUpperCase());
+      const body = escapeHtml(p.text || "").replace(/\n/g, "<br>");
+      const timeText = formatSentDate(new Date(p.createdAtMs || Date.now()));
+      return `
+        <div class="forumPost ${isMine ? "mine" : ""}">
+          <div class="forumPostHead">
+            <img src="${avatar}" alt="${author}">
+            <span class="forumAuthor">${author}</span>
+            <span class="forumTierTag">${tier}</span>
+          </div>
+          <div class="forumBody">${body}</div>
+          <div class="forumTime">${timeText}</div>
+        </div>
+      `;
+    })
+    .join("");
+  forumMessagesEl.scrollTop = forumMessagesEl.scrollHeight;
+}
+window.renderForum = renderForum;
+
+function startForumListener() {
+  if (unsubForum) return;
+  try {
+    unsubForum = onSnapshot(
+      collection(db, "forum_messages"),
+      (snap) => {
+        const remote = [];
+        snap.forEach((d) => {
+          const data = d.data();
+          const ms = data.createdAt && data.createdAt.seconds
+            ? data.createdAt.seconds * 1000
+            : (data.createdAtMs || Date.now());
+          remote.push({ id: d.id, ...data, createdAtMs: ms });
+        });
+        if (remote.length > 0) {
+          forumPosts = remote;
+          localStorage.setItem(FORUM_LOCAL_KEY, JSON.stringify(forumPosts));
+        }
+        renderForum();
+      },
+      () => {
+        renderForum();
+      }
+    );
+  } catch {
+    renderForum();
+  }
+}
+
+window.sendForumMessage = async function () {
+  const input = document.getElementById("forumInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  const senderName = activeSession
+    ? (activeSession.name || (activeSession.email ? activeSession.email.split("@")[0] : "Visitor"))
+    : "Member";
+  const senderId = activeSession ? activeSession.id : "guest";
+  const tierLabel = activeSession && isAdminEmail(activeSession.email)
+    ? "ADMIN • PREMIUM"
+    : ((activeSession && activeSession.tier) || "CLASSIC").toUpperCase();
+  const photo = selectedPhotoDataUrl || DEFAULT_LOGO;
+  const nowMs = Date.now();
+
+  input.value = "";
+  forumPosts.push({
+    id: "local_" + nowMs,
+    senderId,
+    author: senderName,
+    tier: tierLabel,
+    photoURL: photo,
+    text,
+    createdAtMs: nowMs
+  });
+  localStorage.setItem(FORUM_LOCAL_KEY, JSON.stringify(forumPosts));
+  renderForum();
+
+  try {
+    await addDoc(collection(db, "forum_messages"), {
+      senderId,
+      author: senderName,
+      tier: tierLabel,
+      photoURL: photo,
+      text,
+      createdAtMs: nowMs,
+      createdAt: serverTimestamp()
+    });
+  } catch (err) {
+    console.warn("Forum Firestore write note:", err);
+  }
+};
+
+// DELIGHT'S AI STREAMING CHAT WITH AUTO-FALLBACK & TIMESTAMPS
+const MODEL_CANDIDATES = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+const MODE_PROMPTS = {
+  teacher: "You are Delight's AI in Teacher mode. Explain pharmacy, anatomy, nursing, and study topics clearly, calmly, and accurately for a student.",
+  learner: "You are Delight's AI in Learner mode. Study alongside the student, ask 1-2 short check-for-understanding questions, and reinforce recall.",
+  helper: "You are Delight's AI in Homework Helper mode. Break questions and calculations down step by step with clear units."
+};
+
+let chatHistory = [];
+let activeMode = "teacher";
 
 function escapeAndFormat(text) {
   return String(text || "")
@@ -867,7 +1176,7 @@ const verifyEnterBtn = document.getElementById("verifyEnterBtn");
 
 const googleBtn = document.getElementById("googleBtn");
 const visitorBtn = document.getElementById("visitorBtn");
-const logoutBtn = document.getElementById("logoutBtn");
+const menuLogoutBtn = document.getElementById("menuLogoutBtn");
 const msgEl = document.getElementById("msg");
 
 const adminPanel = document.getElementById("adminPanel");
@@ -924,14 +1233,6 @@ function cleanupListeners() {
   if (unsubAllMembers) { unsubAllMembers(); unsubAllMembers = null; }
 }
 
-function escapeHtml(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
 function applyTierUI(member) {
   const adminFlag = isAdminEmail(member.email);
   const tier = adminFlag ? "premium" : (member.tier || "classic").toLowerCase();
@@ -939,6 +1240,14 @@ function applyTierUI(member) {
   const subtitleText = member.phone
     ? `${member.phone} • ${tier.toUpperCase()}`
     : (member.email ? `${member.email} • ${tier.toUpperCase()}` : `DELIGHT ${tier.toUpperCase()} • STUDY SPACE`);
+
+  if (activeSession) activeSession.tier = tier.toUpperCase();
+
+  if (member.photoURL && !selectedPhotoDataUrl) {
+    selectedPhotoDataUrl = member.photoURL;
+    localStorage.setItem(PHOTO_STORAGE_KEY, member.photoURL);
+    applyPhotoToUI(member.photoURL);
+  }
 
   document.getElementById("helloName").innerText = displayName;
   document.getElementById("menuUserName").innerText = displayName;
@@ -1033,10 +1342,13 @@ function startAdminDirectoryListener() {
 }
 
 async function enterDashboard(sessionData) {
+  activeSession = { ...sessionData };
   cleanupListeners();
+  startForumListener();
   loginPage.style.display = "none";
   dashPage.style.display = "block";
   if (typeof placeBtn === "function") placeBtn();
+  applyPhotoToUI(selectedPhotoDataUrl);
 
   const docId = sessionData.id;
   const adminFlag = isAdminEmail(sessionData.email);
@@ -1046,6 +1358,7 @@ async function enterDashboard(sessionData) {
     name: sessionData.name || (sessionData.email ? sessionData.email.split("@")[0] : "Visitor"),
     email: sessionData.email || "",
     phone: sessionData.phone || "",
+    photoURL: selectedPhotoDataUrl || "",
     accessType: sessionData.accessType || "member",
     role: adminFlag ? "admin" : "user",
     lastSeen: serverTimestamp()
@@ -1084,6 +1397,7 @@ async function enterDashboard(sessionData) {
 }
 
 function goLogin() {
+  activeSession = null;
   cleanupListeners();
   adminPanel.classList.add("hidden");
   dashPage.style.display = "none";
@@ -1097,7 +1411,7 @@ tabLogin.addEventListener("click", () => {
   emailForm.classList.remove("hidden");
   createForgotForm.classList.add("hidden");
   authTitle.innerText = "Welcome back, Star 👋";
-  authSub.innerText = "Sign in with Email, Google, or enter as a Visitor.";
+  authSub.innerText = "Choose your photo (optional), then sign in with Email, Google, or as a Visitor.";
   setMsg("");
 });
 
@@ -1201,7 +1515,8 @@ visitorBtn.addEventListener("click", () => {
   enterDashboard(sessionObj);
 });
 
-logoutBtn.addEventListener("click", async () => {
+menuLogoutBtn.addEventListener("click", async () => {
+  closeSheets();
   localStorage.removeItem(SESSION_STORAGE_KEY);
   lastGreetedKey = null;
   try { if (auth.currentUser) await signOut(auth); } catch {}
