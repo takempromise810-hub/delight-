@@ -54,11 +54,16 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 
 /* STUDY COMPANION DASHBOARD (DARK GOLD) */
 #dashPage{display:none;max-width:520px;margin:0 auto}
-.topbar{display:flex;align-items:center;gap:12px;padding:16px 18px 10px}
+.topbar{display:flex;align-items:center;gap:11px;padding:14px 16px 10px;background:#14171D;border-bottom:1px solid rgba(255,193,7,.18)}
+.topAvatar{width:46px;height:46px;border-radius:50%;border:2px solid #FFC107;background:#1A1D24;overflow:hidden;flex-shrink:0;box-shadow:0 0 14px rgba(255,193,7,.25);cursor:pointer}
+.topAvatar img{width:100%;height:100%;object-fit:cover;display:block}
 .topText{flex:1;min-width:0}
-.topText small{font-size:10.5px;letter-spacing:1.6px;color:#FFC107;font-weight:800;display:block}
-.topText h2{font-size:19px;line-height:1.15;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.iconPill{width:40px;height:40px;border-radius:50%;background:#1A1D24;border:1px solid #2A2E38;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;flex-shrink:0}
+.topText h2{font-size:15.5px;line-height:1.2;color:#fff;font-weight:800;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topText small{font-size:12px;line-height:1.3;color:#FFC107;font-weight:700;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topActions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.iconPill{position:relative;width:38px;height:38px;border-radius:50%;background:#1A1D24;border:1px solid rgba(255,193,7,.28);color:#FFD700;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;flex-shrink:0;transition:.15s}
+.iconPill:active{transform:scale(.94);border-color:#FFD700}
+.bellBadge{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;border:1.5px solid #14171D}
 
 /* FLOATING AI CIRCLE + LONG PRESS RING */
 .magicBtn{width:62px;height:62px;border-radius:50%;border:2px solid #FFC107;background:#1A1D24;box-shadow:0 10px 25px rgba(255,143,0,.38),0 0 20px rgba(255,193,7,.45);cursor:grab;position:fixed;z-index:120;right:16px;bottom:20px;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .6s,box-shadow .3s,transform .2s;overflow:visible}
@@ -77,7 +82,7 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 .longHint{position:fixed;z-index:122;background:#111;color:#FFD700;border:1px solid #FFC107;font-size:11px;padding:6px 12px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .2s;font-weight:800;white-space:nowrap}
 .longHint.show{opacity:1}
 
-.hint{margin:4px 18px 0;background:rgba(255,193,7,.09);border:1px solid rgba(255,193,7,.28);border-radius:12px;padding:10px 12px;font-size:12px;color:#E2E8F0;display:flex;gap:8px;align-items:center}
+.hint{margin:12px 18px 0;background:rgba(255,193,7,.09);border:1px solid rgba(255,193,7,.28);border-radius:12px;padding:10px 12px;font-size:12px;color:#E2E8F0;display:flex;gap:8px;align-items:center}
 .hint b{color:#FFD700}
 
 .hero{margin:14px 18px;background:linear-gradient(135deg,#1E1B08,#2A2305);border:1px solid rgba(255,193,7,.32);color:#fff;border-radius:22px;padding:18px;position:relative;overflow:hidden}
@@ -155,6 +160,13 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 .vipMenu b{font-size:13px}
 .vipMenu small{font-size:11px;display:block}
 .vipMenu button{background:#111;color:#FFD700;border:none;padding:8px 14px;border-radius:20px;font-weight:900;font-size:11px;cursor:pointer}
+
+/* NOTIFICATIONS SHEET */
+.notifSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:150;background:#1A1D24;border:1px solid rgba(255,193,7,.32);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.65);padding:16px 16px 24px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:70vh;overflow-y:auto}
+.notifSheet.open{transform:translateY(0)}
+.notifItem{background:#0F1115;border:1px solid #2A2E38;border-radius:14px;padding:12px;margin-top:10px}
+.notifItem b{font-size:13px;color:#FFD700;display:block}
+.notifItem small{font-size:11.5px;color:#CBD5E1;display:block;margin-top:3px;line-height:1.4}
 
 /* AI CHAT SHEET */
 .aiChat{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:150;background:#1A1D24;border:1px solid #2A2E38;border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.65);padding:14px 16px 20px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:76vh;overflow-y:auto}
@@ -239,13 +251,23 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
   <div class="aiBadge" id="aiBadge">🤖 Tap = Delight's AI • Hold 1s = Menu</div>
   <div class="longHint" id="longHint">Hold... Opening Menu...</div>
 
+  <!-- TOP HEADER (PROFILE + 2 LINES + CHAT + NOTIFICATION BELL + LOGOUT) -->
   <header class="topbar">
-    <div class="topText">
-      <small id="topTierLabel">DELIGHT • STUDY CALM • CLASSIC</small>
-      <h2>Good Morning, <span class="gold" id="helloName">Jean</span> 👋</h2>
+    <div class="topAvatar" onclick="openMenu()" title="Study Menu">
+      <img src="20261129_131632.png" alt="Profile">
     </div>
-    <button type="button" class="iconPill" id="searchTrigger" title="Quick Topic Search">🔍</button>
-    <button type="button" class="iconPill" id="logoutBtn" title="Logout">🚪</button>
+    <div class="topText">
+      <h2 id="helloName">DELIGHT STUDENT</h2>
+      <small id="topTierLabel">STAR CLASSIC • STUDY SPACE</small>
+    </div>
+    <div class="topActions">
+      <button type="button" class="iconPill" id="chatTrigger" title="Delight's AI" onclick="openAIChat('teacher')">💬</button>
+      <button type="button" class="iconPill" id="notifTrigger" title="Notifications" onclick="openNotifs()">
+        🔔
+        <span class="bellBadge" id="bellCount">2</span>
+      </button>
+      <button type="button" class="iconPill" id="logoutBtn" title="Logout">🚪</button>
+    </div>
   </header>
 
   <div class="hint">
@@ -310,7 +332,7 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
   </section>
 
   <!-- OVERLAY & LONG-PRESS STUDY MENU -->
-  <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+  <div class="overlay" id="overlay" onclick="closeSheets()"></div>
   <aside class="menu" id="menu">
     <div class="menuHead">
       <img src="20261129_131632.png" alt="Delight">
@@ -319,7 +341,7 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
         <small id="menuTierLabel">⭐ CLASSIC</small>
         <p>Focused Study Mode ✨</p>
       </div>
-      <button type="button" class="closeBtn" onclick="closeMenu()">✕</button>
+      <button type="button" class="closeBtn" onclick="closeSheets()">✕</button>
     </div>
 
     <div class="vipMenu">
@@ -380,6 +402,22 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
     </div>
   </aside>
 
+  <!-- NOTIFICATIONS SHEET -->
+  <div class="notifSheet" id="notifSheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2A2E38">
+      <b style="font-size:15px;color:#FFD700">🔔 Study Notifications</b>
+      <button type="button" onclick="closeSheets()" style="background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+    <div class="notifItem">
+      <b>💊 Amikacin Dose Calculation (65%)</b>
+      <small>Resume Lesson 4 of 12 and ask Delight's AI to quiz you on renal dosing.</small>
+    </div>
+    <div class="notifItem">
+      <b>✨ Daily Focus Ready</b>
+      <small>Switch between Teacher, Learner, and Helper modes anytime inside Delight's AI.</small>
+    </div>
+  </div>
+
   <!-- SLIDE-UP DELIGHT'S AI CHAT SHEET -->
   <div class="aiChat" id="aiChat">
     <div class="aiChatHead">
@@ -388,7 +426,7 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
         <b id="aiTitle">🤖 Delight's AI</b>
         <small id="aiSubtitle">Study Assistant • Real-Time</small>
       </div>
-      <button type="button" onclick="closeAIChat()" style="margin-left:auto;background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+      <button type="button" onclick="closeSheets()" style="margin-left:auto;background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
     </div>
     <div id="chatBox"></div>
     <div class="aiInputRow">
@@ -407,6 +445,7 @@ const ringCircle = document.getElementById('ringCircle');
 const menuEl = document.getElementById('menu');
 const overlayEl = document.getElementById('overlay');
 const aiChatEl = document.getElementById('aiChat');
+const notifSheetEl = document.getElementById('notifSheet');
 const aiInputEl = document.getElementById('aiInput');
 const aiTitleEl = document.getElementById('aiTitle');
 
@@ -500,23 +539,36 @@ function wakeUp() {
 }
 idleTimer = setTimeout(goDim, 4000);
 
+function closeSheets() {
+  menuOpen = false;
+  menuEl.classList.remove('open');
+  overlayEl.classList.remove('open');
+  aiChatEl.classList.remove('open');
+  notifSheetEl.classList.remove('open');
+  idleTimer = setTimeout(goDim, 4000);
+}
+window.closeMenu = closeSheets;
+
 function openMenu() {
+  closeSheets();
   menuOpen = true;
   wakeUp();
   menuEl.classList.add('open');
   overlayEl.classList.add('open');
 }
-function closeMenu() {
-  menuOpen = false;
-  menuEl.classList.remove('open');
-  overlayEl.classList.remove('open');
-  aiChatEl.classList.remove('open');
-  idleTimer = setTimeout(goDim, 4000);
-}
+window.openMenu = openMenu;
+
+window.openNotifs = function () {
+  closeSheets();
+  menuOpen = true;
+  notifSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+};
 
 window.openAIChat = function (mode = 'teacher', presetPrompt = '') {
   window.currentAiMode = mode;
-  closeMenu();
+  closeSheets();
+  menuOpen = true;
   const labels = {
     teacher: "🤖 Delight's AI • Teacher",
     learner: "🎓 Delight's AI • Learner",
@@ -524,6 +576,7 @@ window.openAIChat = function (mode = 'teacher', presetPrompt = '') {
   };
   aiTitleEl.innerText = labels[mode] || "🤖 Delight's AI";
   aiChatEl.classList.add('open');
+  overlayEl.classList.add('open');
   if (presetPrompt) {
     aiInputEl.value = presetPrompt;
     if (typeof window.sendAI === 'function') window.sendAI();
@@ -531,9 +584,7 @@ window.openAIChat = function (mode = 'teacher', presetPrompt = '') {
     setTimeout(() => aiInputEl.focus(), 180);
   }
 };
-window.closeAIChat = function () {
-  aiChatEl.classList.remove('open');
-};
+window.closeAIChat = closeSheets;
 
 function startLongPress() {
   longPressDone = false;
@@ -599,10 +650,6 @@ document.addEventListener('pointerup', () => {
   if (moved < 8 && !longPressDone) {
     window.openAIChat(window.currentAiMode || 'teacher');
   }
-});
-
-document.getElementById('searchTrigger').addEventListener('click', () => {
-  window.openAIChat('teacher', 'Explain ');
 });
 </script>
 
@@ -888,28 +935,30 @@ function escapeHtml(str) {
 function applyTierUI(member) {
   const adminFlag = isAdminEmail(member.email);
   const tier = adminFlag ? "premium" : (member.tier || "classic").toLowerCase();
-  const displayName = member.name || (member.email ? member.email.split("@")[0] : "Visitor");
+  const displayName = (member.name || (member.email ? member.email.split("@")[0] : "VISITOR")).toUpperCase();
+  const subtitleText = member.phone
+    ? `${member.phone} • ${tier.toUpperCase()}`
+    : (member.email ? `${member.email} • ${tier.toUpperCase()}` : `DELIGHT ${tier.toUpperCase()} • STUDY SPACE`);
 
   document.getElementById("helloName").innerText = displayName;
   document.getElementById("menuUserName").innerText = displayName;
+  document.getElementById("topTierLabel").innerText = adminFlag
+    ? "ADMIN • PREMIUM STUDY SPACE"
+    : subtitleText;
 
   if (adminFlag) {
-    document.getElementById("topTierLabel").innerText = "DELIGHT • STUDY CALM • 🛡️ ADMIN PREMIUM";
     document.getElementById("menuTierLabel").innerText = "🛡️ ADMIN • 💎 PREMIUM";
     document.getElementById("menuPlanTitle").innerText = "💎 DELIGHT PREMIUM (ADMIN)";
     document.getElementById("menuPlanSub").innerText = "Full Admin Access • All tools active";
   } else if (tier === "premium") {
-    document.getElementById("topTierLabel").innerText = "DELIGHT • STUDY CALM • 💎 PREMIUM";
     document.getElementById("menuTierLabel").innerText = "💎 PREMIUM MEMBER";
     document.getElementById("menuPlanTitle").innerText = "💎 DELIGHT PREMIUM";
     document.getElementById("menuPlanSub").innerText = "All study modules & AI unlocked";
   } else if (tier === "vip") {
-    document.getElementById("topTierLabel").innerText = "DELIGHT • STUDY CALM • 👑 VIP";
     document.getElementById("menuTierLabel").innerText = "👑 VIP MEMBER";
     document.getElementById("menuPlanTitle").innerText = "👑 DELIGHT VIP";
     document.getElementById("menuPlanSub").innerText = "VIP study access active";
   } else {
-    document.getElementById("topTierLabel").innerText = "DELIGHT • STUDY CALM • ⭐ CLASSIC";
     document.getElementById("menuTierLabel").innerText = "⭐ CLASSIC";
     document.getElementById("menuPlanTitle").innerText = "⭐ DELIGHT CLASSIC";
     document.getElementById("menuPlanSub").innerText = "Admin can graduate you to VIP/Premium";
@@ -1029,7 +1078,7 @@ async function enterDashboard(sessionData) {
 
   if (lastGreetedKey !== docId) {
     lastGreetedKey = docId;
-    toast(adminFlag ? `Welcome Admin ${initialRecord.name}! 🛡️💎` : `Good Morning, ${initialRecord.name} 👋`);
+    toast(adminFlag ? `Welcome Admin ${initialRecord.name}! 🛡️💎` : `Welcome, ${initialRecord.name} 👋`);
     window.scrollTo(0, 0);
   }
 }
