@@ -182,6 +182,17 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
 .notifItem b{font-size:13px;color:#FFD700;display:block}
 .notifItem small{font-size:11.5px;color:#CBD5E1;display:block;margin-top:3px;line-height:1.4}
 
+/* ACCOUNT SHEETS (ADD ACCOUNT & SWITCH ACCOUNT) */
+.acctSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:155;background:#1A1D24;border:1px solid rgba(255,193,7,.35);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.75);padding:16px 16px 24px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:84vh;overflow-y:auto}
+.acctSheet.open{transform:translateY(0)}
+.acctCard{background:#0F1115;border:1px solid #2A2E38;border-radius:14px;padding:11px 12px;margin-top:9px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.acctCard.activeAcct{border-color:#FFD700;background:rgba(255,215,0,.08)}
+.acctCard img{width:40px;height:40px;border-radius:50%;border:1.5px solid #FFC107;object-fit:cover;background:#1A1D24;flex-shrink:0}
+.acctCardInfo{flex:1;min-width:0}
+.acctCardInfo b{font-size:13px;color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acctCardInfo small{font-size:11px;color:#94A3B8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acctTag{font-size:10px;font-weight:900;padding:3px 8px;border-radius:20px;background:rgba(255,193,7,.18);color:#FFD700;flex-shrink:0}
+
 /* MEMBER FORUM CHAT SHEET (NO AI) */
 .forumSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:150;background:#1A1D24;border:1px solid rgba(255,193,7,.35);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.65);padding:14px 16px 22px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:80vh;display:flex;flex-direction:column}
 .forumSheet.open{transform:translateY(0)}
@@ -448,6 +459,20 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
         <div><b>Study Planner</b><small>Organize daily revision blocks</small></div>
         <span class="arrow">›</span>
       </div>
+    </div>
+
+    <div class="menuSec">
+      <small>👤 ACCOUNT</small>
+      <div class="opt" id="menuAddAccountBtn">
+        <div class="ic">➕</div>
+        <div><b>Add Account</b><small>Sign in another account without removing current</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt hidden" id="menuSwitchAccountBtn">
+        <div class="ic">🔄</div>
+        <div><b>Switch Account</b><small id="switchAccountSub">Change between saved accounts</small></div>
+        <span class="arrow">›</span>
+      </div>
       <div class="opt logoutOpt" id="menuLogoutBtn">
         <div class="ic">🚪</div>
         <div><b>Log Out</b><small>Sign out of your study session</small></div>
@@ -455,6 +480,64 @@ body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bo
       </div>
     </div>
   </aside>
+
+  <!-- ADD ACCOUNT SHEET (KEEPS EXISTING ACCOUNTS) -->
+  <div class="acctSheet" id="addAccountSheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2A2E38">
+      <div>
+        <b style="font-size:15px;color:#FFD700;display:block">➕ Add Another Account</b>
+        <small style="font-size:11px;color:#94A3B8">Your existing saved accounts stay intact.</small>
+      </div>
+      <button type="button" onclick="openMenu()" style="background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+
+    <div style="margin-top:12px">
+      <div class="modeTabs">
+        <button type="button" id="addTabLogin" class="modeTab active">Log In</button>
+        <button type="button" id="addTabCreate" class="modeTab">Create / 6-Digit Code</button>
+      </div>
+
+      <form id="addEmailForm">
+        <div class="input"><span>✉️</span><input id="addEmail" type="email" placeholder="Email Address" autocomplete="email" required></div>
+        <div class="input"><span>🔒</span><input id="addPass" type="password" placeholder="Password" autocomplete="current-password" required></div>
+        <button type="submit" id="addEmailBtn" class="btn btnGold">ADD &amp; SWITCH TO ACCOUNT</button>
+      </form>
+
+      <div id="addCreateForm" class="hidden">
+        <div class="input"><span>👤</span><input id="addRegName" type="text" placeholder="Your Full Name"></div>
+        <div class="input"><span>📱</span><input id="addRegPhone" type="tel" placeholder="Your Phone Number"></div>
+        <div class="input"><span>✉️</span><input id="addRegEmail" type="email" placeholder="Your Email Address"></div>
+        <button type="button" id="addSendCodeBtn" class="btn btnDark">📩 SEND 6-DIGIT CODE</button>
+        <div id="addCodeStep" class="codeSection hidden">
+          <div id="addCodeHint" class="codeNote"></div>
+          <div class="input"><span>🔢</span><input id="addCodeInput" type="text" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit code"></div>
+          <button type="button" id="addVerifyEnterBtn" class="btn btnGold">VERIFY &amp; ADD ACCOUNT</button>
+        </div>
+      </div>
+
+      <div class="divider"><span>OR</span></div>
+
+      <button type="button" id="addGoogleBtn" class="btn btnGoogle">
+        <span class="gBadge">G</span>
+        <span>Add Google Account</span>
+      </button>
+
+      <button type="button" id="addVisitorBtn" class="btn btnVisitor">👁️ Add New Visitor Profile</button>
+      <div class="msg" id="addMsg"></div>
+    </div>
+  </div>
+
+  <!-- SWITCH ACCOUNT SHEET -->
+  <div class="acctSheet" id="switchAccountSheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2A2E38">
+      <div>
+        <b style="font-size:15px;color:#FFD700;display:block">🔄 Switch Account</b>
+        <small style="font-size:11px;color:#94A3B8">Tap any saved account to switch immediately.</small>
+      </div>
+      <button type="button" onclick="openMenu()" style="background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+    <div id="savedAccountsList" style="margin-top:8px"></div>
+  </div>
 
   <!-- NOTIFICATIONS SHEET -->
   <div class="notifSheet" id="notifSheet">
@@ -522,6 +605,8 @@ const overlayEl = document.getElementById('overlay');
 const aiChatEl = document.getElementById('aiChat');
 const forumSheetEl = document.getElementById('forumSheet');
 const notifSheetEl = document.getElementById('notifSheet');
+const addAccountSheetEl = document.getElementById('addAccountSheet');
+const switchAccountSheetEl = document.getElementById('switchAccountSheet');
 const aiInputEl = document.getElementById('aiInput');
 const forumInputEl = document.getElementById('forumInput');
 const aiTitleEl = document.getElementById('aiTitle');
@@ -623,6 +708,8 @@ function closeSheets() {
   aiChatEl.classList.remove('open');
   forumSheetEl.classList.remove('open');
   notifSheetEl.classList.remove('open');
+  addAccountSheetEl.classList.remove('open');
+  switchAccountSheetEl.classList.remove('open');
   idleTimer = setTimeout(goDim, 4000);
 }
 window.closeMenu = closeSheets;
@@ -631,10 +718,29 @@ function openMenu() {
   closeSheets();
   menuOpen = true;
   wakeUp();
+  if (typeof window.syncSwitchAccountVisibility === 'function') {
+    window.syncSwitchAccountVisibility();
+  }
   menuEl.classList.add('open');
   overlayEl.classList.add('open');
 }
 window.openMenu = openMenu;
+
+window.openAddAccountSheet = function () {
+  closeSheets();
+  menuOpen = true;
+  if (typeof window.resetAddAccountForm === 'function') window.resetAddAccountForm();
+  addAccountSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+};
+
+window.openSwitchAccountSheet = function () {
+  closeSheets();
+  menuOpen = true;
+  if (typeof window.renderSavedAccounts === 'function') window.renderSavedAccounts();
+  switchAccountSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+};
 
 window.openNotifs = function () {
   closeSheets();
@@ -786,6 +892,7 @@ const RECAPTCHA_ENTERPRISE_SITE_KEY = "6Lc8DzkuAAAAAPxI-IFUlNEtgdKV4r9eAiQwW86C"
 const ADMIN_EMAIL = "takemmpromise810@gmail.com";
 const DEFAULT_LOGO = "20261129_131632.png";
 const SESSION_STORAGE_KEY = "delight_session_v2";
+const SAVED_ACCOUNTS_KEY = "delight_saved_accounts_v1";
 const VISITOR_ID_KEY = "delight_visitor_id_v1";
 const PHOTO_STORAGE_KEY = "delight_user_photo_v1";
 const FORUM_LOCAL_KEY = "delight_forum_posts_v1";
@@ -902,6 +1009,8 @@ async function handleChosenPhoto(file) {
     toast("Profile photo updated 📸");
 
     if (activeSession && activeSession.id) {
+      activeSession.photoURL = dataUrl;
+      upsertSavedAccount(activeSession);
       await setDoc(
         doc(db, "users", activeSession.id),
         { photoURL: dataUrl, updatedAt: serverTimestamp() },
@@ -915,6 +1024,276 @@ async function handleChosenPhoto(file) {
 
 cameraInput.addEventListener("change", (e) => handleChosenPhoto(e.target.files[0]));
 galleryInput.addEventListener("change", (e) => handleChosenPhoto(e.target.files[0]));
+
+// MULTI-ACCOUNT STORAGE ("Add Account" & "Switch Account")
+function getSavedAccounts() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVED_ACCOUNTS_KEY) || "[]");
+    return Array.isArray(raw) ? raw : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveAccountsList(list) {
+  localStorage.setItem(SAVED_ACCOUNTS_KEY, JSON.stringify(list));
+}
+
+function upsertSavedAccount(accountObj) {
+  if (!accountObj || !accountObj.id) return;
+  const list = getSavedAccounts();
+  const idx = list.findIndex((item) => item.id === accountObj.id);
+  const existing = idx >= 0 ? list[idx] : {};
+  const merged = {
+    ...existing,
+    ...accountObj,
+    photoURL: accountObj.photoURL || existing.photoURL || selectedPhotoDataUrl || DEFAULT_LOGO
+  };
+  if (idx >= 0) {
+    list[idx] = merged;
+  } else {
+    list.push(merged);
+  }
+  saveAccountsList(list);
+  syncSwitchAccountVisibility();
+}
+
+const menuAddAccountBtn = document.getElementById("menuAddAccountBtn");
+const menuSwitchAccountBtn = document.getElementById("menuSwitchAccountBtn");
+const switchAccountSub = document.getElementById("switchAccountSub");
+const savedAccountsListEl = document.getElementById("savedAccountsList");
+
+function syncSwitchAccountVisibility() {
+  const list = getSavedAccounts();
+  if (list.length > 1) {
+    menuSwitchAccountBtn.classList.remove("hidden");
+    switchAccountSub.innerText = `${list.length} saved accounts • Tap to switch`;
+  } else {
+    menuSwitchAccountBtn.classList.add("hidden");
+  }
+}
+window.syncSwitchAccountVisibility = syncSwitchAccountVisibility;
+
+function renderSavedAccounts() {
+  const list = getSavedAccounts();
+  const currentId = activeSession ? activeSession.id : "";
+  if (list.length === 0) {
+    savedAccountsListEl.innerHTML = `<p style="font-size:12px;color:#94A3B8;padding:10px 0">No saved accounts yet.</p>`;
+    return;
+  }
+  savedAccountsListEl.innerHTML = list
+    .map((acc) => {
+      const isCurrent = acc.id === currentId;
+      const label = escapeHtml(acc.name || (acc.email ? acc.email.split("@")[0] : "Account"));
+      const detail = escapeHtml(acc.email || (acc.phone ? acc.phone : "Visitor Profile"));
+      const tier = escapeHtml((acc.tier || (isAdminEmail(acc.email) ? "PREMIUM" : "CLASSIC")).toUpperCase());
+      const av = escapeHtml(acc.photoURL || DEFAULT_LOGO);
+      return `
+        <div class="acctCard ${isCurrent ? "activeAcct" : ""}" data-acct-id="${escapeHtml(acc.id)}">
+          <img src="${av}" alt="${label}">
+          <div class="acctCardInfo">
+            <b>${label}</b>
+            <small>${detail} • ${tier}</small>
+          </div>
+          <span class="acctTag">${isCurrent ? "ACTIVE" : "SWITCH"}</span>
+        </div>
+      `;
+    })
+    .join("");
+
+  savedAccountsListEl.querySelectorAll(".acctCard").forEach((cardEl) => {
+    cardEl.addEventListener("click", () => {
+      const targetId = cardEl.dataset.acctId;
+      const chosen = getSavedAccounts().find((a) => a.id === targetId);
+      if (!chosen) return;
+      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(chosen));
+      if (chosen.photoURL && chosen.photoURL !== DEFAULT_LOGO) {
+        selectedPhotoDataUrl = chosen.photoURL;
+        localStorage.setItem(PHOTO_STORAGE_KEY, chosen.photoURL);
+      }
+      applyPhotoToUI(chosen.photoURL || "");
+      closeSheets();
+      lastGreetedKey = null;
+      enterDashboard(chosen);
+    });
+  });
+}
+window.renderSavedAccounts = renderSavedAccounts;
+
+menuAddAccountBtn.addEventListener("click", () => window.openAddAccountSheet());
+menuSwitchAccountBtn.addEventListener("click", () => window.openSwitchAccountSheet());
+
+// ADD ACCOUNT FORM HANDLERS
+const addTabLogin = document.getElementById("addTabLogin");
+const addTabCreate = document.getElementById("addTabCreate");
+const addEmailForm = document.getElementById("addEmailForm");
+const addEmailInput = document.getElementById("addEmail");
+const addPassInput = document.getElementById("addPass");
+const addEmailBtn = document.getElementById("addEmailBtn");
+const addCreateForm = document.getElementById("addCreateForm");
+const addRegName = document.getElementById("addRegName");
+const addRegPhone = document.getElementById("addRegPhone");
+const addRegEmail = document.getElementById("addRegEmail");
+const addSendCodeBtn = document.getElementById("addSendCodeBtn");
+const addCodeStep = document.getElementById("addCodeStep");
+const addCodeHint = document.getElementById("addCodeHint");
+const addCodeInput = document.getElementById("addCodeInput");
+const addVerifyEnterBtn = document.getElementById("addVerifyEnterBtn");
+const addGoogleBtn = document.getElementById("addGoogleBtn");
+const addVisitorBtn = document.getElementById("addVisitorBtn");
+const addMsgEl = document.getElementById("addMsg");
+
+let addCodeValue = "";
+let addPendingUser = null;
+
+function setAddMsg(text, isError = false) {
+  addMsgEl.innerText = text;
+  addMsgEl.style.color = isError ? "#FF5252" : "#FFD700";
+}
+
+function resetAddAccountForm() {
+  addEmailInput.value = "";
+  addPassInput.value = "";
+  addRegName.value = "";
+  addRegPhone.value = "";
+  addRegEmail.value = "";
+  addCodeInput.value = "";
+  addCodeValue = "";
+  addPendingUser = null;
+  addCodeStep.classList.add("hidden");
+  addCodeHint.innerText = "";
+  setAddMsg("");
+}
+window.resetAddAccountForm = resetAddAccountForm;
+
+addTabLogin.addEventListener("click", () => {
+  addTabLogin.classList.add("active");
+  addTabCreate.classList.remove("active");
+  addEmailForm.classList.remove("hidden");
+  addCreateForm.classList.add("hidden");
+  setAddMsg("");
+});
+
+addTabCreate.addEventListener("click", () => {
+  addTabCreate.classList.add("active");
+  addTabLogin.classList.remove("active");
+  addEmailForm.classList.add("hidden");
+  addCreateForm.classList.remove("hidden");
+  setAddMsg("");
+});
+
+function activateAddedSession(sessionObj) {
+  if (activeSession) upsertSavedAccount(activeSession);
+  upsertSavedAccount(sessionObj);
+  localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessionObj));
+  resetAddAccountForm();
+  closeSheets();
+  lastGreetedKey = null;
+  enterDashboard(sessionObj);
+  toast(`Added & switched to ${sessionObj.name} ✨`);
+}
+
+addEmailForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const em = addEmailInput.value.trim();
+  const pw = addPassInput.value;
+  if (!em || !pw) return setAddMsg("❌ Fill Email & Password", true);
+  addEmailBtn.disabled = true;
+  setAddMsg("Signing in to account...");
+  try {
+    const cred = await signInWithEmailAndPassword(auth, em, pw);
+    const u = cred.user;
+    const cleanEmail = (u.email || em).toLowerCase();
+    activateAddedSession({
+      id: `email_${cleanEmail.replace(/[^a-z0-9]/g, "_")}`,
+      name: u.displayName || cleanEmail.split("@")[0],
+      email: u.email || em,
+      phone: "",
+      photoURL: selectedPhotoDataUrl || DEFAULT_LOGO,
+      accessType: "member"
+    });
+  } catch (err) {
+    setAddMsg("❌ " + (err.message || "Could not sign in"), true);
+  } finally {
+    addEmailBtn.disabled = false;
+  }
+});
+
+addSendCodeBtn.addEventListener("click", () => {
+  const name = addRegName.value.trim();
+  const phone = addRegPhone.value.trim();
+  const email = addRegEmail.value.trim();
+  if (!name || !phone || !email) {
+    return setAddMsg("❌ Enter Name, Phone Number & Email", true);
+  }
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  addCodeValue = code;
+  addPendingUser = { name, phone, email };
+  addCodeStep.classList.remove("hidden");
+  addCodeHint.innerText = `🔐 6-digit code for ${email}: ${code} — enter below to add.`;
+  setAddMsg("📩 Enter the 6-digit code below!");
+  addCodeInput.focus();
+});
+
+addVerifyEnterBtn.addEventListener("click", async () => {
+  const entered = addCodeInput.value.trim();
+  if (!addCodeValue || !addPendingUser) return setAddMsg("❌ Tap 'Send 6-Digit Code' first", true);
+  if (entered !== addCodeValue) return setAddMsg("❌ Incorrect 6-digit code", true);
+
+  addVerifyEnterBtn.disabled = true;
+  const cleanEmail = addPendingUser.email.toLowerCase();
+  const sessionObj = {
+    id: `email_${cleanEmail.replace(/[^a-z0-9]/g, "_")}`,
+    name: addPendingUser.name,
+    phone: addPendingUser.phone,
+    email: addPendingUser.email,
+    photoURL: selectedPhotoDataUrl || DEFAULT_LOGO,
+    accessType: "member"
+  };
+
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, addPendingUser.email, `Delight#${addCodeValue}`);
+    if (cred.user) await updateProfile(cred.user, { displayName: addPendingUser.name });
+  } catch {}
+
+  addVerifyEnterBtn.disabled = false;
+  activateAddedSession(sessionObj);
+});
+
+addGoogleBtn.addEventListener("click", async () => {
+  addGoogleBtn.disabled = true;
+  setAddMsg("Opening Google sign-in...");
+  try {
+    const cred = await signInWithPopup(auth, googleProvider);
+    const u = cred.user;
+    const cleanEmail = (u.email || "").toLowerCase();
+    activateAddedSession({
+      id: cleanEmail ? `email_${cleanEmail.replace(/[^a-z0-9]/g, "_")}` : u.uid,
+      name: u.displayName || (cleanEmail ? cleanEmail.split("@")[0] : "Google User"),
+      email: u.email || "",
+      phone: "",
+      photoURL: u.photoURL || selectedPhotoDataUrl || DEFAULT_LOGO,
+      accessType: "member"
+    });
+  } catch (err) {
+    setAddMsg("❌ " + (err.message || "Google sign-in failed"), true);
+  } finally {
+    addGoogleBtn.disabled = false;
+  }
+});
+
+addVisitorBtn.addEventListener("click", () => {
+  const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
+  const vid = `visitor_${suffix.toLowerCase()}_${Date.now().toString(36).slice(-3)}`;
+  activateAddedSession({
+    id: vid,
+    name: `Visitor #${suffix}`,
+    email: "",
+    phone: "",
+    photoURL: selectedPhotoDataUrl || DEFAULT_LOGO,
+    accessType: "visitor"
+  });
+});
 
 // DELIGHT MEMBER FORUM (COMMUNITY CHAT, QUESTIONS & REPLIES — SEPARATE FROM AI)
 const forumMessagesEl = document.getElementById("forumMessages");
@@ -1300,7 +1679,10 @@ function applyTierUI(member) {
     ? `${member.phone} • ${tier.toUpperCase()}`
     : (member.email ? `${member.email} • ${tier.toUpperCase()}` : `DELIGHT ${tier.toUpperCase()} • STUDY SPACE`);
 
-  if (activeSession) activeSession.tier = tier.toUpperCase();
+  if (activeSession) {
+    activeSession.tier = tier.toUpperCase();
+    upsertSavedAccount(activeSession);
+  }
 
   if (member.photoURL && !selectedPhotoDataUrl) {
     selectedPhotoDataUrl = member.photoURL;
@@ -1401,24 +1783,30 @@ function startAdminDirectoryListener() {
 }
 
 async function enterDashboard(sessionData) {
-  activeSession = { ...sessionData };
+  activeSession = {
+    ...sessionData,
+    photoURL: sessionData.photoURL || selectedPhotoDataUrl || DEFAULT_LOGO
+  };
+  upsertSavedAccount(activeSession);
+  syncSwitchAccountVisibility();
+
   cleanupListeners();
   startForumListener();
   loginPage.style.display = "none";
   dashPage.style.display = "block";
   if (typeof placeBtn === "function") placeBtn();
-  applyPhotoToUI(selectedPhotoDataUrl);
+  applyPhotoToUI(activeSession.photoURL === DEFAULT_LOGO ? "" : activeSession.photoURL);
 
-  const docId = sessionData.id;
-  const adminFlag = isAdminEmail(sessionData.email);
+  const docId = activeSession.id;
+  const adminFlag = isAdminEmail(activeSession.email);
   const userRef = doc(db, "users", docId);
 
   const initialRecord = {
-    name: sessionData.name || (sessionData.email ? sessionData.email.split("@")[0] : "Visitor"),
-    email: sessionData.email || "",
-    phone: sessionData.phone || "",
-    photoURL: selectedPhotoDataUrl || "",
-    accessType: sessionData.accessType || "member",
+    name: activeSession.name || (activeSession.email ? activeSession.email.split("@")[0] : "Visitor"),
+    email: activeSession.email || "",
+    phone: activeSession.phone || "",
+    photoURL: activeSession.photoURL || "",
+    accessType: activeSession.accessType || "member",
     role: adminFlag ? "admin" : "user",
     lastSeen: serverTimestamp()
   };
@@ -1588,15 +1976,19 @@ onAuthStateChanged(auth, (user) => {
   const savedSession = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
   if (user) {
     const cleanEmail = (user.email || "").toLowerCase();
+    const uid = cleanEmail ? `email_${cleanEmail.replace(/[^a-z0-9]/g, "_")}` : user.uid;
+    const matchedSaved = getSavedAccounts().find((a) => a.id === uid);
     enterDashboard({
-      id: cleanEmail ? `email_${cleanEmail.replace(/[^a-z0-9]/g, "_")}` : user.uid,
-      name: user.displayName || (savedSession && savedSession.name) || (user.email ? user.email.split("@")[0] : "Student"),
+      id: uid,
+      name: user.displayName || (matchedSaved && matchedSaved.name) || (savedSession && savedSession.name) || (user.email ? user.email.split("@")[0] : "Student"),
       email: user.email || "",
-      phone: (savedSession && savedSession.phone) || "",
+      phone: (matchedSaved && matchedSaved.phone) || (savedSession && savedSession.phone) || "",
+      photoURL: (matchedSaved && matchedSaved.photoURL) || selectedPhotoDataUrl || DEFAULT_LOGO,
       accessType: "member"
     });
   } else if (savedSession) {
-    enterDashboard(savedSession);
+    const matchedSaved = getSavedAccounts().find((a) => a.id === savedSession.id);
+    enterDashboard({ ...savedSession, ...(matchedSaved || {}) });
   } else {
     goLogin();
   }
