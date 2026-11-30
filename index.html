@@ -7,7 +7,37 @@
 <link rel="icon" href="20261129_131632.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bottom:30px}
+body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bottom:30px;transition:background .25s,color .25s}
+body.theme-light{background:#F4F6FA;color:#111827}
+body.theme-light .topbar{background:#FFFFFF;border-bottom:1px solid rgba(180,125,0,.22)}
+body.theme-light .topText h2{color:#111827}
+body.theme-light .iconPill{background:#F8FAFC;color:#9A6700;border-color:rgba(180,125,0,.3)}
+body.theme-light .hero{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);color:#111827;border-color:rgba(217,119,6,.35)}
+body.theme-light .hero p{color:#374151}
+body.theme-light .heroBtn2{background:#FFFFFF;color:#92400E;border-color:rgba(217,119,6,.45)}
+body.theme-light .secTitle b{color:#111827}
+body.theme-light .continueCard,
+body.theme-light .subj,
+body.theme-light .daily,
+body.theme-light .acctSheet,
+body.theme-light .notifSheet,
+body.theme-light .forumSheet,
+body.theme-light .aiChat{background:#FFFFFF;color:#111827;border-color:#E5E7EB}
+body.theme-light .continueCard b,
+body.theme-light .subj b,
+body.theme-light .aiChatHead b{color:#111827}
+body.theme-light .continueCard small,
+body.theme-light .subj small,
+body.theme-light .daily small{color:#4B5563}
+body.theme-light .input,
+body.theme-light .acctCard,
+body.theme-light .notifItem,
+body.theme-light .forumPost,
+body.theme-light .aiMsg{background:#F3F4F6;color:#111827;border-color:#D1D5DB}
+body.theme-light .input input,
+body.theme-light .acctCardInfo b,
+body.theme-light .forumBody{color:#111827}
+
 .gold{background:linear-gradient(90deg,#FFD700,#FFB300,#FF8F00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .hidden{display:none !important}
 
@@ -79,7 +109,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
 .topbar{display:flex;align-items:center;gap:11px;padding:14px 16px 10px;background:#14171D;border-bottom:1px solid rgba(255,193,7,.18)}
 .topAvatar{width:46px;height:46px;border-radius:50%;border:2px solid #FFC107;background:#1A1D24;overflow:hidden;flex-shrink:0;box-shadow:0 0 14px rgba(255,193,7,.25);cursor:pointer}
 .topAvatar img{width:100%;height:100%;object-fit:cover;display:block}
-.topText{flex:1;min-width:0}
+.topText{flex:1;min-width:0;cursor:pointer}
 .topText h2{font-size:15.5px;line-height:1.2;color:#fff;font-weight:800;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topText small{font-size:12px;line-height:1.3;color:#FFC107;font-weight:700;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topActions{display:flex;align-items:center;gap:8px;flex-shrink:0}
@@ -202,9 +232,22 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
 .prayBtn{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;border:none;border-radius:20px;padding:6px 13px;font-size:12px;font-weight:900;cursor:pointer}
 .prayBtn.done{background:#252934;color:#FFD700;border:1px solid rgba(255,215,0,.45)}
 
-/* ACCOUNT SHEETS (ADD ACCOUNT & SWITCH ACCOUNT) */
-.acctSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:155;background:#1A1D24;border:1px solid rgba(255,193,7,.35);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.75);padding:16px 16px 24px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:84vh;overflow-y:auto}
+/* ACCOUNT, PROFILE & SETTINGS SHEETS */
+.acctSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:155;background:#1A1D24;border:1px solid rgba(255,193,7,.35);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.75);padding:16px 16px 24px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:86vh;overflow-y:auto}
 .acctSheet.open{transform:translateY(0)}
+.profileHeroCard{background:#0F1115;border:1px solid #2A2E38;border-radius:16px;padding:14px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.profileLeftInfo{flex:1;min-width:0;cursor:pointer}
+.profileLeftInfo b{font-size:15px;color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profileLeftInfo small{font-size:11.5px;color:#94A3B8;display:block;margin-top:3px;word-break:break-all}
+.profileLeftInfo span{font-size:10px;color:#FFC107;display:inline-block;margin-top:5px;font-weight:800}
+.profileRightAvatar{width:62px;height:62px;border-radius:50%;border:2px solid #FFC107;overflow:hidden;flex-shrink:0;cursor:pointer;background:#1A1D24}
+.profileRightAvatar img{width:100%;height:100%;object-fit:cover;display:block}
+.editProfileBox{background:#0F1115;border:1px solid rgba(255,215,0,.35);border-radius:14px;padding:12px;margin-top:10px}
+.editProfileBox label{font-size:10.5px;font-weight:900;color:#FFD700;letter-spacing:.8px;display:block;margin-bottom:4px}
+.editProfileBox input,.editProfileBox textarea,.editProfileBox select{width:100%;background:#1A1D24;border:1px solid #2A2E38;border-radius:10px;color:#fff;padding:9px 11px;font-size:12.5px;margin-bottom:8px;outline:none}
+.editProfileBox input[readonly]{opacity:.7;color:#94A3B8}
+.faintVersion{text-align:center;font-size:10.5px;color:rgba(148,163,184,.55);margin-top:16px;line-height:1.4}
+
 .acctCard{background:#0F1115;border:1px solid #2A2E38;border-radius:14px;padding:11px 12px;margin-top:9px;display:flex;align-items:center;gap:10px;cursor:pointer}
 .acctCard.activeAcct{border-color:#FFD700;background:rgba(255,215,0,.08)}
 .acctCard img{width:40px;height:40px;border-radius:50%;border:1.5px solid #FFC107;object-fit:cover;background:#1A1D24;flex-shrink:0}
@@ -343,10 +386,10 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
 
   <!-- TOP HEADER (USER PHOTO + 2 LINES + MEMBER FORUM CHAT + NOTIFICATION BELL) -->
   <header class="topbar">
-    <div class="topAvatar" id="headerAvatarBtn" onclick="promptPhotoSource()" title="Change Profile Photo (Camera / Gallery)">
+    <div class="topAvatar" id="headerAvatarBtn" onclick="openProfileHub('photo')" title="Profile & App Options">
       <img id="headerAvatarImg" src="20261129_131632.png" alt="Profile">
     </div>
-    <div class="topText">
+    <div class="topText" id="headerIdentityBtn" onclick="openProfileHub('name')" title="Profile & App Options">
       <h2 id="helloName">DELIGHT STUDENT</h2>
       <small id="topTierLabel">STAR CLASSIC • STUDY SPACE</small>
     </div>
@@ -371,15 +414,15 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
     </section>
 
     <section class="hero">
-      <small>✨ TODAY'S FOCUS</small>
-      <h1>Learn Pharmacy<br>Without Fear.</h1>
-      <p>Short notes, clear breakdowns, and smart AI that explains like a calm tutor. No noise—just focused study.</p>
+      <small id="heroFocusTag">✨ TODAY'S FOCUS</small>
+      <h1 id="heroTitle">Learn Pharmacy<br>Without Fear.</h1>
+      <p id="heroDesc">Short notes, clear breakdowns, and smart AI that explains like a calm tutor. No noise—just focused study.</p>
       <button type="button" class="heroBtn" onclick="openAIChat('teacher')">Ask Delight's AI</button>
       <button type="button" class="heroBtn2" onclick="toast('▶️ Playing: Amikacin in 5 mins')">▶ Watch Video</button>
     </section>
 
     <section class="sec">
-      <div class="secTitle"><b>Continue Learning</b><span onclick="toast('All active lessons')">See all</span></div>
+      <div class="secTitle"><b id="continueTitle">Continue Learning</b><span onclick="toast('All active lessons')">See all</span></div>
       <div class="continueCard" onclick="toast('Opening: Amikacin Dose Calculation 💊')">
         <div class="thumb">💊</div>
         <div style="flex:1">
@@ -392,7 +435,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
     </section>
 
     <section class="sec" style="margin-top:12px">
-      <div class="secTitle"><b>Your Subjects</b><span onclick="toast('All subjects unlocked by tier')">View all</span></div>
+      <div class="secTitle"><b id="subjectsTitle">Your Subjects</b><span onclick="toast('All subjects unlocked by tier')">View all</span></div>
       <div class="grid">
         <div class="subj" onclick="openAIChat('teacher', 'Explain Pharmacology drug calculations and key nursing checks simply.')">
           <span>💊</span><b>Pharmacy</b><small>Drugs &amp; doses made easy</small><span class="count">12 LESSONS</span>
@@ -412,7 +455,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
     <section class="daily">
       <span>🌟</span>
       <div style="flex:1">
-        <b>Delight of the Day</b>
+        <b id="dailyHeadingLabel">Delight of the Day</b>
         <small id="dailyQuoteText">"You don't have to know everything at once to make real progress. One clear concept at a time is enough."</small>
         <div class="dailyAdminBox hidden" id="dailyAdminBox">
           <textarea id="dailyInput" placeholder="Write today's Delight of the Day message (Admin only)..."></textarea>
@@ -420,6 +463,136 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- PROFILE & APP HUB SHEET (IMAGE RIGHT, NAME & EMAIL LEFT, 3 OPTIONS + FAINT VERSION) -->
+  <div class="acctSheet" id="profileHubSheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2A2E38">
+      <b style="font-size:15px;color:#FFD700">👤 Profile &amp; App Hub</b>
+      <button type="button" onclick="closeSheets()" style="background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+
+    <div class="profileHeroCard">
+      <div class="profileLeftInfo" id="hubNameEmailBox" onclick="openHubNameEditor()">
+        <b id="hubDisplayName">DELIGHT STUDENT</b>
+        <small id="hubDisplayEmail">No email linked (Visitor)</small>
+        <span>✏️ Tap name to edit (Email locked)</span>
+      </div>
+      <div class="profileRightAvatar" id="hubRightAvatar" onclick="openHubPhotoOptions()" title="Change Photo">
+        <img id="hubAvatarImg" src="20261129_131632.png" alt="Avatar">
+      </div>
+    </div>
+
+    <!-- PHOTO SOURCE CHOOSER (CAMERA OR GALLERY) -->
+    <div class="editProfileBox hidden" id="hubPhotoBox">
+      <label>CHANGE PROFILE PHOTO</label>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button type="button" class="btn btnGold" id="hubCamBtn" style="padding:10px">📷 Camera</button>
+        <button type="button" class="btn btnDark" id="hubGalBtn" style="padding:10px;margin-bottom:0">🖼️ Gallery</button>
+      </div>
+    </div>
+
+    <!-- NAME EDITOR (EMAIL READ-ONLY) -->
+    <div class="editProfileBox hidden" id="hubNameBox">
+      <label>NAME (EDITABLE)</label>
+      <input id="hubNameInput" type="text" placeholder="Enter your name">
+      <label>EMAIL (CANNOT BE CHANGED)</label>
+      <input id="hubEmailLockedInput" type="text" readonly>
+      <button type="button" class="btn btnGold" id="saveHubNameBtn" style="padding:10px">OK</button>
+    </div>
+
+    <!-- 3 OPTIONS -->
+    <div style="margin-top:12px">
+      <div class="opt" onclick="openAppSettingsSheet()">
+        <div class="ic">⚙️</div>
+        <div><b>Application settings</b><small>Language &amp; theme (Dark, Light, System)</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt" onclick="openAdminPrivateChat()">
+        <div class="ic">🛡️</div>
+        <div><b>Chat with admin</b><small>Private 1-on-1 conversation with admin only</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt" onclick="openProposeUpdateSheet()">
+        <div class="ic">🚀</div>
+        <div><b>Propose an update</b><small>Suggest an improvement or edit version credit</small></div>
+        <span class="arrow">›</span>
+      </div>
+    </div>
+
+    <div class="faintVersion" id="faintVersionText">
+      version 1.0 (30/11/2026, proposed by Takem Promise)
+    </div>
+  </div>
+
+  <!-- APPLICATION SETTINGS SHEET (LANGUAGE + THEME: DARK / LIGHT / SYSTEM) -->
+  <div class="acctSheet" id="appSettingsSheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2A2E38">
+      <b style="font-size:15px;color:#FFD700">⚙️ Application settings</b>
+      <button type="button" onclick="openProfileHub()" style="background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+
+    <div class="editProfileBox">
+      <label for="langSelect">LANGUAGE</label>
+      <select id="langSelect">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+      </select>
+
+      <label for="themeSelect">APPEARANCE THEME</label>
+      <select id="themeSelect">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="system">System (Device)</option>
+      </select>
+
+      <button type="button" class="btn btnGold" id="saveSettingsBtn">OK</button>
+    </div>
+  </div>
+
+  <!-- PRIVATE 1-ON-1 CHAT WITH ADMIN ONLY -->
+  <div class="forumSheet" id="adminDmSheet">
+    <div class="aiChatHead">
+      <img src="20261129_131632.png" alt="Admin">
+      <div>
+        <b>🛡️ Chat with Admin</b>
+        <small>Private conversation with admin only</small>
+      </div>
+      <button type="button" onclick="openProfileHub()" style="margin-left:auto;background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+    <div class="forumMessages" id="adminDmMessages"></div>
+    <div class="aiInputRow">
+      <input id="adminDmInput" placeholder="Write a private message to admin..." onkeydown="if(event.key==='Enter') sendAdminDm()">
+      <button type="button" onclick="sendAdminDm()">➤</button>
+    </div>
+  </div>
+
+  <!-- PROPOSE AN UPDATE + VERSION / PROPOSED BY EDITOR -->
+  <div class="acctSheet" id="proposeUpdateSheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2A2E38">
+      <b style="font-size:15px;color:#FFD700">🚀 Propose an Update</b>
+      <button type="button" onclick="openProfileHub()" style="background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+
+    <div class="editProfileBox">
+      <label for="proposalTitleInput">UPDATE IDEA / HEADING</label>
+      <input id="proposalTitleInput" type="text" placeholder="e.g. Offline flashcard mode">
+      <label for="proposalByInput">PROPOSED BY</label>
+      <input id="proposalByInput" type="text" placeholder="Your name">
+      <label for="proposalDescInput">DETAILS</label>
+      <textarea id="proposalDescInput" placeholder="Describe what you would like added or improved..."></textarea>
+      <button type="button" class="btn btnGold" id="submitProposalBtn">SUBMIT PROPOSAL</button>
+    </div>
+
+    <div class="editProfileBox hidden" id="adminVersionEditor">
+      <label>ADMIN • VERSION &amp; PROPOSED BY CREDIT</label>
+      <input id="adminVersionNumInput" type="text" placeholder="e.g. version 1.0">
+      <input id="adminVersionDateInput" type="text" placeholder="e.g. 30/11/2026">
+      <input id="adminProposedByInput" type="text" placeholder="Proposed by name">
+      <button type="button" class="btn btnDark" id="saveVersionMetaBtn" style="margin-bottom:0">OK • SAVE VERSION CREDIT</button>
+    </div>
+
+    <div id="proposalsList" style="margin-top:8px"></div>
   </div>
 
   <!-- OVERLAY & LONG-PRESS STUDY MENU -->
@@ -643,6 +816,10 @@ const forumSheetEl = document.getElementById('forumSheet');
 const notifSheetEl = document.getElementById('notifSheet');
 const addAccountSheetEl = document.getElementById('addAccountSheet');
 const switchAccountSheetEl = document.getElementById('switchAccountSheet');
+const profileHubSheetEl = document.getElementById('profileHubSheet');
+const appSettingsSheetEl = document.getElementById('appSettingsSheet');
+const adminDmSheetEl = document.getElementById('adminDmSheet');
+const proposeUpdateSheetEl = document.getElementById('proposeUpdateSheet');
 const aiInputEl = document.getElementById('aiInput');
 const forumInputEl = document.getElementById('forumInput');
 const aiTitleEl = document.getElementById('aiTitle');
@@ -746,6 +923,10 @@ function closeSheets() {
   notifSheetEl.classList.remove('open');
   addAccountSheetEl.classList.remove('open');
   switchAccountSheetEl.classList.remove('open');
+  profileHubSheetEl.classList.remove('open');
+  appSettingsSheetEl.classList.remove('open');
+  adminDmSheetEl.classList.remove('open');
+  proposeUpdateSheetEl.classList.remove('open');
   idleTimer = setTimeout(goDim, 4000);
 }
 window.closeMenu = closeSheets;
@@ -781,6 +962,39 @@ function openMenu() {
   overlayEl.classList.add('open');
 }
 window.openMenu = openMenu;
+
+window.openProfileHub = function (focusMode = '') {
+  closeSheets();
+  menuOpen = true;
+  if (typeof window.syncProfileHubData === 'function') window.syncProfileHubData(focusMode);
+  profileHubSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+};
+
+window.openAppSettingsSheet = function () {
+  closeSheets();
+  menuOpen = true;
+  if (typeof window.syncSettingsControls === 'function') window.syncSettingsControls();
+  appSettingsSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+};
+
+window.openAdminPrivateChat = function () {
+  closeSheets();
+  menuOpen = true;
+  if (typeof window.startAdminDmListener === 'function') window.startAdminDmListener();
+  if (typeof window.renderAdminDm === 'function') window.renderAdminDm();
+  adminDmSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+};
+
+window.openProposeUpdateSheet = function () {
+  closeSheets();
+  menuOpen = true;
+  if (typeof window.syncProposeUpdateSheet === 'function') window.syncProposeUpdateSheet();
+  proposeUpdateSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+};
 
 window.openAddAccountSheet = function () {
   closeSheets();
@@ -947,6 +1161,7 @@ const firebaseConfig = {
 
 const RECAPTCHA_ENTERPRISE_SITE_KEY = "6Lc8DzkuAAAAAPxI-IFUlNEtgdKV4r9eAiQwW86C";
 const ADMIN_EMAIL = "takemmpromise810@gmail.com";
+const DEFAULT_ADMIN_PROPOSER = "Takem Promise";
 const DEFAULT_LOGO = "20261129_131632.png";
 const SESSION_STORAGE_KEY = "delight_session_v2";
 const SAVED_ACCOUNTS_KEY = "delight_saved_accounts_v1";
@@ -956,6 +1171,10 @@ const FORUM_LOCAL_KEY = "delight_forum_posts_v1";
 const NOTIFS_LOCAL_KEY = "delight_notifs_v1";
 const REACTED_NOTIFS_KEY = "delight_reacted_notifs_v1";
 const DAILY_DELIGHT_KEY = "delight_daily_quote_v1";
+const APP_PREFS_KEY = "delight_app_prefs_v1";
+const VERSION_META_KEY = "delight_version_meta_v1";
+const PROPOSALS_LOCAL_KEY = "delight_proposals_v1";
+const ADMIN_DM_LOCAL_PREFIX = "delight_admin_dm_";
 
 const app = initializeApp(firebaseConfig);
 
@@ -988,6 +1207,7 @@ const photoPickerStatus = document.getElementById("photoPickerStatus");
 const headerAvatarImg = document.getElementById("headerAvatarImg");
 const menuAvatarImg = document.getElementById("menuAvatarImg");
 const forumMyAvatar = document.getElementById("forumMyAvatar");
+const hubAvatarImg = document.getElementById("hubAvatarImg");
 
 let selectedPhotoDataUrl = localStorage.getItem(PHOTO_STORAGE_KEY) || "";
 let activeSession = null;
@@ -999,6 +1219,7 @@ function applyPhotoToUI(photoUrl) {
   headerAvatarImg.src = src;
   menuAvatarImg.src = src;
   forumMyAvatar.src = src;
+  hubAvatarImg.src = src;
   if (photoUrl) {
     photoPickerStatus.innerText = "Photo Selected ✓";
   } else {
@@ -1019,11 +1240,6 @@ function triggerPhotoPick(source = "gallery") {
     galleryInput.click();
   }
 }
-
-window.promptPhotoSource = function () {
-  const useCam = confirm("Choose your photo:\nOK = Camera\nCancel = Gallery");
-  triggerPhotoPick(useCam ? "camera" : "gallery");
-};
 
 pickCameraBtn.addEventListener("click", () => triggerPhotoPick("camera"));
 pickGalleryBtn.addEventListener("click", () => triggerPhotoPick("gallery"));
@@ -1084,6 +1300,382 @@ async function handleChosenPhoto(file) {
 
 cameraInput.addEventListener("change", (e) => handleChosenPhoto(e.target.files[0]));
 galleryInput.addEventListener("change", (e) => handleChosenPhoto(e.target.files[0]));
+
+// PROFILE HUB (IMAGE RIGHT, NAME & EMAIL LEFT, PHOTO/NAME EDIT, SETTINGS, ADMIN DM, PROPOSE UPDATE)
+const hubDisplayNameEl = document.getElementById("hubDisplayName");
+const hubDisplayEmailEl = document.getElementById("hubDisplayEmail");
+const hubPhotoBox = document.getElementById("hubPhotoBox");
+const hubNameBox = document.getElementById("hubNameBox");
+const hubNameInput = document.getElementById("hubNameInput");
+const hubEmailLockedInput = document.getElementById("hubEmailLockedInput");
+const saveHubNameBtn = document.getElementById("saveHubNameBtn");
+const hubCamBtn = document.getElementById("hubCamBtn");
+const hubGalBtn = document.getElementById("hubGalBtn");
+
+function syncProfileHubData(focusMode = "") {
+  const currentName = activeSession
+    ? (activeSession.name || (activeSession.email ? activeSession.email.split("@")[0] : "Visitor"))
+    : "DELIGHT STUDENT";
+  const currentEmail = activeSession && activeSession.email
+    ? activeSession.email
+    : "No email linked";
+
+  hubDisplayNameEl.innerText = currentName;
+  hubDisplayEmailEl.innerText = currentEmail;
+  hubNameInput.value = currentName;
+  hubEmailLockedInput.value = currentEmail;
+  applyPhotoToUI(selectedPhotoDataUrl || (activeSession && activeSession.photoURL) || "");
+
+  hubPhotoBox.classList.toggle("hidden", focusMode !== "photo");
+  hubNameBox.classList.toggle("hidden", focusMode !== "name");
+}
+window.syncProfileHubData = syncProfileHubData;
+
+window.openHubPhotoOptions = function () {
+  hubNameBox.classList.add("hidden");
+  hubPhotoBox.classList.toggle("hidden");
+};
+
+window.openHubNameEditor = function () {
+  hubPhotoBox.classList.add("hidden");
+  hubNameBox.classList.toggle("hidden");
+  if (!hubNameBox.classList.contains("hidden")) {
+    hubNameInput.focus();
+  }
+};
+
+hubCamBtn.addEventListener("click", () => {
+  hubPhotoBox.classList.add("hidden");
+  triggerPhotoPick("camera");
+});
+
+hubGalBtn.addEventListener("click", () => {
+  hubPhotoBox.classList.add("hidden");
+  triggerPhotoPick("gallery");
+});
+
+saveHubNameBtn.addEventListener("click", async () => {
+  const nextName = hubNameInput.value.trim();
+  if (!nextName) return toast("Enter a name first");
+  if (!activeSession) return;
+
+  activeSession.name = nextName;
+  localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(activeSession));
+  upsertSavedAccount(activeSession);
+  applyTierUI({ ...activeSession, tier: activeSession.tier || "classic" });
+  syncProfileHubData("");
+  hubNameBox.classList.add("hidden");
+  toast("Name updated ✓");
+
+  try {
+    await setDoc(
+      doc(db, "users", activeSession.id),
+      { name: nextName, updatedAt: serverTimestamp() },
+      { merge: true }
+    );
+  } catch {}
+});
+
+// APPLICATION SETTINGS (LANGUAGE & DARK / LIGHT / SYSTEM THEME)
+const langSelect = document.getElementById("langSelect");
+const themeSelect = document.getElementById("themeSelect");
+const saveSettingsBtn = document.getElementById("saveSettingsBtn");
+
+function getAppPrefs() {
+  try {
+    return JSON.parse(localStorage.getItem(APP_PREFS_KEY) || '{"lang":"en","theme":"dark"}');
+  } catch {
+    return { lang: "en", theme: "dark" };
+  }
+}
+
+function applyLanguageStrings(lang) {
+  const isFr = lang === "fr";
+  document.getElementById("heroFocusTag").innerText = isFr ? "✨ OBJECTIF DU JOUR" : "✨ TODAY'S FOCUS";
+  document.getElementById("heroTitle").innerHTML = isFr
+    ? "Apprenez la Pharmacie<br>Sans Peur."
+    : "Learn Pharmacy<br>Without Fear.";
+  document.getElementById("heroDesc").innerText = isFr
+    ? "Notes courtes, explications claires et IA calme pour étudier sans distraction."
+    : "Short notes, clear breakdowns, and smart AI that explains like a calm tutor. No noise—just focused study.";
+  document.getElementById("continueTitle").innerText = isFr ? "Continuer l'apprentissage" : "Continue Learning";
+  document.getElementById("subjectsTitle").innerText = isFr ? "Vos Matières" : "Your Subjects";
+  document.getElementById("dailyHeadingLabel").innerText = isFr ? "Délice du Jour" : "Delight of the Day";
+}
+
+function applyAppPrefs() {
+  const prefs = getAppPrefs();
+  let effectiveTheme = prefs.theme || "dark";
+  if (effectiveTheme === "system") {
+    effectiveTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+      ? "light"
+      : "dark";
+  }
+  document.body.classList.toggle("theme-light", effectiveTheme === "light");
+  applyLanguageStrings(prefs.lang || "en");
+}
+
+function syncSettingsControls() {
+  const prefs = getAppPrefs();
+  langSelect.value = prefs.lang || "en";
+  themeSelect.value = prefs.theme || "dark";
+}
+window.syncSettingsControls = syncSettingsControls;
+
+saveSettingsBtn.addEventListener("click", () => {
+  const nextPrefs = {
+    lang: langSelect.value || "en",
+    theme: themeSelect.value || "dark"
+  };
+  localStorage.setItem(APP_PREFS_KEY, JSON.stringify(nextPrefs));
+  applyAppPrefs();
+  toast("Settings saved ✓");
+  window.openProfileHub();
+});
+
+if (window.matchMedia) {
+  window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+    if (getAppPrefs().theme === "system") applyAppPrefs();
+  });
+}
+applyAppPrefs();
+
+// PRIVATE 1-ON-1 CHAT WITH ADMIN ONLY
+const adminDmMessagesEl = document.getElementById("adminDmMessages");
+const adminDmInputEl = document.getElementById("adminDmInput");
+let unsubAdminDm = null;
+let adminDmList = [];
+
+function getDmThreadId() {
+  if (!activeSession) return "admin_dm_guest";
+  return `admin_dm_${activeSession.id}`;
+}
+
+function renderAdminDm() {
+  const myId = activeSession ? activeSession.id : "guest";
+  if (!adminDmList.length) {
+    adminDmMessagesEl.innerHTML = `<p style="font-size:12px;color:#94A3B8;padding:10px 0">Private thread with Admin only. Send your first message below.</p>`;
+    return;
+  }
+  const ordered = [...adminDmList].sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+  adminDmMessagesEl.innerHTML = ordered
+    .map((m) => {
+      const isMine = m.senderId === myId;
+      return `
+        <div class="forumPost ${isMine ? "mine" : ""}">
+          <div class="forumPostHead">
+            <span class="forumAuthor">${escapeHtml(m.senderName || "Member")}</span>
+            <span class="forumTierTag">${isMine ? "YOU" : "ADMIN"}</span>
+          </div>
+          <div class="forumBody">${escapeHtml(m.text || "").replace(/\n/g, "<br>")}</div>
+          <div class="forumTime">${formatSentDate(new Date(m.createdAtMs || Date.now()))}</div>
+        </div>
+      `;
+    })
+    .join("");
+  adminDmMessagesEl.scrollTop = adminDmMessagesEl.scrollHeight;
+}
+window.renderAdminDm = renderAdminDm;
+
+function startAdminDmListener() {
+  if (unsubAdminDm) { unsubAdminDm(); unsubAdminDm = null; }
+  const threadId = getDmThreadId();
+  try {
+    adminDmList = JSON.parse(localStorage.getItem(ADMIN_DM_LOCAL_PREFIX + threadId) || "[]");
+  } catch {
+    adminDmList = [];
+  }
+  renderAdminDm();
+
+  try {
+    unsubAdminDm = onSnapshot(
+      collection(db, "admin_chats", threadId, "messages"),
+      (snap) => {
+        const remote = [];
+        snap.forEach((d) => {
+          const data = d.data();
+          const ms = data.createdAt && data.createdAt.seconds
+            ? data.createdAt.seconds * 1000
+            : (data.createdAtMs || Date.now());
+          remote.push({ id: d.id, ...data, createdAtMs: ms });
+        });
+        if (remote.length > 0) {
+          adminDmList = remote;
+          localStorage.setItem(ADMIN_DM_LOCAL_PREFIX + threadId, JSON.stringify(adminDmList));
+        }
+        renderAdminDm();
+      },
+      () => renderAdminDm()
+    );
+  } catch {
+    renderAdminDm();
+  }
+}
+window.startAdminDmListener = startAdminDmListener;
+
+window.sendAdminDm = async function () {
+  const text = adminDmInputEl.value.trim();
+  if (!text || !activeSession) return;
+  const threadId = getDmThreadId();
+  const nowMs = Date.now();
+  const item = {
+    senderId: activeSession.id,
+    senderName: activeSession.name || activeSession.email || "Member",
+    text,
+    createdAtMs: nowMs
+  };
+  adminDmInputEl.value = "";
+  adminDmList.push(item);
+  localStorage.setItem(ADMIN_DM_LOCAL_PREFIX + threadId, JSON.stringify(adminDmList));
+  renderAdminDm();
+
+  try {
+    await addDoc(collection(db, "admin_chats", threadId, "messages"), {
+      ...item,
+      createdAt: serverTimestamp()
+    });
+  } catch {}
+};
+
+// PROPOSE AN UPDATE + VERSION / PROPOSED BY CREDIT (EDITABLE BY ADMIN)
+const faintVersionTextEl = document.getElementById("faintVersionText");
+const proposalTitleInput = document.getElementById("proposalTitleInput");
+const proposalByInput = document.getElementById("proposalByInput");
+const proposalDescInput = document.getElementById("proposalDescInput");
+const submitProposalBtn = document.getElementById("submitProposalBtn");
+const proposalsListEl = document.getElementById("proposalsList");
+const adminVersionEditorEl = document.getElementById("adminVersionEditor");
+const adminVersionNumInput = document.getElementById("adminVersionNumInput");
+const adminVersionDateInput = document.getElementById("adminVersionDateInput");
+const adminProposedByInput = document.getElementById("adminProposedByInput");
+const saveVersionMetaBtn = document.getElementById("saveVersionMetaBtn");
+
+const defaultVersionMeta = {
+  version: "version 1.0",
+  date: "30/11/2026",
+  proposedBy: DEFAULT_ADMIN_PROPOSER
+};
+
+let versionMeta = JSON.parse(localStorage.getItem(VERSION_META_KEY) || "null") || defaultVersionMeta;
+let proposalsList = JSON.parse(localStorage.getItem(PROPOSALS_LOCAL_KEY) || "[]");
+let unsubVersionMeta = null;
+let unsubProposals = null;
+
+function renderVersionCredit() {
+  const v = versionMeta.version || "version 1.0";
+  const d = versionMeta.date || "30/11/2026";
+  const p = versionMeta.proposedBy || DEFAULT_ADMIN_PROPOSER;
+  faintVersionTextEl.innerText = `${v} (${d}, proposed by ${p})`;
+}
+renderVersionCredit();
+
+function startVersionMetaListener() {
+  if (unsubVersionMeta) return;
+  try {
+    unsubVersionMeta = onSnapshot(doc(db, "app_meta", "version"), (snap) => {
+      if (snap.exists()) {
+        versionMeta = { ...defaultVersionMeta, ...snap.data() };
+        localStorage.setItem(VERSION_META_KEY, JSON.stringify(versionMeta));
+        renderVersionCredit();
+      }
+    });
+  } catch {}
+}
+
+function startProposalsListener() {
+  if (unsubProposals) return;
+  try {
+    unsubProposals = onSnapshot(collection(db, "update_proposals"), (snap) => {
+      const list = [];
+      snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+      if (list.length > 0) {
+        proposalsList = list;
+        localStorage.setItem(PROPOSALS_LOCAL_KEY, JSON.stringify(proposalsList));
+      }
+      renderProposals();
+    });
+  } catch {}
+}
+
+function renderProposals() {
+  const sorted = [...proposalsList].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+  if (!sorted.length) {
+    proposalsListEl.innerHTML = "";
+    return;
+  }
+  proposalsListEl.innerHTML = sorted
+    .map(
+      (pr) => `
+      <div class="notifItem">
+        <b>🚀 ${escapeHtml(pr.title || "Update Idea")}</b>
+        <small>${escapeHtml(pr.description || "")}</small>
+        <div class="forumTime">Proposed by ${escapeHtml(pr.proposedBy || DEFAULT_ADMIN_PROPOSER)} • ${formatSentDate(new Date(pr.createdAtMs || Date.now()))}</div>
+      </div>
+    `
+    )
+    .join("");
+}
+
+function syncProposeUpdateSheet() {
+  const adminFlag = activeSession && isAdminEmail(activeSession.email);
+  proposalByInput.value = activeSession && activeSession.name
+    ? activeSession.name
+    : DEFAULT_ADMIN_PROPOSER;
+  adminVersionEditorEl.classList.toggle("hidden", !adminFlag);
+  adminVersionNumInput.value = versionMeta.version || "version 1.0";
+  adminVersionDateInput.value = versionMeta.date || "30/11/2026";
+  adminProposedByInput.value = versionMeta.proposedBy || DEFAULT_ADMIN_PROPOSER;
+  renderProposals();
+}
+window.syncProposeUpdateSheet = syncProposeUpdateSheet;
+
+submitProposalBtn.addEventListener("click", async () => {
+  const title = proposalTitleInput.value.trim();
+  const description = proposalDescInput.value.trim();
+  const proposedBy = proposalByInput.value.trim() || DEFAULT_ADMIN_PROPOSER;
+  if (!title || !description) return toast("Fill update idea and details");
+
+  submitProposalBtn.disabled = true;
+  const nowMs = Date.now();
+  const entry = {
+    title,
+    description,
+    proposedBy,
+    createdAtMs: nowMs
+  };
+  proposalTitleInput.value = "";
+  proposalDescInput.value = "";
+  proposalsList.push(entry);
+  localStorage.setItem(PROPOSALS_LOCAL_KEY, JSON.stringify(proposalsList));
+  renderProposals();
+
+  try {
+    await addDoc(collection(db, "update_proposals"), {
+      ...entry,
+      createdAt: serverTimestamp()
+    });
+  } catch {}
+  submitProposalBtn.disabled = false;
+  toast("Update proposal submitted 🚀");
+});
+
+saveVersionMetaBtn.addEventListener("click", async () => {
+  if (!activeSession || !isAdminEmail(activeSession.email)) return;
+  versionMeta = {
+    version: adminVersionNumInput.value.trim() || "version 1.0",
+    date: adminVersionDateInput.value.trim() || "30/11/2026",
+    proposedBy: adminProposedByInput.value.trim() || DEFAULT_ADMIN_PROPOSER
+  };
+  localStorage.setItem(VERSION_META_KEY, JSON.stringify(versionMeta));
+  renderVersionCredit();
+  try {
+    await setDoc(doc(db, "app_meta", "version"), {
+      ...versionMeta,
+      updatedAt: serverTimestamp()
+    });
+  } catch {}
+  toast("Version credit updated ✓");
+});
 
 // MULTI-ACCOUNT STORAGE ("Add Account", "Switch Account" & Smart Logout)
 function getSavedAccounts() {
@@ -2097,11 +2689,14 @@ async function enterDashboard(sessionData) {
   upsertSavedAccount(activeSession);
   syncSwitchAccountVisibility();
   syncLogoutSubtext();
+  applyAppPrefs();
 
   cleanupListeners();
   startForumListener();
   startNotificationsListener();
   startDailyDelightListener();
+  startVersionMetaListener();
+  startProposalsListener();
 
   loginPage.style.display = "none";
   dashPage.style.display = "block";
