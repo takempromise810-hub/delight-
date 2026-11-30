@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>DELIGHT • Study Companion</title>
-<link rel="icon" href="20261129_131632.png">
+<link id="appFavicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231A1D24'/%3E%3Cpath d='M16 20c0-4.4 3.6-8 8-8h16c4.4 0 8 3.6 8 8v12c0 4.4-3.6 8-8 8H28l-8 8v-8h-4c-4.4 0-8-3.6-8-8V20z' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bottom:30px;transition:background .25s,color .25s}
@@ -51,7 +51,7 @@ body.theme-light .forumBody{color:#111827}
 #loginPage{padding:24px 20px;max-width:420px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
 .logo{text-align:center}
 .logoCircle{width:92px;height:92px;border-radius:50%;margin:0 auto;padding:4px;background:linear-gradient(135deg,#FFD700,#FF8F00);box-shadow:0 0 32px rgba(255,193,7,.5);animation:floatLogo 3s ease-in-out infinite;display:flex;align-items:center;justify-content:center;position:relative}
-.logoCircle img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#000}
+.logoCircle img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#1A1D24}
 @keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 
 /* FASCINATING ANIMATED BRAND TITLE */
@@ -125,7 +125,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
 
 /* FLOATING AI CIRCLE + LONG PRESS RING */
 .magicBtn{width:62px;height:62px;border-radius:50%;border:2px solid #FFC107;background:#1A1D24;box-shadow:0 10px 25px rgba(255,143,0,.38),0 0 20px rgba(255,193,7,.45);cursor:grab;position:fixed;z-index:120;right:16px;bottom:20px;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .6s,box-shadow .3s,transform .2s;overflow:visible}
-.magicBtn img{width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none;background:#000}
+.magicBtn img{width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none;background:#1A1D24}
 .magicBtn.dimmed{opacity:.2;box-shadow:none;border-color:rgba(255,193,7,.45)}
 .magicBtn.dragging{cursor:grabbing;transform:scale(1.14);box-shadow:0 15px 35px rgba(255,143,0,.6),0 0 28px #FFC107;opacity:1 !important;transition:none}
 .magicBtn.waking{animation:wake .4s ease}
@@ -203,7 +203,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
 .menu{position:fixed;top:0;left:0;height:100%;width:86%;max-width:340px;background:#14171D;border-right:1px solid #2A2E38;z-index:140;transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);overflow-y:auto;padding:0 0 36px}
 .menu.open{transform:translateX(0)}
 .menuHead{background:linear-gradient(135deg,#1E1B08,#2A2305);border-bottom:1px solid rgba(255,193,7,.25);color:#fff;padding:20px 18px 16px;display:flex;gap:12px;align-items:center}
-.menuHead img{width:50px;height:50px;border-radius:50%;border:2px solid #FFC107;background:#000;object-fit:cover}
+.menuHead img{width:50px;height:50px;border-radius:50%;border:2px solid #FFC107;background:#1A1D24;object-fit:cover}
 .menuHead b{font-size:15px;display:block}
 .menuHead small{font-size:11px;color:#FFC107;font-weight:700}
 .menuHead p{font-size:11px;color:#94A3B8}
@@ -293,7 +293,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
 .aiChat{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:150;background:#1A1D24;border:1px solid #2A2E38;border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.65);padding:14px 16px 20px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:76vh;overflow-y:auto}
 .aiChat.open{transform:translateY(0)}
 .aiChatHead{display:flex;gap:10px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #2A2E38}
-.aiChatHead img{width:40px;height:40px;border-radius:50%;border:2px solid #FFC107;background:#000;object-fit:cover}
+.aiChatHead img{width:40px;height:40px;border-radius:50%;border:2px solid #FFC107;background:#1A1D24;object-fit:cover}
 .aiChatHead b{font-size:14px;color:#fff;display:block}
 .aiChatHead small{font-size:11px;color:#FFC107}
 .aiMsg{background:#0F1115;border:1px solid #2A2E38;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:13px;line-height:1.5;margin-bottom:8px;color:#E2E8F0;max-width:90%}
@@ -318,7 +318,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
 <div id="loginPage">
   <div class="logo">
     <div class="logoCircle" id="loginLogoCircle" title="DELIGHT Logo">
-      <img id="loginLogoImg" src="20261129_131632.png" alt="DELIGHT Logo">
+      <img id="loginLogoImg" src="" alt="DELIGHT Logo">
     </div>
     <h1 class="brandTitle">DELIGHT<span>.</span></h1>
     <p>STUDY CALM • LEARN WITH CLARITY</p>
@@ -330,7 +330,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
     <p id="authSub">Choose your photo (optional), then sign in with Email or Google.</p>
 
     <div class="photoPickerBox">
-      <img id="loginPhotoPreview" class="photoPreview" src="20261129_131632.png" alt="Profile Photo Preview">
+      <img id="loginPhotoPreview" class="photoPreview" src="" alt="Profile Photo Preview">
       <div class="photoPickerInfo">
         <b id="photoPickerStatus">Your Profile Photo</b>
         <small>Snap with Camera or pick from Gallery for your profile.</small>
@@ -395,7 +395,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
     <svg class="longRing" id="longRing" viewBox="0 0 80 80">
       <circle cx="40" cy="40" r="36" fill="none" stroke="#FFD700" stroke-width="4" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226" id="ringCircle"/>
     </svg>
-    <img src="20261129_131632.png" alt="Delight's AI">
+    <img id="floatingAiLogo" src="" alt="Delight's AI">
   </button>
   <div class="aiBadge" id="aiBadge">🤖 Tap = Delight's AI • Hold 1s = Menu</div>
   <div class="longHint" id="longHint">Hold... Opening Menu...</div>
@@ -403,7 +403,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
   <!-- TOP HEADER (USER PHOTO + 2 LINES + MEMBER FORUM CHAT + NOTIFICATION BELL) -->
   <header class="topbar">
     <div class="topAvatar" id="headerAvatarBtn" onclick="openProfileHub('photo')" title="Profile & App Options">
-      <img id="headerAvatarImg" src="20261129_131632.png" alt="Profile">
+      <img id="headerAvatarImg" src="" alt="Profile">
     </div>
     <div class="topText" id="headerIdentityBtn" onclick="openProfileHub('name')" title="Profile & App Options">
       <h2 id="helloName">DELIGHT STUDENT</h2>
@@ -497,7 +497,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
         <span>✏️ Tap name to edit (Email locked)</span>
       </div>
       <div class="profileRightAvatar" id="hubRightAvatar" onclick="openHubPhotoOptions()" title="Change Photo">
-        <img id="hubAvatarImg" src="20261129_131632.png" alt="Avatar">
+        <img id="hubAvatarImg" src="" alt="Avatar">
       </div>
     </div>
 
@@ -571,7 +571,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
   <!-- PRIVATE 1-ON-1 CHAT WITH ADMIN / PERSON -->
   <div class="forumSheet" id="adminDmSheet">
     <div class="aiChatHead">
-      <img src="20261129_131632.png" alt="Private Chat">
+      <img id="adminDmLogo" src="" alt="Private Chat">
       <div>
         <b id="adminDmTitle">🛡️ Chat with admin</b>
         <small id="adminDmSub">Private conversation with admin only</small>
@@ -618,7 +618,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
   <div class="overlay" id="overlay" onclick="handleOverlayClick()"></div>
   <aside class="menu" id="menu">
     <div class="menuHead">
-      <img id="menuAvatarImg" src="20261129_131632.png" alt="Delight">
+      <img id="menuAvatarImg" src="" alt="Delight">
       <div>
         <b id="menuUserName">Jean</b>
         <small id="menuTierLabel">⭐ CLASSIC</small>
@@ -785,7 +785,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
   <!-- DELIGHT MEMBER FORUM SHEET (COMMUNITY Q&A + AUTO AI AFTER 5 MINS) -->
   <div class="forumSheet" id="forumSheet">
     <div class="aiChatHead">
-      <img id="forumMyAvatar" class="forumHeaderIcon" src="20261129_131632.png" alt="Forum">
+      <img id="forumMyAvatar" class="forumHeaderIcon" src="" alt="Forum">
       <div>
         <b>💬 DELIGHT Member Forum</b>
         <small>Ask questions • AI answers automatically if unanswered after 5m</small>
@@ -806,7 +806,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
   <!-- SLIDE-UP DELIGHT'S AI CHAT SHEET -->
   <div class="aiChat" id="aiChat">
     <div class="aiChatHead">
-      <img src="20261129_131632.png" alt="Delight's AI">
+      <img id="aiChatLogo" src="" alt="Delight's AI">
       <div>
         <b id="aiTitle">🤖 Delight's AI</b>
         <small id="aiSubtitle">Study Assistant • Real-Time</small>
@@ -823,6 +823,15 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
 </div>
 
 <script>
+const FORUM_CHAT_LOGO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231A1D24'/%3E%3Cpath d='M15 20c0-4.4 3.6-8 8-8h18c4.4 0 8 3.6 8 8v12c0 4.4-3.6 8-8 8H28l-8 8v-8h-5c-4.4 0-8-3.6-8-8V20z' fill='%23FFFFFF'/%3E%3C/svg%3E";
+window.FORUM_CHAT_LOGO = FORUM_CHAT_LOGO;
+
+document.getElementById('loginLogoImg').src = FORUM_CHAT_LOGO;
+document.getElementById('floatingAiLogo').src = FORUM_CHAT_LOGO;
+document.getElementById('aiChatLogo').src = FORUM_CHAT_LOGO;
+document.getElementById('adminDmLogo').src = FORUM_CHAT_LOGO;
+document.getElementById('forumMyAvatar').src = FORUM_CHAT_LOGO;
+
 const btn = document.getElementById('magicBtn');
 const badge = document.getElementById('aiBadge');
 const longHint = document.getElementById('longHint');
@@ -1181,8 +1190,8 @@ const RECAPTCHA_ENTERPRISE_SITE_KEY = "6Lc8DzkuAAAAAPxI-IFUlNEtgdKV4r9eAiQwW86C"
 const ADMIN_EMAIL = "takemmpromise810@gmail.com";
 const ADMIN_DOC_ID = `email_${ADMIN_EMAIL.toLowerCase().replace(/[^a-z0-9]/g, "_")}`;
 const DEFAULT_ADMIN_PROPOSER = "Takem Promise";
-const DEFAULT_LOGO = "20261129_131632.png";
-const FORUM_WHITE_ICON = "20261129_131632.png";
+const DEFAULT_LOGO = window.FORUM_CHAT_LOGO;
+const FORUM_WHITE_ICON = window.FORUM_CHAT_LOGO;
 const SESSION_STORAGE_KEY = "delight_session_v2";
 const SAVED_ACCOUNTS_KEY = "delight_saved_accounts_v1";
 const PHOTO_STORAGE_KEY = "delight_user_photo_v1";
@@ -1263,7 +1272,7 @@ async function generateGeminiText(promptText, systemPrompt) {
   return "";
 }
 
-// PHOTO PICKER (CAMERA OR GALLERY) — UPDATES USER PROFILE AVATAR ONLY, NEVER FORUM HEADER OR APP LOGO
+// PHOTO PICKER (CAMERA OR GALLERY) — UPDATES USER PROFILE AVATAR ONLY, NEVER FORUM HEADER OR BRAND LOGO
 const cameraInput = document.getElementById("cameraInput");
 const galleryInput = document.getElementById("galleryInput");
 const pickCameraBtn = document.getElementById("pickCameraBtn");
