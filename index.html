@@ -167,6 +167,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
 .daily span{font-size:26px;flex-shrink:0}
 .daily b{font-size:13px;color:#FFD700;display:block}
 .daily small{font-size:12px;color:#CBD5E1;line-height:1.5;display:block;margin-top:3px}
+.dailyExpiry{font-size:10.5px;color:#94A3B8;margin-top:4px;display:block}
 .dailyAdminBox{margin-top:10px;padding-top:10px;border-top:1px solid #2A2E38}
 .dailyAdminBox textarea{width:100%;background:#0F1115;border:1px solid #2A2E38;border-radius:10px;color:#fff;padding:8px 10px;font-size:12px;resize:vertical;min-height:60px;outline:none}
 .dailyAdminBox textarea:focus{border-color:#FFC107}
@@ -247,6 +248,10 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
 .editProfileBox input,.editProfileBox textarea,.editProfileBox select{width:100%;background:#1A1D24;border:1px solid #2A2E38;border-radius:10px;color:#fff;padding:9px 11px;font-size:12.5px;margin-bottom:8px;outline:none}
 .editProfileBox input[readonly]{opacity:.7;color:#94A3B8}
 .faintVersion{text-align:center;font-size:10.5px;color:rgba(148,163,184,.55);margin-top:16px;line-height:1.4}
+
+.dmUserBar{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:4px}
+.dmUserChip{background:#0F1115;border:1px solid #2A2E38;color:#CBD5E1;border-radius:20px;padding:6px 11px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.dmUserChip.active{border-color:#FFD700;background:rgba(255,215,0,.16);color:#FFD700}
 
 .acctCard{background:#0F1115;border:1px solid #2A2E38;border-radius:14px;padding:11px 12px;margin-top:9px;display:flex;align-items:center;gap:10px;cursor:pointer}
 .acctCard.activeAcct{border-color:#FFD700;background:rgba(255,215,0,.08)}
@@ -457,9 +462,11 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
       <div style="flex:1">
         <b id="dailyHeadingLabel">Delight of the Day</b>
         <small id="dailyQuoteText">"You don't have to know everything at once to make real progress. One clear concept at a time is enough."</small>
+        <span class="dailyExpiry" id="dailyExpiryText"></span>
         <div class="dailyAdminBox hidden" id="dailyAdminBox">
-          <textarea id="dailyInput" placeholder="Write today's Delight of the Day message (Admin only)..."></textarea>
-          <button type="button" id="publishDailyBtn">📌 Post Delight of the Day</button>
+          <label for="dailyInput" style="font-size:10.5px;font-weight:900;color:#FFD700;display:block;margin-bottom:5px">input the delight of the day (expires in 48 hours)</label>
+          <textarea id="dailyInput" placeholder="input the delight of the day..."></textarea>
+          <button type="button" id="publishDailyBtn">📌 Save (48h)</button>
         </div>
       </div>
     </section>
@@ -510,7 +517,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
       </div>
       <div class="opt" onclick="openAdminPrivateChat()">
         <div class="ic">🛡️</div>
-        <div><b>Chat with admin</b><small>Private 1-on-1 conversation with admin only</small></div>
+        <div><b id="hubAdminChatLabel">Chat with admin</b><small id="hubAdminChatSub">Private 1-on-1 conversation with admin only</small></div>
         <span class="arrow">›</span>
       </div>
       <div class="opt" onclick="openProposeUpdateSheet()">
@@ -550,19 +557,20 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
     </div>
   </div>
 
-  <!-- PRIVATE 1-ON-1 CHAT WITH ADMIN ONLY -->
+  <!-- PRIVATE 1-ON-1 CHAT WITH ADMIN / PERSON -->
   <div class="forumSheet" id="adminDmSheet">
     <div class="aiChatHead">
-      <img src="20261129_131632.png" alt="Admin">
+      <img src="20261129_131632.png" alt="Private Chat">
       <div>
-        <b>🛡️ Chat with Admin</b>
-        <small>Private conversation with admin only</small>
+        <b id="adminDmTitle">🛡️ Chat with admin</b>
+        <small id="adminDmSub">Private conversation with admin only</small>
       </div>
       <button type="button" onclick="openProfileHub()" style="margin-left:auto;background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
     </div>
+    <div class="dmUserBar hidden" id="adminDmUserBar"></div>
     <div class="forumMessages" id="adminDmMessages"></div>
     <div class="aiInputRow">
-      <input id="adminDmInput" placeholder="Write a private message to admin..." onkeydown="if(event.key==='Enter') sendAdminDm()">
+      <input id="adminDmInput" placeholder="Write a private message..." onkeydown="if(event.key==='Enter') sendAdminDm()">
       <button type="button" onclick="sendAdminDm()">➤</button>
     </div>
   </div>
@@ -748,7 +756,7 @@ body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:non
     <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2A2E38">
       <div>
         <b style="font-size:15px;color:#FFD700;display:block">🔔 Study Notifications</b>
-        <small style="font-size:11px;color:#94A3B8" id="notifHelperSub">React with 🙏🏻 to clear screen blur</small>
+        <small style="font-size:11px;color:#94A3B8" id="notifHelperSub">Waiting to receive a notification • React with 🙏🏻</small>
       </div>
       <button type="button" onclick="handleNotifClose()" style="background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
     </div>
@@ -1175,6 +1183,7 @@ const APP_PREFS_KEY = "delight_app_prefs_v1";
 const VERSION_META_KEY = "delight_version_meta_v1";
 const PROPOSALS_LOCAL_KEY = "delight_proposals_v1";
 const ADMIN_DM_LOCAL_PREFIX = "delight_admin_dm_";
+const FORTY_EIGHT_HOURS_MS = 48 * 60 * 60 * 1000;
 
 const app = initializeApp(firebaseConfig);
 
@@ -1211,6 +1220,7 @@ const hubAvatarImg = document.getElementById("hubAvatarImg");
 
 let selectedPhotoDataUrl = localStorage.getItem(PHOTO_STORAGE_KEY) || "";
 let activeSession = null;
+let allKnownMembers = [];
 
 function applyPhotoToUI(photoUrl) {
   const src = photoUrl || DEFAULT_LOGO;
@@ -1311,6 +1321,18 @@ const hubEmailLockedInput = document.getElementById("hubEmailLockedInput");
 const saveHubNameBtn = document.getElementById("saveHubNameBtn");
 const hubCamBtn = document.getElementById("hubCamBtn");
 const hubGalBtn = document.getElementById("hubGalBtn");
+const hubAdminChatLabel = document.getElementById("hubAdminChatLabel");
+const hubAdminChatSub = document.getElementById("hubAdminChatSub");
+
+function getSelectedPeerForAdmin() {
+  const peers = getChatPeersForAdmin();
+  if (!peers.length) return { id: "guest_peer", name: "Member" };
+  if (selectedDmPeerId) {
+    const found = peers.find((p) => p.id === selectedDmPeerId);
+    if (found) return found;
+  }
+  return peers[0];
+}
 
 function syncProfileHubData(focusMode = "") {
   const currentName = activeSession
@@ -1319,12 +1341,22 @@ function syncProfileHubData(focusMode = "") {
   const currentEmail = activeSession && activeSession.email
     ? activeSession.email
     : "No email linked";
+  const adminFlag = activeSession && isAdminEmail(activeSession.email);
 
   hubDisplayNameEl.innerText = currentName;
   hubDisplayEmailEl.innerText = currentEmail;
   hubNameInput.value = currentName;
   hubEmailLockedInput.value = currentEmail;
   applyPhotoToUI(selectedPhotoDataUrl || (activeSession && activeSession.photoURL) || "");
+
+  if (adminFlag) {
+    const peer = getSelectedPeerForAdmin();
+    hubAdminChatLabel.innerText = `Chat with ${peer.name}`;
+    hubAdminChatSub.innerText = "Private 1-on-1 conversation with this person";
+  } else {
+    hubAdminChatLabel.innerText = "Chat with admin";
+    hubAdminChatSub.innerText = "Private 1-on-1 conversation with admin only";
+  }
 
   hubPhotoBox.classList.toggle("hidden", focusMode !== "photo");
   hubNameBox.classList.toggle("hidden", focusMode !== "name");
@@ -1440,21 +1472,87 @@ if (window.matchMedia) {
 }
 applyAppPrefs();
 
-// PRIVATE 1-ON-1 CHAT WITH ADMIN ONLY
+// PRIVATE 1-ON-1 CHAT WITH ADMIN / PERSON
 const adminDmMessagesEl = document.getElementById("adminDmMessages");
 const adminDmInputEl = document.getElementById("adminDmInput");
+const adminDmTitleEl = document.getElementById("adminDmTitle");
+const adminDmSubEl = document.getElementById("adminDmSub");
+const adminDmUserBarEl = document.getElementById("adminDmUserBar");
+
 let unsubAdminDm = null;
 let adminDmList = [];
+let selectedDmPeerId = "";
+
+function getChatPeersForAdmin() {
+  const map = new Map();
+  allKnownMembers.forEach((m) => {
+    if (m && m.id && !isAdminEmail(m.email)) {
+      map.set(m.id, {
+        id: m.id,
+        name: m.name || (m.email ? m.email.split("@")[0] : m.id)
+      });
+    }
+  });
+  getSavedAccounts().forEach((a) => {
+    if (a && a.id && !isAdminEmail(a.email) && !map.has(a.id)) {
+      map.set(a.id, {
+        id: a.id,
+        name: a.name || (a.email ? a.email.split("@")[0] : a.id)
+      });
+    }
+  });
+  return Array.from(map.values());
+}
 
 function getDmThreadId() {
   if (!activeSession) return "admin_dm_guest";
+  if (isAdminEmail(activeSession.email)) {
+    const peer = getSelectedPeerForAdmin();
+    selectedDmPeerId = peer.id;
+    return `admin_dm_${peer.id}`;
+  }
   return `admin_dm_${activeSession.id}`;
 }
 
+function syncAdminDmHeader() {
+  const adminFlag = activeSession && isAdminEmail(activeSession.email);
+  if (adminFlag) {
+    const peers = getChatPeersForAdmin();
+    adminDmUserBarEl.classList.toggle("hidden", peers.length === 0);
+    if (peers.length > 0) {
+      const currentPeer = getSelectedPeerForAdmin();
+      adminDmTitleEl.innerText = `🛡️ Chat with ${currentPeer.name}`;
+      adminDmSubEl.innerText = `Private 1-on-1 conversation with ${currentPeer.name} only`;
+      adminDmUserBarEl.innerHTML = peers
+        .map(
+          (p) =>
+            `<button type="button" class="dmUserChip ${p.id === currentPeer.id ? "active" : ""}" data-peer-id="${escapeHtml(p.id)}">${escapeHtml(p.name)}</button>`
+        )
+        .join("");
+
+      adminDmUserBarEl.querySelectorAll(".dmUserChip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          selectedDmPeerId = chip.dataset.peerId;
+          syncProfileHubData("");
+          startAdminDmListener();
+        });
+      });
+    } else {
+      adminDmTitleEl.innerText = "🛡️ Chat with member";
+      adminDmSubEl.innerText = "No user threads yet";
+    }
+  } else {
+    adminDmUserBarEl.classList.add("hidden");
+    adminDmTitleEl.innerText = "🛡️ Chat with admin";
+    adminDmSubEl.innerText = "Private conversation with admin only";
+  }
+}
+
 function renderAdminDm() {
+  syncAdminDmHeader();
   const myId = activeSession ? activeSession.id : "guest";
   if (!adminDmList.length) {
-    adminDmMessagesEl.innerHTML = `<p style="font-size:12px;color:#94A3B8;padding:10px 0">Private thread with Admin only. Send your first message below.</p>`;
+    adminDmMessagesEl.innerHTML = `<p style="font-size:12px;color:#94A3B8;padding:10px 0">Private conversation only. Send a message below.</p>`;
     return;
   }
   const ordered = [...adminDmList].sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
@@ -1465,7 +1563,7 @@ function renderAdminDm() {
         <div class="forumPost ${isMine ? "mine" : ""}">
           <div class="forumPostHead">
             <span class="forumAuthor">${escapeHtml(m.senderName || "Member")}</span>
-            <span class="forumTierTag">${isMine ? "YOU" : "ADMIN"}</span>
+            <span class="forumTierTag">${isMine ? "YOU" : (isAdminEmail(activeSession && activeSession.email) ? "MEMBER" : "ADMIN")}</span>
           </div>
           <div class="forumBody">${escapeHtml(m.text || "").replace(/\n/g, "<br>")}</div>
           <div class="forumTime">${formatSentDate(new Date(m.createdAtMs || Date.now()))}</div>
@@ -2005,13 +2103,22 @@ function syncNotificationBlurLock() {
 function renderNotifications() {
   const adminFlag = activeSession && isAdminEmail(activeSession.email);
   adminNotifCreator.classList.toggle("hidden", !adminFlag);
-  notifHelperSub.innerText = adminFlag
-    ? "Admin mode: Post HEADING & BODY to all users"
-    : "Tap 🙏🏻 on each notification to clear screen blur";
 
   const reacted = activeSession ? (getReactedMap()[activeSession.id] || {}) : {};
+  const hasAnyUnreacted = notificationsList.some((n) => n && n.id && !reacted[n.id]);
+
+  if (adminFlag) {
+    notifHelperSub.innerText = "Admin mode: Type HEADING & BODY to send to everyone";
+  } else if (hasAnyUnreacted) {
+    notifHelperSub.innerText = "Tap 🙏🏻 to react and return screen to normal";
+  } else {
+    notifHelperSub.innerText = "Waiting to receive a notification";
+  }
+
   if (!notificationsList.length) {
-    notifListEl.innerHTML = `<p style="font-size:12px;color:#94A3B8;margin-top:12px">No notifications yet.</p>`;
+    notifListEl.innerHTML = `<p style="font-size:12px;color:#94A3B8;margin-top:12px">${
+      adminFlag ? "No notifications sent yet." : "Waiting to receive a notification..."
+    }</p>`;
     syncNotificationBlurLock();
     return;
   }
@@ -2138,17 +2245,50 @@ sendAdminNotifBtn.addEventListener("click", async () => {
   toast("Notification sent to everyone 📢");
 });
 
-// ADMIN-ONLY DELIGHT OF THE DAY
+// ADMIN-ONLY DELIGHT OF THE DAY (EXPIRES AFTER 48 HOURS)
 const dailyQuoteTextEl = document.getElementById("dailyQuoteText");
+const dailyExpiryTextEl = document.getElementById("dailyExpiryText");
 const dailyAdminBoxEl = document.getElementById("dailyAdminBox");
 const dailyInputEl = document.getElementById("dailyInput");
 const publishDailyBtn = document.getElementById("publishDailyBtn");
 let unsubDaily = null;
+let currentDailyRecord = null;
 
-const savedDaily = localStorage.getItem(DAILY_DELIGHT_KEY);
-if (savedDaily) {
-  dailyQuoteTextEl.innerText = `"${savedDaily.replace(/^"|"$/g, "")}"`;
+try {
+  currentDailyRecord = JSON.parse(localStorage.getItem(DAILY_DELIGHT_KEY) || "null");
+} catch {
+  currentDailyRecord = null;
 }
+
+function renderDailyDelight() {
+  const adminFlag = activeSession && isAdminEmail(activeSession.email);
+  dailyAdminBoxEl.classList.toggle("hidden", !adminFlag);
+
+  const now = Date.now();
+  const hasValidPost =
+    currentDailyRecord &&
+    currentDailyRecord.message &&
+    Number(currentDailyRecord.expiresAtMs || 0) > now;
+
+  if (hasValidPost) {
+    const cleanQuote = String(currentDailyRecord.message).replace(/^"|"$/g, "");
+    dailyQuoteTextEl.innerText = `"${cleanQuote}"`;
+    const hoursLeft = Math.max(
+      1,
+      Math.ceil((Number(currentDailyRecord.expiresAtMs) - now) / (60 * 60 * 1000))
+    );
+    dailyExpiryTextEl.innerText = `Expires in ~${hoursLeft}h (48h window)`;
+  } else {
+    dailyQuoteTextEl.innerText = adminFlag
+      ? "input the delight of the day"
+      : "No active Delight of the Day right now (expired after 48 hours).";
+    dailyExpiryTextEl.innerText = "";
+  }
+}
+
+setInterval(() => {
+  if (activeSession) renderDailyDelight();
+}, 60000);
 
 function startDailyDelightListener() {
   if (unsubDaily) return;
@@ -2157,14 +2297,23 @@ function startDailyDelightListener() {
       doc(db, "daily_delight", "current"),
       (snap) => {
         if (snap.exists() && snap.data().message) {
-          const cleanQuote = String(snap.data().message).replace(/^"|"$/g, "");
-          dailyQuoteTextEl.innerText = `"${cleanQuote}"`;
-          localStorage.setItem(DAILY_DELIGHT_KEY, cleanQuote);
+          const data = snap.data();
+          const createdAtMs = data.createdAtMs || (data.updatedAt && data.updatedAt.seconds ? data.updatedAt.seconds * 1000 : Date.now());
+          const expiresAtMs = data.expiresAtMs || (createdAtMs + FORTY_EIGHT_HOURS_MS);
+          currentDailyRecord = {
+            message: String(data.message).replace(/^"|"$/g, ""),
+            createdAtMs,
+            expiresAtMs
+          };
+          localStorage.setItem(DAILY_DELIGHT_KEY, JSON.stringify(currentDailyRecord));
         }
+        renderDailyDelight();
       },
-      () => {}
+      () => renderDailyDelight()
     );
-  } catch {}
+  } catch {
+    renderDailyDelight();
+  }
 }
 
 publishDailyBtn.addEventListener("click", async () => {
@@ -2172,20 +2321,36 @@ publishDailyBtn.addEventListener("click", async () => {
     return toast("Only Admin can post Delight of the Day");
   }
   const raw = dailyInputEl.value.trim().replace(/^"|"$/g, "");
-  if (!raw) return toast("Write a message first");
+  if (!raw) return toast("input the delight of the day first");
+
   publishDailyBtn.disabled = true;
-  dailyQuoteTextEl.innerText = `"${raw}"`;
-  localStorage.setItem(DAILY_DELIGHT_KEY, raw);
+  const nowMs = Date.now();
+  const expiresAtMs = nowMs + FORTY_EIGHT_HOURS_MS;
+
+  currentDailyRecord = {
+    message: raw,
+    createdAtMs: nowMs,
+    expiresAtMs
+  };
+  localStorage.setItem(DAILY_DELIGHT_KEY, JSON.stringify(currentDailyRecord));
   dailyInputEl.value = "";
+  renderDailyDelight();
+
   try {
     await setDoc(
       doc(db, "daily_delight", "current"),
-      { message: raw, updatedBy: ADMIN_EMAIL, updatedAt: serverTimestamp() },
+      {
+        message: raw,
+        createdAtMs: nowMs,
+        expiresAtMs,
+        updatedBy: ADMIN_EMAIL,
+        updatedAt: serverTimestamp()
+      },
       { merge: true }
     );
-    toast("Delight of the Day updated 🌟");
+    toast("Delight of the Day posted for 48 hours 🌟");
   } catch {
-    toast("Saved locally 🌟");
+    toast("Saved locally for 48 hours 🌟");
   } finally {
     publishDailyBtn.disabled = false;
   }
@@ -2565,6 +2730,7 @@ function clearAllInputs() {
 function cleanupListeners() {
   if (unsubCurrentUser) { unsubCurrentUser(); unsubCurrentUser = null; }
   if (unsubAllMembers) { unsubAllMembers(); unsubAllMembers = null; }
+  if (unsubAdminDm) { unsubAdminDm(); unsubAdminDm = null; }
 }
 
 function applyTierUI(member) {
@@ -2575,7 +2741,6 @@ function applyTierUI(member) {
     ? `${member.phone} • ${tier.toUpperCase()}`
     : (member.email ? `${member.email} • ${tier.toUpperCase()}` : `DELIGHT ${tier.toUpperCase()} • STUDY SPACE`);
 
-  dailyAdminBoxEl.classList.toggle("hidden", !adminFlag);
   adminNotifCreator.classList.toggle("hidden", !adminFlag);
 
   if (activeSession) {
@@ -2612,15 +2777,27 @@ function applyTierUI(member) {
     document.getElementById("menuPlanTitle").innerText = "⭐ DELIGHT CLASSIC";
     document.getElementById("menuPlanSub").innerText = "Admin can graduate you to VIP/Premium";
   }
+
+  renderDailyDelight();
+  renderNotifications();
+  syncProfileHubData("");
 }
 
-function startAdminDirectoryListener() {
-  adminPanel.classList.remove("hidden");
+function startMembersDirectoryListener(showAdminPanel = false) {
+  adminPanel.classList.toggle("hidden", !showAdminPanel);
   if (unsubAllMembers) unsubAllMembers();
 
   unsubAllMembers = onSnapshot(collection(db, "users"), (snapshot) => {
     const members = [];
     snapshot.forEach((docSnap) => members.push({ id: docSnap.id, ...docSnap.data() }));
+    allKnownMembers = members;
+
+    if (activeSession && isAdminEmail(activeSession.email)) {
+      syncProfileHubData("");
+      renderAdminDm();
+    }
+
+    if (!showAdminPanel) return;
 
     members.sort((a, b) => {
       if (isAdminEmail(a.email)) return -1;
@@ -2678,7 +2855,7 @@ function startAdminDirectoryListener() {
         }
       });
     });
-  });
+  }, () => {});
 }
 
 async function enterDashboard(sessionData) {
@@ -2703,6 +2880,7 @@ async function enterDashboard(sessionData) {
   if (typeof placeBtn === "function") placeBtn();
   applyPhotoToUI(activeSession.photoURL === DEFAULT_LOGO ? "" : activeSession.photoURL);
   renderNotifications();
+  renderDailyDelight();
 
   const docId = activeSession.id;
   const adminFlag = isAdminEmail(activeSession.email);
@@ -2737,11 +2915,7 @@ async function enterDashboard(sessionData) {
     }
   });
 
-  if (adminFlag) {
-    startAdminDirectoryListener();
-  } else {
-    adminPanel.classList.add("hidden");
-  }
+  startMembersDirectoryListener(adminFlag);
 
   if (lastGreetedKey !== docId) {
     lastGreetedKey = docId;
