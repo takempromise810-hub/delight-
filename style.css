@@ -55,6 +55,8 @@ body.delight-body {
 .login-logo {
   width: 84px;
   height: 84px;
+  max-width: 84px;
+  max-height: 84px;
   object-fit: contain;
   margin: 0 auto 10px;
   display: block;
