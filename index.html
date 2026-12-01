@@ -4,10 +4,527 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DELIGHT</title>
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --bg-navy: #0A192F;
+      --bg-navy-elevated: #112240;
+      --bg-navy-card: #162B4D;
+      --accent-pink: #FF2A85;
+      --accent-cyan: #00D2FF;
+      --gold-start: #FFE066;
+      --gold-end: #F59E0B;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-subtle: rgba(0, 210, 255, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body.delight-body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-navy);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .muted-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Login Screen */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-navy-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .login-logo {
+      width: 84px;
+      height: 84px;
+      max-width: 84px;
+      max-height: 84px;
+      object-fit: contain;
+      margin: 0 auto 10px;
+      display: block;
+      border-radius: 16px;
+    }
+
+    .login-heading {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .login-sub {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .field-label {
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--bg-navy-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+
+    .password-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .status-msg {
+      min-height: 18px;
+      font-size: 0.82rem;
+      color: var(--accent-pink);
+    }
+
+    .ghost-btn {
+      background: var(--bg-navy-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .accent-btn {
+      background: linear-gradient(135deg, var(--accent-pink), #C01864);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .full-width {
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    /* Main Workspace */
+    .app-shell {
+      padding: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .main-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      font-weight: 800;
+      color: var(--accent-cyan);
+      letter-spacing: 0.06em;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .workspace-card {
+      margin-top: 18px;
+      background: var(--bg-navy-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    /* Warm Golden Rounded-Diamond AI / Menu Button */
+    .magic-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 1000;
+      width: 54px;
+      height: 54px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
+      color: #0A192F;
+      border-radius: 28%;
+      transform: rotate(45deg);
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .magic-btn-icon {
+      transform: rotate(-45deg);
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    /* Menu Drawer */
+    .menu-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 920;
+      background: rgba(2, 8, 20, 0.72);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .menu-panel {
+      width: 100%;
+      max-width: 340px;
+      height: 100%;
+      background: var(--bg-navy);
+      border-left: 1px solid var(--border-subtle);
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .menu-header h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .menu-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .menu-section-heading {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .menu-info-box {
+      background: var(--bg-navy-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .menu-feature-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-navy-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-pink);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .menu-feature-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .menu-feature-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Full-screen / overlay views for Hub, Delight Dictionary & Delight Doctor */
+    .pro-view {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: var(--bg-navy);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      overflow-y: auto;
+      gap: 14px;
+    }
+
+    .pro-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pro-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .pro-btn-ghost {
+      background: var(--bg-navy-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .pro-btn-accent {
+      background: linear-gradient(135deg, var(--accent-pink), #C01864);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pro-pill {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 210, 255, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 210, 255, 0.35);
+    }
+
+    .pro-banner {
+      background: var(--bg-navy-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-pink);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .pro-banner-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .pro-banner-sub,
+    .pro-muted {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .pro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .pro-card {
+      text-align: left;
+      background: var(--bg-navy-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pro-card:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .pro-card-badge {
+      align-self: flex-start;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 42, 133, 0.16);
+      color: var(--accent-pink);
+    }
+
+    .pro-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .pro-card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Dictionary & Doctor panels */
+    .dict-search-wrap,
+    .doc-chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dict-input {
+      flex: 1;
+      background: var(--bg-navy-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+
+    .dict-card,
+    .dose-panel {
+      background: var(--bg-navy-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .doc-disclaimer {
+      font-size: 0.78rem;
+      color: #FDE68A;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+
+    .dose-panel-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .dose-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .dose-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .dose-field input {
+      background: var(--bg-navy-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 0.88rem;
+    }
+
+    .dose-output {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .doc-chat-log {
+      flex: 1;
+      min-height: 220px;
+      max-height: 45vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-navy-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .chat-bubble {
+      max-width: 86%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .chat-bubble.doctor {
+      align-self: flex-start;
+      background: var(--bg-navy-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .chat-bubble.student {
+      align-self: flex-end;
+      background: rgba(255, 42, 133, 0.22);
+      border: 1px solid rgba(255, 42, 133, 0.45);
+    }
+  </style>
 </head>
 <body class="delight-body">
-  <!-- Login Screen (Preserves DELIGHT login branding 20261129_131632.png) -->
+  <!-- Login Screen -->
   <main id="loginScreen" class="login-screen">
     <div class="login-card">
       <img
