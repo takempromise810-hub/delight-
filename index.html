@@ -1,92 +1,3365 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DELIGHT</title>
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>DELIGHT • Study Companion</title>
+<link id="appFavicon" rel="icon" href="20261129_131632.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0F1115;color:#fff;min-height:100vh;overflow-x:hidden;padding-bottom:30px;transition:background .25s,color .25s}
+body.theme-light{background:#F4F6FA;color:#111827}
+body.theme-light .topbar{background:#FFFFFF;border-bottom:1px solid rgba(180,125,0,.22)}
+body.theme-light .topText h2{color:#111827}
+body.theme-light .iconPill{background:#F8FAFC;color:#9A6700;border-color:rgba(180,125,0,.3)}
+body.theme-light .hero{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);color:#111827;border-color:rgba(217,119,6,.35)}
+body.theme-light .hero p{color:#374151}
+body.theme-light .heroBtn2{background:#FFFFFF;color:#92400E;border-color:rgba(217,119,6,.45)}
+body.theme-light .secTitle b{color:#111827}
+body.theme-light .continueCard,
+body.theme-light .subj,
+body.theme-light .daily,
+body.theme-light .acctSheet,
+body.theme-light .notifSheet,
+body.theme-light .forumSheet,
+body.theme-light .aiChat{background:#FFFFFF;color:#111827;border-color:#E5E7EB}
+body.theme-light .continueCard b,
+body.theme-light .subj b,
+body.theme-light .aiChatHead b{color:#111827}
+body.theme-light .continueCard small,
+body.theme-light .subj small,
+body.theme-light .daily small{color:#4B5563}
+body.theme-light .input,
+body.theme-light .acctCard,
+body.theme-light .notifItem,
+body.theme-light .forumPost,
+body.theme-light .aiMsg{background:#F3F4F6;color:#111827;border-color:#D1D5DB}
+body.theme-light .input input,
+body.theme-light .acctCardInfo b,
+body.theme-light .forumBody{color:#111827}
+
+.gold{background:linear-gradient(90deg,#FFD700,#FFB300,#FF8F00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hidden{display:none !important}
+
+/* SPARKS */
+.spark{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;animation:sparkFly .8s ease-out forwards}
+@keyframes sparkFly{0%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0) rotate(180deg);opacity:0}}
+.sparkStar{position:fixed;pointer-events:none;z-index:9999;font-size:14px;animation:starFly 1s ease-out forwards}
+@keyframes starFly{0%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(200deg);opacity:0}}
+
+/* LOGIN PAGE */
+#loginPage{padding:24px 20px;max-width:420px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.logo{text-align:center}
+.logoCircle{width:92px;height:92px;border-radius:50%;margin:0 auto;padding:4px;background:linear-gradient(135deg,#FFD700,#FF8F00);box-shadow:0 0 32px rgba(255,193,7,.5);animation:floatLogo 3s ease-in-out infinite;display:flex;align-items:center;justify-content:center;position:relative}
+.logoCircle img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#000}
+@keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* FASCINATING ANIMATED BRAND TITLE */
+.brandTitle{font-size:34px;letter-spacing:3.5px;margin-top:12px;font-weight:900;display:inline-block;background:linear-gradient(110deg,#FFF3A1 0%,#FFD700 24%,#FF6B00 48%,#00E5FF 72%,#FFD700 100%);background-size:240% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:delightShimmer 4.2s linear infinite,delightPulseFloat 2.8s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(255,193,7,.42))}
+.brandTitle span{font-size:38px;font-weight:900}
+@keyframes delightShimmer{0%{background-position:0% center}100%{background-position:240% center}}
+@keyframes delightPulseFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.03)}}
+
+.logo p{font-size:11px;color:#aaa;letter-spacing:1.2px;margin-top:5px}
+.vipBadge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:900;margin-top:12px}
+.card{background:#1A1D24;border:1px solid #2A2E38;border-radius:20px;padding:20px;margin-top:18px}
+.card h3{font-size:16px}
+.card>p{font-size:12px;color:#999;margin:4px 0 14px}
+
+/* PHOTO PICKER BOX ON LOGIN */
+.photoPickerBox{background:#0F1115;border:1px dashed rgba(255,193,7,.45);border-radius:14px;padding:11px 12px;margin-bottom:12px;display:flex;align-items:center;gap:11px}
+.photoPreview{width:48px;height:48px;border-radius:50%;border:2px solid #FFC107;object-fit:cover;background:#1A1D24;flex-shrink:0}
+.photoPickerInfo{flex:1;min-width:0}
+.photoPickerInfo b{font-size:12px;color:#FFD700;display:block}
+.photoPickerInfo small{font-size:10.5px;color:#94A3B8;display:block;margin-top:2px}
+.photoBtns{display:flex;gap:6px;margin-top:7px}
+.miniPickBtn{border:1px solid #383E4D;background:#1A1D24;color:#FFD700;padding:5px 9px;border-radius:8px;font-size:10.5px;font-weight:800;cursor:pointer}
+.miniPickBtn:active{transform:scale(.96)}
+
+.modeTabs{display:grid;grid-template-columns:1fr 1.35fr;gap:6px;background:#0F1115;padding:4px;border-radius:12px;margin-bottom:12px;border:1px solid #2A2E38}
+.modeTab{border:none;background:transparent;color:#999;padding:8px 6px;border-radius:9px;font-size:11.5px;font-weight:800;cursor:pointer}
+.modeTab.active{background:#252934;color:#FFD700}
+.input{background:#0F1115;border:1px solid #2A2E38;border-radius:12px;display:flex;align-items:center;padding:12px 13px;margin-bottom:10px}
+.input:focus-within{border-color:#FFC107}
+.input span{margin-right:10px}
+.input input{border:none;outline:none;background:transparent;color:#fff;width:100%;font-size:14px}
+.input input::placeholder{color:#666}
+.eyeToggleBtn{background:transparent;border:none;color:#FFC107;font-size:16px;line-height:1;padding:0 0 0 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.eyeToggleBtn:active{transform:scale(.9)}
+.btn{width:100%;border:none;padding:13px 14px;border-radius:12px;font-weight:900;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btnGold{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111}
+.btnDark{background:#252934;color:#FFD700;border:1px solid #383E4D;margin-bottom:10px}
+.codeSection{margin-top:6px;padding-top:10px;border-top:1px dashed #2A2E38}
+.codeNote{font-size:11.5px;color:#FFC107;margin-bottom:8px;background:rgba(255,193,7,.1);padding:8px 10px;border-radius:10px;border:1px solid rgba(255,193,7,.3)}
+.divider{display:flex;align-items:center;text-align:center;margin:14px 0 12px;color:#777;font-size:11px;font-weight:800}
+.divider::before,.divider::after{content:'';flex:1;border-bottom:1px solid #2A2E38}
+.divider span{padding:0 10px}
+.btnGoogle{background:#fff;color:#111}
+.gBadge{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#4285F4,#34A853,#FBBC05,#EA4335);color:#fff;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.msg{text-align:center;font-size:12px;margin-top:10px;min-height:16px;font-weight:700}
+
+/* STUDY COMPANION DASHBOARD (DARK GOLD) */
+#dashPage{display:none;max-width:520px;margin:0 auto}
+#dashContent{transition:filter .25s ease}
+body.notif-locked #dashContent,
+body.notif-locked .magicBtn,
+body.notif-locked .aiBadge,
+body.notif-locked .longHint{filter:blur(10px) brightness(.75);pointer-events:none}
+
+.notifLockBanner{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:165;width:92%;max-width:480px;background:#1A1D24;border:2px solid #FFD700;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.75);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.notifLockBanner b{font-size:12.5px;color:#FFD700;display:block}
+.notifLockBanner small{font-size:11px;color:#E2E8F0;display:block;margin-top:2px}
+.notifLockBanner button{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;border:none;border-radius:12px;padding:8px 12px;font-size:11.5px;font-weight:900;cursor:pointer;flex-shrink:0}
+
+.topbar{display:flex;align-items:center;gap:11px;padding:14px 16px 10px;background:#14171D;border-bottom:1px solid rgba(255,193,7,.18)}
+.topAvatar{width:46px;height:46px;border-radius:50%;border:2px solid #FFC107;background:#1A1D24;overflow:hidden;flex-shrink:0;box-shadow:0 0 14px rgba(255,193,7,.25);cursor:pointer}
+.topAvatar img{width:100%;height:100%;object-fit:cover;display:block}
+.topText{flex:1;min-width:0;cursor:pointer}
+.topText h2{font-size:15.5px;line-height:1.2;color:#fff;font-weight:800;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topText small{font-size:12px;line-height:1.3;color:#FFC107;font-weight:700;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topActions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.iconPill{position:relative;width:38px;height:38px;border-radius:50%;background:#1A1D24;border:1px solid rgba(255,193,7,.28);color:#FFD700;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;flex-shrink:0;transition:.15s}
+.iconPill:active{transform:scale(.94);border-color:#FFD700}
+.bellBadge{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;border:1.5px solid #14171D}
+
+/* RADIATING YELLOW FLOATING AI & MENU BUTTON */
+.magicBtn{width:62px;height:62px;border-radius:50%;border:2.5px solid #FFF59D;background:radial-gradient(circle at 30% 30%,#FFFDE7 0%,#FFD700 52%,#FF8F00 100%);box-shadow:0 0 22px rgba(255,215,0,.85),0 0 42px rgba(255,179,0,.55),0 10px 24px rgba(255,143,0,.45);cursor:grab;position:fixed;z-index:120;right:16px;bottom:20px;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .6s,box-shadow .3s,transform .2s;overflow:visible;animation:yellowRadiate 2.4s ease-in-out infinite}
+@keyframes yellowRadiate{0%,100%{box-shadow:0 0 20px rgba(255,215,0,.85),0 0 38px rgba(255,193,7,.5)}50%{box-shadow:0 0 28px rgba(255,235,59,1),0 0 54px rgba(255,179,0,.78)}}
+.magicBtn img{width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none;background:transparent}
+.magicBtn.dimmed{opacity:.35;box-shadow:0 0 12px rgba(255,215,0,.45);border-color:rgba(255,235,59,.65);animation:none}
+.magicBtn.dragging{cursor:grabbing;transform:scale(1.14);box-shadow:0 0 32px #FFF59D,0 0 56px #FFD700;opacity:1 !important;transition:none;animation:none}
+.magicBtn.waking{animation:wake .4s ease,yellowRadiate 2.4s ease-in-out infinite}
+@keyframes wake{0%{transform:scale(.85);opacity:.35}100%{transform:scale(1);opacity:1}}
+.magicBtn.pulse::after{content:'';position:absolute;inset:-7px;border:2.5px solid rgba(255,235,59,.88);border-radius:50%;animation:ring 1.8s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(.82);opacity:1}100%{transform:scale(1.52);opacity:0}}
+.longRing{position:absolute;inset:-8px;border-radius:50%;pointer-events:none;transform:rotate(-90deg);opacity:0;transition:opacity .2s}
+.magicBtn.holding .longRing{opacity:1}
+.magicBtn.holding{transform:scale(1.08)}
+.aiBadge{position:fixed;z-index:119;background:#1A1D24;color:#FFD700;border:1px solid rgba(255,193,7,.45);font-size:11px;font-weight:700;padding:6px 10px;border-radius:20px;pointer-events:none;transition:opacity .5s;box-shadow:0 6px 16px rgba(0,0,0,.45);white-space:nowrap}
+.aiBadge.hide{opacity:0}
+.longHint{position:fixed;z-index:122;background:#111;color:#FFD700;border:1px solid #FFC107;font-size:11px;padding:6px 12px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .2s;font-weight:800;white-space:nowrap}
+.longHint.show{opacity:1}
+
+.hero{margin:14px 18px;background:linear-gradient(135deg,#1E1B08,#2A2305);border:1px solid rgba(255,193,7,.32);color:#fff;border-radius:22px;padding:18px;position:relative;overflow:hidden}
+.hero::after{content:'💡';position:absolute;right:10px;bottom:-10px;font-size:88px;opacity:.14;pointer-events:none}
+.hero small{color:#FFC107;letter-spacing:1.1px;font-size:11px;font-weight:800}
+.hero h1{font-size:23px;line-height:1.2;margin:6px 0}
+.hero p{font-size:12px;line-height:1.5;color:#CBD5E1}
+.heroBtn{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;border:none;padding:10px 18px;border-radius:20px;font-weight:900;font-size:12px;margin-top:12px;cursor:pointer}
+.heroBtn2{background:#1A1D24;color:#FFD700;border:1px solid rgba(255,193,7,.4);padding:10px 14px;border-radius:20px;font-weight:700;font-size:12px;margin-top:12px;margin-left:6px;cursor:pointer}
+
+.sec{padding:6px 18px}
+.secTitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.secTitle b{font-size:15px;color:#fff}
+.secTitle span{font-size:12px;color:#FFC107;font-weight:700;cursor:pointer}
+
+.continueCard{background:#1A1D24;border:1px solid #2A2E38;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.continueCard:active{transform:scale(.98)}
+.continueCard .thumb{width:54px;height:54px;border-radius:14px;background:rgba(255,193,7,.14);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.continueCard b{font-size:14px;color:#fff}
+.continueCard small{font-size:11px;color:#94A3B8;display:block;line-height:1.4}
+.bar{height:6px;background:#2A2E38;border-radius:20px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:65%;background:linear-gradient(90deg,#FFD700,#FF8F00);border-radius:20px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.subj{background:#1A1D24;border:1px solid #2A2E38;border-radius:18px;padding:14px;cursor:pointer;transition:.15s}
+.subj:active{transform:scale(.97)}
+.subj span{font-size:26px}
+.subj b{display:block;margin-top:6px;font-size:14px;color:#fff}
+.subj small{font-size:11px;color:#94A3B8;line-height:1.4;display:block}
+.subj .count{font-size:10px;background:rgba(255,193,7,.14);color:#FFC107;padding:3px 8px;border-radius:20px;display:inline-block;margin-top:8px;font-weight:800}
+
+.daily{margin:14px 18px;background:#1A1D24;border:1px dashed rgba(255,193,7,.45);border-radius:18px;padding:14px;display:flex;gap:10px;align-items:flex-start}
+.daily span{font-size:26px;flex-shrink:0}
+.daily b{font-size:13px;color:#FFD700;display:block}
+.daily small{font-size:12px;color:#CBD5E1;line-height:1.5;display:block;margin-top:3px}
+.dailyExpiry{font-size:10.5px;color:#94A3B8;margin-top:4px;display:block}
+.dailyAdminBox{margin-top:10px;padding-top:10px;border-top:1px solid #2A2E38}
+.dailyAdminBox textarea{width:100%;background:#0F1115;border:1px solid #2A2E38;border-radius:10px;color:#fff;padding:8px 10px;font-size:12px;resize:vertical;min-height:60px;outline:none}
+.dailyAdminBox textarea:focus{border-color:#FFC107}
+.dailyAdminBox button{margin-top:7px;background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;border:none;border-radius:10px;padding:7px 12px;font-size:11.5px;font-weight:900;cursor:pointer}
+
+/* ADMIN PANEL */
+.adminSection{margin:14px 18px;background:#161922;border:1px solid rgba(255,215,0,.45);border-radius:20px;padding:16px}
+.adminHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.adminHeader h3{font-size:14px;color:#FFD700}
+.countPill{background:#FFD700;color:#111;font-size:11px;font-weight:900;padding:3px 10px;border-radius:20px}
+.adminSub{font-size:11.5px;color:#94A3B8;margin-bottom:10px}
+.memberCard{background:#0F1115;border:1px solid #2A2E38;border-radius:14px;padding:11px;margin-bottom:8px}
+.memberTop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.memberName{font-size:13px;font-weight:800;color:#fff}
+.memberMeta{font-size:11px;color:#94A3B8;margin-top:2px;word-break:break-all}
+.tierBadge{font-size:10px;font-weight:900;padding:3px 9px;border-radius:20px;text-transform:uppercase;flex-shrink:0}
+.tier-classic{background:#2A2E38;color:#CBD5E1}
+.tier-vip{background:rgba(255,193,7,.2);color:#FFC107;border:1px solid rgba(255,193,7,.45)}
+.tier-premium{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111}
+.tierActions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.tierBtn{border:1px solid #2F3544;background:#1A1D24;color:#ccc;padding:7px 4px;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer}
+.tierBtn.current{border-color:#FFD700;background:rgba(255,215,0,.16);color:#FFD700}
+
+/* LONG-PRESS MENU DRAWER */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:130;opacity:0;pointer-events:none;transition:.3s}
+.overlay.open{opacity:1;pointer-events:auto}
+.menu{position:fixed;top:0;left:0;height:100%;width:86%;max-width:340px;background:#14171D;border-right:1px solid #2A2E38;z-index:140;transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);overflow-y:auto;padding:0 0 36px}
+.menu.open{transform:translateX(0)}
+.menuHead{background:linear-gradient(135deg,#1E1B08,#2A2305);border-bottom:1px solid rgba(255,193,7,.25);color:#fff;padding:20px 18px 16px;display:flex;gap:12px;align-items:center}
+.menuHead img{width:50px;height:50px;border-radius:50%;border:2px solid #FFC107;background:#000;object-fit:cover}
+.menuHead b{font-size:15px;display:block}
+.menuHead small{font-size:11px;color:#FFC107;font-weight:700}
+.menuHead p{font-size:11px;color:#94A3B8}
+.closeBtn{margin-left:auto;background:#1A1D24;border:1px solid #2A2E38;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px}
+.menuSec{padding:14px 14px 0}
+.menuSec small{font-size:10px;letter-spacing:1.8px;color:#FFC107;font-weight:900}
+.opt{display:flex;gap:12px;align-items:center;background:#1A1D24;border:1px solid #2A2E38;border-radius:14px;padding:11px 12px;margin-top:8px;cursor:pointer}
+.opt:active{transform:scale(.98);border-color:#FFC107}
+.opt .ic{width:40px;height:40px;border-radius:12px;background:rgba(255,193,7,.12);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.opt b{font-size:13px;color:#fff;display:block}
+.opt small{font-size:11px;color:#94A3B8;display:block;line-height:1.35}
+.opt .arrow{margin-left:auto;color:#FFC107;font-weight:900}
+.logoutOpt{border-color:rgba(255,82,82,.35);background:rgba(255,82,82,.08)}
+.logoutOpt .ic{background:rgba(255,82,82,.16)}
+.logoutOpt b{color:#FF8A80}
+.vipMenu{background:linear-gradient(90deg,#FFD700,#FF8F00);border-radius:14px;padding:13px;margin:14px;display:flex;justify-content:space-between;align-items:center;color:#111}
+.vipMenu b{font-size:13px}
+.vipMenu small{font-size:11px;display:block}
+.vipMenu button{background:#111;color:#FFD700;border:none;padding:8px 14px;border-radius:20px;font-weight:900;font-size:11px;cursor:pointer}
+
+/* NOTIFICATIONS SHEET */
+.notifSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:170;background:#1A1D24;border:1px solid rgba(255,193,7,.35);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.75);padding:16px 16px 24px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:82vh;overflow-y:auto}
+.notifSheet.open{transform:translateY(0)}
+.notifCreateBox{background:#0F1115;border:1px solid rgba(255,215,0,.35);border-radius:14px;padding:12px;margin-top:10px}
+.notifCreateBox label{font-size:10.5px;font-weight:900;color:#FFD700;letter-spacing:1px;display:block;margin-bottom:4px}
+.notifCreateBox input,.notifCreateBox textarea{width:100%;background:#1A1D24;border:1px solid #2A2E38;border-radius:10px;color:#fff;padding:9px 11px;font-size:12.5px;margin-bottom:8px;outline:none}
+.notifCreateBox input:focus,.notifCreateBox textarea:focus{border-color:#FFC107}
+.notifItem{background:#0F1115;border:1px solid #2A2E38;border-radius:14px;padding:12px;margin-top:10px}
+.notifItem.unreacted{border-color:#FFD700;background:#17150C}
+.notifItem b{font-size:13.5px;color:#FFD700;display:block}
+.notifItem small{font-size:12px;color:#CBD5E1;display:block;margin-top:4px;line-height:1.45}
+.notifFooter{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #252934}
+.prayBtn{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;border:none;border-radius:20px;padding:6px 13px;font-size:12px;font-weight:900;cursor:pointer}
+.prayBtn.done{background:#252934;color:#FFD700;border:1px solid rgba(255,215,0,.45)}
+
+/* ACCOUNT, PROFILE & SETTINGS SHEETS */
+.acctSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:155;background:#1A1D24;border:1px solid rgba(255,193,7,.35);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.75);padding:16px 16px 24px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:86vh;overflow-y:auto}
+.acctSheet.open{transform:translateY(0)}
+.profileHeroCard{background:#0F1115;border:1px solid #2A2E38;border-radius:16px;padding:14px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.profileLeftInfo{flex:1;min-width:0;cursor:pointer}
+.profileLeftInfo b{font-size:15px;color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profileLeftInfo small{font-size:11.5px;color:#94A3B8;display:block;margin-top:3px;word-break:break-all}
+.profileLeftInfo span{font-size:10px;color:#FFC107;display:inline-block;margin-top:5px;font-weight:800}
+.profileRightAvatar{width:62px;height:62px;border-radius:50%;border:2px solid #FFC107;overflow:hidden;flex-shrink:0;cursor:pointer;background:#1A1D24}
+.profileRightAvatar img{width:100%;height:100%;object-fit:cover;display:block}
+.editProfileBox{background:#0F1115;border:1px solid rgba(255,215,0,.35);border-radius:14px;padding:12px;margin-top:10px}
+.editProfileBox label{font-size:10.5px;font-weight:900;color:#FFD700;letter-spacing:.8px;display:block;margin-bottom:4px}
+.editProfileBox input,.editProfileBox textarea,.editProfileBox select{width:100%;background:#1A1D24;border:1px solid #2A2E38;border-radius:10px;color:#fff;padding:9px 11px;font-size:12.5px;margin-bottom:8px;outline:none}
+.editProfileBox input[readonly]{opacity:.7;color:#94A3B8}
+.faintVersion{text-align:center;font-size:10.5px;color:rgba(148,163,184,.55);margin-top:16px;line-height:1.4}
+
+.dmUserBar{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:4px}
+.dmUserChip{background:#0F1115;border:1px solid #2A2E38;color:#CBD5E1;border-radius:20px;padding:6px 11px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.dmUserChip.active{border-color:#FFD700;background:rgba(255,215,0,.16);color:#FFD700}
+
+.acctCard{background:#0F1115;border:1px solid #2A2E38;border-radius:14px;padding:11px 12px;margin-top:9px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.acctCard.activeAcct{border-color:#FFD700;background:rgba(255,215,0,.08)}
+.acctCard img{width:40px;height:40px;border-radius:50%;border:1.5px solid #FFC107;object-fit:cover;background:#1A1D24;flex-shrink:0}
+.acctCardInfo{flex:1;min-width:0}
+.acctCardInfo b{font-size:13px;color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acctCardInfo small{font-size:11px;color:#94A3B8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acctTag{font-size:10px;font-weight:900;padding:3px 8px;border-radius:20px;background:rgba(255,193,7,.18);color:#FFD700;flex-shrink:0}
+
+/* MEMBER FORUM CHAT SHEET */
+.forumSheet{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:150;background:#1A1D24;border:1px solid rgba(255,193,7,.35);border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.65);padding:14px 16px 22px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:80vh;display:flex;flex-direction:column}
+.forumSheet.open{transform:translateY(0)}
+.forumHeaderIcon{width:40px;height:40px;border-radius:50%;border:2px solid #FFD700;background:#1A1D24;object-fit:cover;flex-shrink:0}
+.forumMessages{flex:1;overflow-y:auto;padding-right:2px;margin:8px 0;max-height:46vh}
+.forumPost{background:#0F1115;border:1px solid #2A2E38;border-radius:14px;padding:10px 12px;margin-bottom:9px}
+.forumPost.mine{border-color:rgba(255,215,0,.45);background:#17150C}
+.forumPost.aiAuto{border-color:rgba(0,229,255,.42);background:#0E171D}
+.forumPostHead{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.forumPostHead img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid #FFC107;background:#1A1D24;flex-shrink:0}
+.forumAuthor{font-size:12px;font-weight:800;color:#FFD700}
+.forumTierTag{font-size:9.5px;font-weight:900;background:rgba(255,193,7,.16);color:#FFC107;padding:2px 7px;border-radius:20px;text-transform:uppercase}
+.forumReplyBtn{margin-left:auto;background:#1A1D24;color:#FFD700;border:1px solid rgba(255,193,7,.35);border-radius:12px;padding:3px 8px;font-size:10.5px;font-weight:800;cursor:pointer}
+.forumReplyBtn:active{transform:scale(.95)}
+.forumQuote{background:rgba(255,193,7,.08);border-left:3px solid #FFC107;border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:11px;color:#CBD5E1}
+.forumQuote b{color:#FFD700;display:block;font-size:10.5px}
+.forumBody{font-size:13px;line-height:1.48;color:#E2E8F0;word-break:break-word}
+.forumTime{font-size:10px;color:#94A3B8;margin-top:5px}
+.replyBanner{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,193,7,.12);border:1px solid rgba(255,193,7,.38);border-radius:12px;padding:7px 10px;margin-bottom:6px;font-size:11.5px;color:#FFD700}
+.replyBanner span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.replyBanner button{background:transparent;border:none;color:#FFD700;font-weight:900;font-size:13px;cursor:pointer;padding:0 2px}
+
+/* SLIDE-UP DELIGHT'S AI CHAT SHEET */
+.aiChat{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:150;background:#1A1D24;border:1px solid #2A2E38;border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.65);padding:14px 16px 20px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1);max-height:76vh;overflow-y:auto}
+.aiChat.open{transform:translateY(0)}
+.aiChatHead{display:flex;gap:10px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #2A2E38}
+.aiChatHead img{width:40px;height:40px;border-radius:50%;border:2px solid #FFC107;background:#000;object-fit:cover}
+.aiChatHead b{font-size:14px;color:#fff;display:block}
+.aiChatHead small{font-size:11px;color:#FFC107}
+.aiMsg{background:#0F1115;border:1px solid #2A2E38;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:13px;line-height:1.5;margin-bottom:8px;color:#E2E8F0;max-width:90%}
+.aiMsg.user{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;font-weight:600;border:none;border-radius:14px 14px 4px 14px;margin-left:auto}
+.aiInputRow{display:flex;gap:8px;margin-top:6px}
+.aiInputRow input{flex:1;background:#0F1115;border:1px solid #2A2E38;color:#fff;border-radius:20px;padding:11px 14px;outline:none;font-size:13.5px}
+.aiInputRow input:focus{border-color:#FFC107}
+.aiInputRow button{background:linear-gradient(90deg,#FFD700,#FF8F00);color:#111;font-weight:900;border:none;width:44px;height:44px;border-radius:50%;font-size:16px;cursor:pointer;flex-shrink:0}
+
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-90px);background:#FFD700;color:#111;padding:11px 18px;border-radius:30px;font-weight:800;font-size:12.5px;transition:.35s;z-index:200;text-align:center;max-width:90%}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
 </head>
-<body class="delight-body">
-  <!-- Login Screen -->
-  <main id="loginScreen" class="login-screen">
-    <div class="login-card">
-      <img
-        src="20261129_131632.png"
-        alt="DELIGHT Logo"
-        class="login-logo"
-      />
-      <h1 class="login-heading">DELIGHT</h1>
-      <p class="login-sub">Sign in to continue your workspace.</p>
-      <form id="loginForm" class="login-form">
-        <label class="field-label" for="loginEmail">Email</label>
-        <input
-          id="loginEmail"
-          type="email"
-          class="text-input"
-          placeholder="you@example.com"
-          required
-        />
-        <label class="field-label" for="loginPassword">Password</label>
-        <div class="password-row">
-          <input
-            id="loginPassword"
-            type="password"
-            class="text-input"
-            placeholder="Enter password"
-            required
-          />
-          <button type="button" id="togglePasswordBtn" class="ghost-btn">Show</button>
-        </div>
-        <div id="loginStatusMsg" class="status-msg" role="status" aria-live="polite"></div>
-        <button type="submit" class="accent-btn full-width">Sign In</button>
-      </form>
+<body>
+<div class="toast" id="toast">Welcome to DELIGHT 💡</div>
+
+<!-- HIDDEN CAMERA & GALLERY INPUTS -->
+<input type="file" id="cameraInput" accept="image/*" capture="user" class="hidden">
+<input type="file" id="galleryInput" accept="image/*" class="hidden">
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <div class="logo">
+    <div class="logoCircle" id="loginLogoCircle" title="DELIGHT Logo">
+      <img id="loginLogoImg" src="20261129_131632.png" alt="DELIGHT Logo">
     </div>
-  </main>
+    <h1 class="brandTitle">DELIGHT<span>.</span></h1>
+    <p>STUDY CALM • LEARN WITH CLARITY</p>
+    <div class="vipBadge">👑 CLASSIC • VIP • PREMIUM</div>
+  </div>
 
-  <!-- Main Workspace -->
-  <div id="appShell" class="app-shell hidden">
-    <header class="main-header">
-      <div class="brand-group">
-        <span class="brand-badge">DELIGHT</span>
-        <span id="activeUserLabel" class="muted-text">Workspace</span>
-      </div>
-      <div class="header-actions">
-        <button type="button" id="openMenuBtn" class="ghost-btn">Menu</button>
-        <button type="button" id="logoutBtn" class="ghost-btn">Sign Out</button>
-      </div>
-    </header>
+  <div class="card">
+    <h3 id="authTitle">Welcome back, Star 👋</h3>
+    <p id="authSub">Choose your photo (optional), then sign in with Email or Google.</p>
 
-    <section class="workspace-card">
-      <h2>DELIGHT</h2>
-      <p class="muted-text">Your workspace is active.</p>
+    <div class="photoPickerBox">
+      <img id="loginPhotoPreview" class="photoPreview" src="" alt="Profile Photo Preview">
+      <div class="photoPickerInfo">
+        <b id="photoPickerStatus">Your Profile Photo</b>
+        <small>Snap with Camera or pick from Gallery for your profile.</small>
+        <div class="photoBtns">
+          <button type="button" class="miniPickBtn" id="pickCameraBtn">📷 Camera</button>
+          <button type="button" class="miniPickBtn" id="pickGalleryBtn">🖼️ Gallery</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modeTabs">
+      <button type="button" id="tabLogin" class="modeTab active">Log In</button>
+      <button type="button" id="tabCreateForgot" class="modeTab">Create Account / Forgot Password</button>
+    </div>
+
+    <form id="emailForm">
+      <div class="input"><span>✉️</span><input id="email" type="email" placeholder="Email Address" autocomplete="email" required></div>
+      <div class="input">
+        <span>🔒</span>
+        <input id="pass" type="password" placeholder="Password" autocomplete="current-password" required>
+        <button type="button" class="eyeToggleBtn" id="togglePassBtn" aria-label="Show or hide password" title="Show or hide password">👁️</button>
+      </div>
+      <button type="submit" id="emailBtn" class="btn btnGold">ENTER STUDY SPACE</button>
+    </form>
+
+    <div id="createForgotForm" class="hidden">
+      <div class="input"><span>👤</span><input id="regName" type="text" placeholder="Your Full Name" autocomplete="name"></div>
+      <div class="input"><span>📱</span><input id="regPhone" type="tel" placeholder="Your Phone Number" autocomplete="tel"></div>
+      <div class="input"><span>✉️</span><input id="regEmail" type="email" placeholder="Your Email Address" autocomplete="email"></div>
+      <button type="button" id="sendCodeBtn" class="btn btnDark">📩 SEND 6-DIGIT CODE</button>
+      <div id="codeStep" class="codeSection hidden">
+        <div id="codeHint" class="codeNote"></div>
+        <div class="input"><span>🔢</span><input id="codeInput" type="text" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit code"></div>
+        <button type="button" id="verifyEnterBtn" class="btn btnGold">VERIFY &amp; ENTER</button>
+      </div>
+    </div>
+
+    <div class="divider"><span>OR</span></div>
+
+    <button type="button" id="googleBtn" class="btn btnGoogle">
+      <span class="gBadge">G</span>
+      <span>Continue with Google</span>
+    </button>
+
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+
+<!-- STUDY COMPANION DASHBOARD -->
+<div id="dashPage">
+  <!-- UNREACTED NOTIFICATION BLUR LOCK BANNER -->
+  <div class="notifLockBanner hidden" id="notifLockBanner">
+    <div>
+      <b>🔒 Screen Blurred • React to Notification</b>
+      <small>You must tap 🙏🏻 on the notification to return your screen to normal.</small>
+    </div>
+    <button type="button" onclick="openNotifs()">Open 🔔</button>
+  </div>
+
+  <!-- RADIATING YELLOW FLOATING AI & MENU BUTTON WITH 1-SECOND LONG PRESS RING -->
+  <button type="button" class="magicBtn pulse" id="magicBtn" aria-label="Delight's AI & Menu">
+    <svg class="longRing" id="longRing" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="36" fill="none" stroke="#FFFDE7" stroke-width="4" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226" id="ringCircle"/>
+    </svg>
+    <img id="floatingAiLogo" src="" alt="Delight's AI & Menu">
+  </button>
+  <div class="aiBadge" id="aiBadge">🤖 Tap = Delight's AI • Hold 1s = Menu</div>
+  <div class="longHint" id="longHint">Hold... Opening Menu...</div>
+
+  <!-- TOP HEADER (USER PHOTO + 2 LINES + MEMBER FORUM CHAT + NOTIFICATION BELL) -->
+  <header class="topbar">
+    <div class="topAvatar" id="headerAvatarBtn" onclick="openProfileHub('photo')" title="Profile & App Options">
+      <img id="headerAvatarImg" src="" alt="Profile">
+    </div>
+    <div class="topText" id="headerIdentityBtn" onclick="openProfileHub('name')" title="Profile & App Options">
+      <h2 id="helloName">DELIGHT STUDENT</h2>
+      <small id="topTierLabel">STAR CLASSIC • STUDY SPACE</small>
+    </div>
+    <div class="topActions">
+      <button type="button" class="iconPill" id="forumTrigger" title="DELIGHT Member Forum" onclick="openForum()">💬</button>
+      <button type="button" class="iconPill" id="notifTrigger" title="Notifications" onclick="openNotifs()">
+        🔔
+        <span class="bellBadge" id="bellCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="dashContent">
+    <!-- ADMIN CONTROL PANEL (ONLY FOR takemmpromise810@gmail.com) -->
+    <section id="adminPanel" class="adminSection hidden">
+      <div class="adminHeader">
+        <h3>🛡️ Admin Control • All Users</h3>
+        <span class="countPill" id="memberCount">0</span>
+      </div>
+      <p class="adminSub">Admin is <b>Premium</b>. Graduate any member to <b>Classic</b>, <b>VIP</b>, or <b>Premium</b>.</p>
+      <div id="memberList"></div>
+    </section>
+
+    <section class="hero">
+      <small id="heroFocusTag">✨ TODAY'S FOCUS</small>
+      <h1 id="heroTitle">Learn Pharmacy<br>Without Fear.</h1>
+      <p id="heroDesc">Short notes, clear breakdowns, and smart AI that explains like a calm tutor. No noise—just focused study.</p>
+      <button type="button" class="heroBtn" onclick="openAIChat('teacher')">Ask Delight's AI</button>
+      <button type="button" class="heroBtn2" onclick="toast('▶️ Playing: Amikacin in 5 mins')">▶ Watch Video</button>
+    </section>
+
+    <section class="sec">
+      <div class="secTitle"><b id="continueTitle">Continue Learning</b><span onclick="toast('All active lessons')">See all</span></div>
+      <div class="continueCard" onclick="toast('Opening: Amikacin Dose Calculation 💊')">
+        <div class="thumb">💊</div>
+        <div style="flex:1">
+          <b>Pharmacy • Amikacin Dose</b>
+          <small>Lesson 4 of 12 • You stopped at 65%</small>
+          <div class="bar"><i></i></div>
+        </div>
+        <span style="color:#FFC107;font-weight:900">▶</span>
+      </div>
+    </section>
+
+    <section class="sec" style="margin-top:12px">
+      <div class="secTitle"><b id="subjectsTitle">Your Subjects</b><span onclick="toast('All subjects unlocked by tier')">View all</span></div>
+      <div class="grid">
+        <div class="subj" onclick="openAIChat('teacher', 'Explain Pharmacology drug calculations and key nursing checks simply.')">
+          <span>💊</span><b>Pharmacy</b><small>Drugs &amp; doses made easy</small><span class="count">12 LESSONS</span>
+        </div>
+        <div class="subj" onclick="openAIChat('teacher', 'Explain human Anatomy & Physiology step by step.')">
+          <span>🧠</span><b>Anatomy</b><small>Systems &amp; functions clearly</small><span class="count">8 LESSONS</span>
+        </div>
+        <div class="subj" onclick="openAIChat('teacher', 'Walk through core Nursing care priorities and clinical reasoning.')">
+          <span>🩺</span><b>Nursing</b><small>Care &amp; clinical practice</small><span class="count">10 LESSONS</span>
+        </div>
+        <div class="subj" onclick="openAIChat('learner', 'Quiz me with a step-by-step dosage or clinical calculation problem.')">
+          <span>🧮</span><b>Calculations</b><small>Dosage &amp; math without fear</small><span class="count">6 LESSONS</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="daily">
+      <span>🌟</span>
+      <div style="flex:1">
+        <b id="dailyHeadingLabel">Delight of the Day</b>
+        <small id="dailyQuoteText">"You don't have to know everything at once to make real progress. One clear concept at a time is enough."</small>
+        <span class="dailyExpiry" id="dailyExpiryText"></span>
+        <div class="dailyAdminBox hidden" id="dailyAdminBox">
+          <label for="dailyInput" style="font-size:10.5px;font-weight:900;color:#FFD700;display:block;margin-bottom:5px">input the delight of the day (expires in 48 hours)</label>
+          <textarea id="dailyInput" placeholder="input the delight of the day..."></textarea>
+          <button type="button" id="publishDailyBtn">📌 Save (48h)</button>
+        </div>
+      </div>
     </section>
   </div>
 
-  <!-- Menu Drawer -->
-  <aside id="delightMenuDrawer" class="menu-drawer hidden" aria-label="DELIGHT Menu">
-    <div class="menu-panel">
-      <div class="menu-header">
-        <h3>Menu</h3>
-        <button type="button" id="closeMenuBtn" class="ghost-btn">✕</button>
-      </div>
+  <!-- PROFILE & APP HUB SHEET (IMAGE RIGHT, NAME & EMAIL LEFT, 3 OPTIONS + FAINT VERSION) -->
+  <div class="acctSheet" id="profileHubSheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2A2E38">
+      <b style="font-size:15px;color:#FFD700">👤 Profile &amp; App Hub</b>
+      <button type="button" onclick="closeSheets()" style="background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
 
-      <div class="menu-section">
-        <div class="menu-section-heading">Accounts</div>
-        <div id="accountSummaryBox" class="menu-info-box">Active Session</div>
+    <div class="profileHeroCard">
+      <div class="profileLeftInfo" id="hubNameEmailBox" onclick="openHubNameEditor()">
+        <b id="hubDisplayName">DELIGHT STUDENT</b>
+        <small id="hubDisplayEmail">No email linked</small>
+        <span>✏️ Tap name to edit (Email locked)</span>
+      </div>
+      <div class="profileRightAvatar" id="hubRightAvatar" onclick="openHubPhotoOptions()" title="Change Photo">
+        <img id="hubAvatarImg" src="" alt="Avatar">
+      </div>
+    </div>
+
+    <!-- PHOTO SOURCE CHOOSER (CAMERA OR GALLERY) -->
+    <div class="editProfileBox hidden" id="hubPhotoBox">
+      <label>CHANGE PROFILE PHOTO</label>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button type="button" class="btn btnGold" id="hubCamBtn" style="padding:10px">📷 Camera</button>
+        <button type="button" class="btn btnDark" id="hubGalBtn" style="padding:10px;margin-bottom:0">🖼️ Gallery</button>
+      </div>
+    </div>
+
+    <!-- NAME EDITOR (EMAIL READ-ONLY) -->
+    <div class="editProfileBox hidden" id="hubNameBox">
+      <label>NAME (EDITABLE)</label>
+      <input id="hubNameInput" type="text" placeholder="Enter your name">
+      <label>EMAIL (CANNOT BE CHANGED)</label>
+      <input id="hubEmailLockedInput" type="text" readonly>
+      <button type="button" class="btn btnGold" id="saveHubNameBtn" style="padding:10px">OK</button>
+    </div>
+
+    <!-- 3 OPTIONS -->
+    <div style="margin-top:12px">
+      <div class="opt" onclick="openAppSettingsSheet()">
+        <div class="ic">⚙️</div>
+        <div><b>Application settings</b><small>Language &amp; theme (Dark, Light, System)</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt" onclick="openAdminPrivateChat()">
+        <div class="ic">🛡️</div>
+        <div><b id="hubAdminChatLabel">Chat with admin</b><small id="hubAdminChatSub">Private 1-on-1 conversation with admin only</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt" onclick="openProposeUpdateSheet()">
+        <div class="ic">🚀</div>
+        <div><b>Propose an update</b><small>Suggest an improvement or edit version credit</small></div>
+        <span class="arrow">›</span>
+      </div>
+    </div>
+
+    <div class="faintVersion" id="faintVersionText">
+      version 1.0 (30/11/2026, proposed by Takem Promise)
+    </div>
+  </div>
+
+  <!-- APPLICATION SETTINGS SHEET (LANGUAGE + THEME: DARK / LIGHT / SYSTEM) -->
+  <div class="acctSheet" id="appSettingsSheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2A2E38">
+      <b style="font-size:15px;color:#FFD700">⚙️ Application settings</b>
+      <button type="button" onclick="openProfileHub()" style="background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+
+    <div class="editProfileBox">
+      <label for="langSelect">LANGUAGE</label>
+      <select id="langSelect">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+      </select>
+
+      <label for="themeSelect">APPEARANCE THEME</label>
+      <select id="themeSelect">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="system">System (Device)</option>
+      </select>
+
+      <button type="button" class="btn btnGold" id="saveSettingsBtn">OK</button>
+    </div>
+  </div>
+
+  <!-- PRIVATE 1-ON-1 CHAT WITH ADMIN / PERSON -->
+  <div class="forumSheet" id="adminDmSheet">
+    <div class="aiChatHead">
+      <img src="20261129_131632.png" alt="Private Chat">
+      <div>
+        <b id="adminDmTitle">🛡️ Chat with admin</b>
+        <small id="adminDmSub">Private conversation with admin only</small>
+      </div>
+      <button type="button" onclick="openProfileHub()" style="margin-left:auto;background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+    <div class="dmUserBar hidden" id="adminDmUserBar"></div>
+    <div class="forumMessages" id="adminDmMessages"></div>
+    <div class="aiInputRow">
+      <input id="adminDmInput" placeholder="Write a private message..." onkeydown="if(event.key==='Enter') sendAdminDm()">
+      <button type="button" onclick="sendAdminDm()">➤</button>
+    </div>
+  </div>
+
+  <!-- PROPOSE AN UPDATE + VERSION / PROPOSED BY EDITOR -->
+  <div class="acctSheet" id="proposeUpdateSheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2A2E38">
+      <b style="font-size:15px;color:#FFD700">🚀 Propose an Update</b>
+      <button type="button" onclick="openProfileHub()" style="background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+
+    <div class="editProfileBox">
+      <label for="proposalTitleInput">UPDATE IDEA / HEADING</label>
+      <input id="proposalTitleInput" type="text" placeholder="e.g. Offline flashcard mode">
+      <label for="proposalByInput">PROPOSED BY</label>
+      <input id="proposalByInput" type="text" placeholder="Your name">
+      <label for="proposalDescInput">DETAILS</label>
+      <textarea id="proposalDescInput" placeholder="Describe what you would like added or improved..."></textarea>
+      <button type="button" class="btn btnGold" id="submitProposalBtn">SUBMIT PROPOSAL</button>
+    </div>
+
+    <div class="editProfileBox hidden" id="adminVersionEditor">
+      <label>ADMIN • VERSION &amp; PROPOSED BY CREDIT</label>
+      <input id="adminVersionNumInput" type="text" placeholder="e.g. version 1.0">
+      <input id="adminVersionDateInput" type="text" placeholder="e.g. 30/11/2026">
+      <input id="adminProposedByInput" type="text" placeholder="Proposed by name">
+      <button type="button" class="btn btnDark" id="saveVersionMetaBtn" style="margin-bottom:0">OK • SAVE VERSION CREDIT</button>
+    </div>
+
+    <div id="proposalsList" style="margin-top:8px"></div>
+  </div>
+
+  <!-- OVERLAY & LONG-PRESS STUDY MENU -->
+  <div class="overlay" id="overlay" onclick="handleOverlayClick()"></div>
+  <aside class="menu" id="menu">
+    <div class="menuHead">
+      <img id="menuAvatarImg" src="" alt="Delight">
+      <div>
+        <b id="menuUserName">Jean</b>
+        <small id="menuTierLabel">⭐ CLASSIC</small>
+        <p>Focused Study Mode ✨</p>
+      </div>
+      <button type="button" class="closeBtn" onclick="closeSheets()">✕</button>
+    </div>
+
+    <div class="vipMenu">
+      <div><b id="menuPlanTitle">DELIGHT CLASSIC</b><small id="menuPlanSub">Tier managed by Admin</small></div>
+      <button type="button" id="menuPlanBadge">ACTIVE</button>
+    </div>
+
+    <div class="menuSec">
+      <small>🤖 STUDY AI MODES</small>
+      <div class="opt" onclick="openAIChat('learner')">
+        <div class="ic">🎓</div>
+        <div><b>Delight's AI • Learner</b><small>AI studies with you &amp; asks questions</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt" onclick="openAIChat('teacher')">
+        <div class="ic">👨‍🏫</div>
+        <div><b>Delight's AI • Teacher</b><small>Clear explanations like a calm tutor</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt" onclick="openAIChat('helper')">
+        <div class="ic">✍️</div>
+        <div><b>Delight's AI • Helper</b><small>Paste a question, get step-by-step help</small></div>
+        <span class="arrow">›</span>
+      </div>
+    </div>
+
+    <div class="menuSec">
+      <small>📚 LEARNING TOOLS</small>
+      <div class="opt" onclick="toast('🎥 Video per Topic opened')">
+        <div class="ic">🎥</div>
+        <div><b>Video per Topic</b><small>Short focused video lessons</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt" onclick="toast('📚 My Notes opened')">
+        <div class="ic">📚</div>
+        <div><b>My Notes</b><small>Your saved study summaries</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt" onclick="openAIChat('learner', 'Give me 3 practice questions to test my understanding.')">
+        <div class="ic">🎯</div>
+        <div><b>Quiz &amp; Practice</b><small>Test your recall &amp; reasoning</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt" onclick="openAIChat('helper', 'Help me calculate a drug dosage step by step.')">
+        <div class="ic">🧮</div>
+        <div><b>Dose Calculator</b><small>Guided drug dose steps</small></div>
+        <span class="arrow">›</span>
+      </div>
+    </div>
+
+    <div class="menuSec">
+      <small>📅 STAY ON TRACK</small>
+      <div class="opt" onclick="toast('📅 Study Planner opened')">
+        <div class="ic">📅</div>
+        <div><b>Study Planner</b><small>Organize daily revision blocks</small></div>
+        <span class="arrow">›</span>
+      </div>
+    </div>
+
+    <div class="menuSec">
+      <small>👤 ACCOUNT</small>
+      <div class="opt" id="menuAddAccountBtn">
+        <div class="ic">➕</div>
+        <div><b>Add Account</b><small>Sign in another account without removing current</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt hidden" id="menuSwitchAccountBtn">
+        <div class="ic">🔄</div>
+        <div><b>Switch Account</b><small id="switchAccountSub">Change between saved accounts</small></div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt logoutOpt" id="menuLogoutBtn">
+        <div class="ic">🚪</div>
+        <div><b>Log Out</b><small id="logoutSubText">Sign out of your study session</small></div>
+        <span class="arrow">›</span>
       </div>
     </div>
   </aside>
 
-  <!-- Warm Golden Rounded-Diamond Button -->
-  <button
-    type="button"
-    id="magicBtn"
-    class="magic-btn"
-    aria-label="DELIGHT Button"
-  >
-    <span class="magic-btn-icon">✦</span>
-  </button>
+  <!-- ADD ACCOUNT SHEET (KEEPS EXISTING ACCOUNTS) -->
+  <div class="acctSheet" id="addAccountSheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2A2E38">
+      <div>
+        <b style="font-size:15px;color:#FFD700;display:block">➕ Add Another Account</b>
+        <small style="font-size:11px;color:#94A3B8">Your existing saved accounts stay intact.</small>
+      </div>
+      <button type="button" onclick="openMenu()" style="background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
 
-  <script type="module" src="app.js"></script>
+    <div style="margin-top:12px">
+      <div class="modeTabs">
+        <button type="button" id="addTabLogin" class="modeTab active">Log In</button>
+        <button type="button" id="addTabCreate" class="modeTab">Create / 6-Digit Code</button>
+      </div>
+
+      <form id="addEmailForm">
+        <div class="input"><span>✉️</span><input id="addEmail" type="email" placeholder="Email Address" autocomplete="email" required></div>
+        <div class="input"><span>🔒</span><input id="addPass" type="password" placeholder="Password" autocomplete="current-password" required></div>
+        <button type="submit" id="addEmailBtn" class="btn btnGold">ADD &amp; SWITCH TO ACCOUNT</button>
+      </form>
+
+      <div id="addCreateForm" class="hidden">
+        <div class="input"><span>👤</span><input id="addRegName" type="text" placeholder="Your Full Name"></div>
+        <div class="input"><span>📱</span><input id="addRegPhone" type="tel" placeholder="Your Phone Number"></div>
+        <div class="input"><span>✉️</span><input id="addRegEmail" type="email" placeholder="Your Email Address"></div>
+        <button type="button" id="addSendCodeBtn" class="btn btnDark">📩 SEND 6-DIGIT CODE</button>
+        <div id="addCodeStep" class="codeSection hidden">
+          <div id="addCodeHint" class="codeNote"></div>
+          <div class="input"><span>🔢</span><input id="addCodeInput" type="text" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit code"></div>
+          <button type="button" id="addVerifyEnterBtn" class="btn btnGold">VERIFY &amp; ADD ACCOUNT</button>
+        </div>
+      </div>
+
+      <div class="divider"><span>OR</span></div>
+
+      <button type="button" id="addGoogleBtn" class="btn btnGoogle">
+        <span class="gBadge">G</span>
+        <span>Add Google Account</span>
+      </button>
+
+      <div class="msg" id="addMsg"></div>
+    </div>
+  </div>
+
+  <!-- SWITCH ACCOUNT SHEET -->
+  <div class="acctSheet" id="switchAccountSheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2A2E38">
+      <div>
+        <b style="font-size:15px;color:#FFD700;display:block">🔄 Switch Account</b>
+        <small style="font-size:11px;color:#94A3B8">Tap any saved account to switch immediately.</small>
+      </div>
+      <button type="button" onclick="openMenu()" style="background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+    <div id="savedAccountsList" style="margin-top:8px"></div>
+  </div>
+
+  <!-- NOTIFICATIONS SHEET (ADMIN CREATES HEADING + BODY; USERS REACT WITH 🙏🏻) -->
+  <div class="notifSheet" id="notifSheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2A2E38">
+      <div>
+        <b style="font-size:15px;color:#FFD700;display:block">🔔 Study Notifications</b>
+        <small style="font-size:11px;color:#94A3B8" id="notifHelperSub">Waiting to receive a notification • React with 🙏🏻</small>
+      </div>
+      <button type="button" onclick="handleNotifClose()" style="background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+
+    <div id="adminNotifCreator" class="notifCreateBox hidden">
+      <label for="notifHeadingInput">HEADING</label>
+      <input id="notifHeadingInput" type="text" placeholder="Enter notification heading...">
+      <label for="notifBodyInput">BODY</label>
+      <textarea id="notifBodyInput" placeholder="Enter notification message body..."></textarea>
+      <button type="button" id="sendAdminNotifBtn" class="btn btnGold">📢 SEND TO ALL DEVICES</button>
+    </div>
+
+    <div id="notifList"></div>
+  </div>
+
+  <!-- DELIGHT MEMBER FORUM SHEET (COMMUNITY Q&A + AUTO AI AFTER 5 MINS) -->
+  <div class="forumSheet" id="forumSheet">
+    <div class="aiChatHead">
+      <img id="forumMyAvatar" class="forumHeaderIcon" src="" alt="Forum Chat">
+      <div>
+        <b>💬 DELIGHT Member Forum</b>
+        <small>Ask questions • AI answers automatically if unanswered after 5m</small>
+      </div>
+      <button type="button" onclick="closeSheets()" style="margin-left:auto;background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+    <div class="forumMessages" id="forumMessages"></div>
+    <div class="replyBanner hidden" id="forumReplyBanner">
+      <span id="forumReplyText">Replying to...</span>
+      <button type="button" id="cancelReplyBtn" title="Cancel reply">✕</button>
+    </div>
+    <div class="aiInputRow">
+      <input id="forumInput" placeholder="Ask a question or reply to a member..." onkeydown="if(event.key==='Enter') sendForumMessage()">
+      <button type="button" id="forumSendBtn" onclick="sendForumMessage()">➤</button>
+    </div>
+  </div>
+
+  <!-- SLIDE-UP DELIGHT'S AI CHAT SHEET -->
+  <div class="aiChat" id="aiChat">
+    <div class="aiChatHead">
+      <img src="20261129_131632.png" alt="Delight's AI">
+      <div>
+        <b id="aiTitle">🤖 Delight's AI</b>
+        <small id="aiSubtitle">Study Assistant • Real-Time</small>
+      </div>
+      <button type="button" onclick="closeSheets()" style="margin-left:auto;background:#252934;color:#FFD700;border:1px solid #383E4D;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+    </div>
+    <div id="chatBox"></div>
+    <div class="aiInputRow">
+      <input id="aiInput" placeholder="Ask Delight's AI anything... e.g. Explain Amikacin" onkeydown="if(event.key==='Enter') sendAI()">
+      <button type="button" onclick="sendAI()">➤</button>
+    </div>
+    <p style="font-size:11px;color:#888;text-align:center;margin-top:8px">Tap = Delight's AI • Hold 1 sec = Menu • Drag = Move ✨</p>
+  </div>
+</div>
+
+<script>
+const RADIATING_YELLOW_EMBLEM = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cdefs%3E%3CradialGradient id='yGlow' cx='38%25' cy='35%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23FFFDE7'/%3E%3Cstop offset='48%25' stop-color='%23FFD700'/%3E%3Cstop offset='100%25' stop-color='%23FF8F00'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='40' cy='40' r='40' fill='url(%23yGlow)'/%3E%3Crect x='24' y='24' width='32' height='32' rx='9' transform='rotate(45 40 40)' fill='%23FFF59D' stroke='%2392400E' stroke-width='2.2'/%3E%3Ccircle cx='35' cy='38.5' r='2.5' fill='%23111827'/%3E%3Ccircle cx='45' cy='38.5' r='2.5' fill='%23111827'/%3E%3Cpath d='M35.5 44.5c1.8 2 7.2 2 9 0' fill='none' stroke='%23111827' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E";
+window.FLOATING_EMBLEM_LOGO = RADIATING_YELLOW_EMBLEM;
+document.getElementById('floatingAiLogo').src = RADIATING_YELLOW_EMBLEM;
+
+const btn = document.getElementById('magicBtn');
+const badge = document.getElementById('aiBadge');
+const longHint = document.getElementById('longHint');
+const ringCircle = document.getElementById('ringCircle');
+const menuEl = document.getElementById('menu');
+const overlayEl = document.getElementById('overlay');
+const aiChatEl = document.getElementById('aiChat');
+const forumSheetEl = document.getElementById('forumSheet');
+const notifSheetEl = document.getElementById('notifSheet');
+const addAccountSheetEl = document.getElementById('addAccountSheet');
+const switchAccountSheetEl = document.getElementById('switchAccountSheet');
+const profileHubSheetEl = document.getElementById('profileHubSheet');
+const appSettingsSheetEl = document.getElementById('appSettingsSheet');
+const adminDmSheetEl = document.getElementById('adminDmSheet');
+const proposeUpdateSheetEl = document.getElementById('proposeUpdateSheet');
+const aiInputEl = document.getElementById('aiInput');
+const forumInputEl = document.getElementById('forumInput');
+const aiTitleEl = document.getElementById('aiTitle');
+
+let isDragging = false, moved = 0, startX = 0, startY = 0;
+let btnX = Math.max(16, window.innerWidth - 78);
+let btnY = Math.max(80, window.innerHeight - 82);
+let idleTimer = null, menuOpen = false;
+let longPressTimer = null, longPressDone = false, ringAnim = null;
+window.currentAiMode = 'teacher';
+
+const savedPos = JSON.parse(localStorage.getItem('delight_btn_pos') || 'null');
+if (savedPos && typeof savedPos.x === 'number' && typeof savedPos.y === 'number') {
+  btnX = savedPos.x;
+  btnY = savedPos.y;
+}
+
+function placeBtn() {
+  const maxX = Math.max(8, window.innerWidth - 70);
+  const maxY = Math.max(70, window.innerHeight - 74);
+  btnX = Math.min(Math.max(8, btnX), maxX);
+  btnY = Math.min(Math.max(70, btnY), maxY);
+  btn.style.left = btnX + 'px';
+  btn.style.top = btnY + 'px';
+  btn.style.right = 'auto';
+  btn.style.bottom = 'auto';
+
+  if (btnX > window.innerWidth - 195) {
+    badge.style.left = Math.max(8, btnX - 152) + 'px';
+  } else {
+    badge.style.left = (btnX + 70) + 'px';
+  }
+  badge.style.top = (btnY + 18) + 'px';
+
+  const r = btn.getBoundingClientRect();
+  longHint.style.left = Math.max(8, r.left + r.width / 2 - 72) + 'px';
+  longHint.style.top = Math.max(10, r.top - 30) + 'px';
+}
+
+placeBtn();
+window.addEventListener('resize', placeBtn);
+setTimeout(() => badge.classList.add('hide'), 6000);
+
+let lastSpark = 0;
+function createSparks(x, y) {
+  const now = Date.now();
+  if (now - lastSpark < 32) return;
+  lastSpark = now;
+  const colors = ['#FFD700', '#FF8F00', '#FFC107', '#F59E0B', '#FFF59D'];
+  const c = colors[Math.floor(Math.random() * colors.length)];
+  const s = document.createElement('div');
+  s.className = 'spark';
+  const size = Math.random() * 7 + 4;
+  s.style.width = size + 'px';
+  s.style.height = size + 'px';
+  s.style.left = (x - size / 2) + 'px';
+  s.style.top = (y - size / 2) + 'px';
+  s.style.background = c;
+  s.style.boxShadow = '0 0 10px ' + c;
+  s.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+  s.style.setProperty('--dy', (Math.random() * 60 + 10) + 'px');
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 800);
+
+  if (Math.random() > 0.65) {
+    const st = document.createElement('div');
+    st.className = 'sparkStar';
+    st.innerText = ['✨', '⭐', '💡', '🌟'][Math.floor(Math.random() * 4)];
+    st.style.left = (x - 7) + 'px';
+    st.style.top = (y - 7) + 'px';
+    st.style.setProperty('--dx', (Math.random() * 75 - 37) + 'px');
+    st.style.setProperty('--dy', (Math.random() * 75 - 20) + 'px');
+    document.body.appendChild(st);
+    setTimeout(() => st.remove(), 1000);
+  }
+}
+
+document.addEventListener('pointermove', (e) => createSparks(e.clientX, e.clientY), { passive: true });
+
+function goDim() {
+  if (menuOpen || isDragging) return;
+  btn.classList.add('dimmed');
+  btn.classList.remove('pulse');
+  badge.classList.add('hide');
+}
+function wakeUp() {
+  btn.classList.remove('dimmed');
+  btn.classList.add('waking');
+  setTimeout(() => btn.classList.remove('waking'), 400);
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(goDim, 4000);
+}
+idleTimer = setTimeout(goDim, 4000);
+
+function closeSheets() {
+  menuOpen = false;
+  menuEl.classList.remove('open');
+  overlayEl.classList.remove('open');
+  aiChatEl.classList.remove('open');
+  forumSheetEl.classList.remove('open');
+  notifSheetEl.classList.remove('open');
+  addAccountSheetEl.classList.remove('open');
+  switchAccountSheetEl.classList.remove('open');
+  profileHubSheetEl.classList.remove('open');
+  appSettingsSheetEl.classList.remove('open');
+  adminDmSheetEl.classList.remove('open');
+  proposeUpdateSheetEl.classList.remove('open');
+  idleTimer = setTimeout(goDim, 4000);
+}
+window.closeMenu = closeSheets;
+
+window.handleOverlayClick = function () {
+  if (typeof window.hasUnreactedNotifications === "function" && window.hasUnreactedNotifications()) {
+    if (typeof window.toast === "function") {
+      window.toast("React with 🙏🏻 to the notification first!");
+    }
+    return;
+  }
+  closeSheets();
+};
+
+window.handleNotifClose = function () {
+  if (typeof window.hasUnreactedNotifications === "function" && window.hasUnreactedNotifications()) {
+    if (typeof window.toast === "function") {
+      window.toast("Tap 🙏🏻 on the notification so your screen becomes clear!");
+    }
+    return;
+  }
+  closeSheets();
+};
+
+function openMenu() {
+  closeSheets();
+  menuOpen = true;
+  wakeUp();
+  if (typeof window.syncSwitchAccountVisibility === 'function') {
+    window.syncSwitchAccountVisibility();
+  }
+  menuEl.classList.add('open');
+  overlayEl.classList.add('open');
+}
+window.openMenu = openMenu;
+
+window.openProfileHub = function (focusMode = '') {
+  closeSheets();
+  menuOpen = true;
+  if (typeof window.syncProfileHubData === 'function') window.syncProfileHubData(focusMode);
+  profileHubSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+};
+
+window.openAppSettingsSheet = function () {
+  closeSheets();
+  menuOpen = true;
+  if (typeof window.syncSettingsControls === 'function') window.syncSettingsControls();
+  appSettingsSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+};
+
+window.openAdminPrivateChat = function () {
+  closeSheets();
+  menuOpen = true;
+  if (typeof window.startAdminDmListener === 'function') window.startAdminDmListener();
+  if (typeof window.renderAdminDm === 'function') window.renderAdminDm();
+  adminDmSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+};
+
+window.openProposeUpdateSheet = function () {
+  closeSheets();
+  menuOpen = true;
+  if (typeof window.syncProposeUpdateSheet === 'function') window.syncProposeUpdateSheet();
+  proposeUpdateSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+};
+
+window.openAddAccountSheet = function () {
+  closeSheets();
+  menuOpen = true;
+  if (typeof window.resetAddAccountForm === 'function') window.resetAddAccountForm();
+  addAccountSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+};
+
+window.openSwitchAccountSheet = function () {
+  closeSheets();
+  menuOpen = true;
+  if (typeof window.renderSavedAccounts === 'function') window.renderSavedAccounts();
+  switchAccountSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+};
+
+window.openNotifs = function () {
+  closeSheets();
+  menuOpen = true;
+  if (typeof window.renderNotifications === 'function') window.renderNotifications();
+  notifSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+};
+
+window.openForum = function () {
+  closeSheets();
+  menuOpen = true;
+  forumSheetEl.classList.add('open');
+  overlayEl.classList.add('open');
+  if (typeof window.renderForum === 'function') window.renderForum();
+  setTimeout(() => forumInputEl.focus(), 180);
+};
+
+window.openAIChat = function (mode = 'teacher', presetPrompt = '') {
+  window.currentAiMode = mode;
+  closeSheets();
+  menuOpen = true;
+  const labels = {
+    teacher: "🤖 Delight's AI • Teacher",
+    learner: "🎓 Delight's AI • Learner",
+    helper: "✍️ Delight's AI • Helper"
+  };
+  aiTitleEl.innerText = labels[mode] || "🤖 Delight's AI";
+  aiChatEl.classList.add('open');
+  overlayEl.classList.add('open');
+  if (presetPrompt) {
+    aiInputEl.value = presetPrompt;
+    if (typeof window.sendAI === 'function') window.sendAI();
+  } else {
+    setTimeout(() => aiInputEl.focus(), 180);
+  }
+};
+window.closeAIChat = closeSheets;
+
+function startLongPress() {
+  longPressDone = false;
+  btn.classList.add('holding');
+  longHint.innerText = 'Hold... Opening Menu...';
+  longHint.classList.add('show');
+  const start = Date.now();
+  clearInterval(ringAnim);
+  ringAnim = setInterval(() => {
+    const p = Math.min(1, (Date.now() - start) / 1000);
+    ringCircle.style.strokeDashoffset = 226 - (226 * p);
+    if (p >= 1) clearInterval(ringAnim);
+  }, 16);
+
+  longPressTimer = setTimeout(() => {
+    longPressDone = true;
+    longHint.innerText = '✨ Menu Opened!';
+    if (navigator.vibrate) navigator.vibrate(60);
+    const r = btn.getBoundingClientRect();
+    for (let i = 0; i < 10; i++) {
+      createSparks(r.left + 31 + (Math.random() * 20 - 10), r.top + 31 + (Math.random() * 20 - 10));
+    }
+    openMenu();
+    setTimeout(() => longHint.classList.remove('show'), 700);
+  }, 1000);
+}
+
+function cancelLongPress() {
+  clearTimeout(longPressTimer);
+  clearInterval(ringAnim);
+  btn.classList.remove('holding');
+  longHint.classList.remove('show');
+  ringCircle.style.strokeDashoffset = 226;
+}
+
+btn.addEventListener('pointerdown', (e) => {
+  isDragging = true;
+  moved = 0;
+  startX = e.clientX - btnX;
+  startY = e.clientY - btnY;
+  btn.classList.add('dragging');
+  wakeUp();
+  startLongPress();
+});
+
+document.addEventListener('pointermove', (e) => {
+  if (!isDragging) return;
+  const nx = e.clientX - startX;
+  const ny = e.clientY - startY;
+  moved += Math.hypot(nx - btnX, ny - btnY);
+  if (moved > 8) cancelLongPress();
+  btnX = nx;
+  btnY = ny;
+  placeBtn();
+});
+
+document.addEventListener('pointerup', () => {
+  if (!isDragging) return;
+  isDragging = false;
+  btn.classList.remove('dragging');
+  cancelLongPress();
+  localStorage.setItem('delight_btn_pos', JSON.stringify({ x: btnX, y: btnY }));
+  if (moved < 8 && !longPressDone) {
+    window.openAIChat(window.currentAiMode || 'teacher');
+  }
+});
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  updateDoc,
+  addDoc,
+  onSnapshot,
+  collection,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import {
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app-check.js";
+import {
+  getAI,
+  getGenerativeModel,
+  GoogleAIBackend
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-ai.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCdWYE_9cCzoEhmK4RjHnoccsvXodBq96E",
+  authDomain: "delight-nursing.firebaseapp.com",
+  projectId: "delight-nursing",
+  storageBucket: "delight-nursing.firebasestorage.app",
+  messagingSenderId: "124143872414",
+  appId: "1:124143872414:web:d9d345bea133b20ff4ce8f",
+  measurementId: "G-9DRPWW3HEN"
+};
+
+const RECAPTCHA_ENTERPRISE_SITE_KEY = "6Lc8DzkuAAAAAPxI-IFUlNEtgdKV4r9eAiQwW86C";
+const ADMIN_EMAIL = "takemmpromise810@gmail.com";
+const ADMIN_DOC_ID = `email_${ADMIN_EMAIL.toLowerCase().replace(/[^a-z0-9]/g, "_")}`;
+const DEFAULT_ADMIN_PROPOSER = "Takem Promise";
+const LOGIN_LOGO_SRC = "20261129_131632.png";
+const BLANK_USER_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231E2430'/%3E%3Ccircle cx='50' cy='38' r='16' fill='%2394A3B8'/%3E%3Cpath d='M20 84c3-16 15-24 30-24s27 8 30 24' fill='%2394A3B8'/%3E%3C/svg%3E";
+const FORUM_WHITE_CHAT_ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23252934'/%3E%3Cpath d='M22 26c0-3.3 2.7-6 6-6h24c3.3 0 6 2.7 6 6v18c0 3.3-2.7 6-6 6H36l-9 8v-8h-1c-2.8 0-5-2.2-5-5V26z' fill='%23FFFFFF'/%3E%3C/svg%3E";
+const SESSION_STORAGE_KEY = "delight_session_v2";
+const SAVED_ACCOUNTS_KEY = "delight_saved_accounts_v1";
+const PHOTO_STORAGE_KEY = "delight_user_photo_v1";
+const FORUM_LOCAL_KEY = "delight_forum_posts_v1";
+const NOTIFS_LOCAL_KEY = "delight_notifs_v1";
+const REACTED_NOTIFS_KEY = "delight_reacted_notifs_v1";
+const DAILY_DELIGHT_KEY = "delight_daily_quote_v1";
+const AI_ANSWERED_FORUM_KEY = "delight_ai_answered_forum_v1";
+const APP_PREFS_KEY = "delight_app_prefs_v1";
+const VERSION_META_KEY = "delight_version_meta_v1";
+const PROPOSALS_LOCAL_KEY = "delight_proposals_v1";
+const ADMIN_DM_LOCAL_PREFIX = "delight_admin_dm_";
+const FIVE_MINUTES_MS = 5 * 60 * 1000;
+const FORTY_EIGHT_HOURS_MS = 48 * 60 * 60 * 1000;
+
+const app = initializeApp(firebaseConfig);
+
+if (RECAPTCHA_ENTERPRISE_SITE_KEY && !RECAPTCHA_ENTERPRISE_SITE_KEY.startsWith("YOUR_")) {
+  try {
+    initializeAppCheck(app, {
+      provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_ENTERPRISE_SITE_KEY),
+      isTokenAutoRefreshEnabled: true
+    });
+  } catch (err) {
+    console.warn("App Check init note:", err);
+  }
+}
+
+const auth = getAuth(app);
+const db = getFirestore(app);
+const ai = getAI(app, { backend: new GoogleAIBackend() });
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
+
+function formatFriendlyAuthError(err, fallback = "Unable to sign in. Please try again.") {
+  const code = String((err && err.code) || "").toLowerCase();
+  const rawMsg = String((err && err.message) || "").toLowerCase();
+  if (
+    code.includes("invalid-credential") ||
+    code.includes("wrong-password") ||
+    code.includes("user-not-found") ||
+    code.includes("invalid-email") ||
+    rawMsg.includes("invalid-credential") ||
+    rawMsg.includes("wrong-password") ||
+    rawMsg.includes("user-not-found")
+  ) {
+    return "Wrong email or password";
+  }
+  if (code.includes("network-request-failed") || rawMsg.includes("network")) {
+    return "Connection problem. Please check your internet and try again.";
+  }
+  if (code.includes("popup-closed-by-user")) {
+    return "Sign-in was cancelled.";
+  }
+  if (code.includes("too-many-requests")) {
+    return "Too many attempts. Please wait a moment and try again.";
+  }
+  return fallback;
+}
+
+async function generateGeminiText(promptText, systemPrompt) {
+  const candidates = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+  for (const modelName of candidates) {
+    try {
+      const model = getGenerativeModel(ai, {
+        model: modelName,
+        systemInstruction: systemPrompt
+      });
+      const res = await model.generateContent(promptText);
+      const out = res && res.response && typeof res.response.text === "function"
+        ? res.response.text().trim()
+        : "";
+      if (out) return out;
+    } catch (err) {
+      console.warn(`Auto AI fallback (${modelName}):`, err);
+    }
+  }
+  return "";
+}
+
+// PHOTO PICKER (CAMERA OR GALLERY) — NEUTRAL DEFAULT ON OTHER DEVICES, WHITE CHAT ICON ON FORUM, LOGIN LOGO UNTOUCHED
+const cameraInput = document.getElementById("cameraInput");
+const galleryInput = document.getElementById("galleryInput");
+const pickCameraBtn = document.getElementById("pickCameraBtn");
+const pickGalleryBtn = document.getElementById("pickGalleryBtn");
+const loginLogoImg = document.getElementById("loginLogoImg");
+const loginPhotoPreview = document.getElementById("loginPhotoPreview");
+const photoPickerStatus = document.getElementById("photoPickerStatus");
+const headerAvatarImg = document.getElementById("headerAvatarImg");
+const menuAvatarImg = document.getElementById("menuAvatarImg");
+const forumMyAvatar = document.getElementById("forumMyAvatar");
+const hubAvatarImg = document.getElementById("hubAvatarImg");
+
+let selectedPhotoDataUrl = localStorage.getItem(PHOTO_STORAGE_KEY) || "";
+let activeSession = null;
+let allKnownMembers = [];
+
+loginLogoImg.src = LOGIN_LOGO_SRC;
+forumMyAvatar.src = FORUM_WHITE_CHAT_ICON;
+
+function applyUserPhotoOnly(photoUrl) {
+  const hasCustomPhoto = Boolean(photoUrl && photoUrl.startsWith("data:image/"));
+  const userSrc = hasCustomPhoto ? photoUrl : BLANK_USER_AVATAR;
+  loginLogoImg.src = LOGIN_LOGO_SRC;
+  forumMyAvatar.src = FORUM_WHITE_CHAT_ICON;
+  loginPhotoPreview.src = userSrc;
+  headerAvatarImg.src = userSrc;
+  menuAvatarImg.src = userSrc;
+  hubAvatarImg.src = userSrc;
+  photoPickerStatus.innerText = hasCustomPhoto ? "Photo Selected ✓" : "Your Profile Photo";
+}
+
+applyUserPhotoOnly(selectedPhotoDataUrl);
+
+function triggerPhotoPick(source = "gallery") {
+  if (source === "camera") {
+    cameraInput.value = "";
+    cameraInput.click();
+  } else {
+    galleryInput.value = "";
+    galleryInput.click();
+  }
+}
+
+pickCameraBtn.addEventListener("click", () => triggerPhotoPick("camera"));
+pickGalleryBtn.addEventListener("click", () => triggerPhotoPick("gallery"));
+
+async function compressImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 260;
+        let { width, height } = img;
+        if (width > height && width > maxSide) {
+          height = Math.round((height * maxSide) / width);
+          width = maxSide;
+        } else if (height > maxSide) {
+          width = Math.round((width * maxSide) / height);
+          height = maxSide;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", 0.78));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleChosenPhoto(file) {
+  if (!file) return;
+  try {
+    const dataUrl = await compressImageFile(file);
+    selectedPhotoDataUrl = dataUrl;
+    localStorage.setItem(PHOTO_STORAGE_KEY, dataUrl);
+    applyUserPhotoOnly(dataUrl);
+    toast("Profile photo updated 📸");
+
+    if (activeSession && activeSession.id) {
+      activeSession.photoURL = dataUrl;
+      upsertSavedAccount(activeSession);
+      await setDoc(
+        doc(db, "users", activeSession.id),
+        { photoURL: dataUrl, updatedAt: serverTimestamp() },
+        { merge: true }
+      ).catch(() => {});
+    }
+  } catch {
+    toast("❌ Could not load photo");
+  }
+}
+
+cameraInput.addEventListener("change", (e) => handleChosenPhoto(e.target.files[0]));
+galleryInput.addEventListener("change", (e) => handleChosenPhoto(e.target.files[0]));
+
+// PROFILE HUB (IMAGE RIGHT, NAME & EMAIL LEFT, PHOTO/NAME EDIT, SETTINGS, ADMIN DM, PROPOSE UPDATE)
+const hubDisplayNameEl = document.getElementById("hubDisplayName");
+const hubDisplayEmailEl = document.getElementById("hubDisplayEmail");
+const hubPhotoBox = document.getElementById("hubPhotoBox");
+const hubNameBox = document.getElementById("hubNameBox");
+const hubNameInput = document.getElementById("hubNameInput");
+const hubEmailLockedInput = document.getElementById("hubEmailLockedInput");
+const saveHubNameBtn = document.getElementById("saveHubNameBtn");
+const hubCamBtn = document.getElementById("hubCamBtn");
+const hubGalBtn = document.getElementById("hubGalBtn");
+const hubAdminChatLabel = document.getElementById("hubAdminChatLabel");
+const hubAdminChatSub = document.getElementById("hubAdminChatSub");
+
+function getSelectedPeerForAdmin() {
+  const peers = getChatPeersForAdmin();
+  if (!peers.length) return { id: "guest_peer", name: "Member" };
+  if (selectedDmPeerId) {
+    const found = peers.find((p) => p.id === selectedDmPeerId);
+    if (found) return found;
+  }
+  return peers[0];
+}
+
+function syncProfileHubData(focusMode = "") {
+  const currentName = activeSession
+    ? (activeSession.name || (activeSession.email ? activeSession.email.split("@")[0] : "Member"))
+    : "DELIGHT STUDENT";
+  const currentEmail = activeSession && activeSession.email
+    ? activeSession.email
+    : "No email linked";
+  const adminFlag = activeSession && isAdminEmail(activeSession.email);
+
+  hubDisplayNameEl.innerText = currentName;
+  hubDisplayEmailEl.innerText = currentEmail;
+  hubNameInput.value = currentName;
+  hubEmailLockedInput.value = currentEmail;
+  applyUserPhotoOnly(selectedPhotoDataUrl || (activeSession && activeSession.photoURL) || "");
+
+  if (adminFlag) {
+    const peer = getSelectedPeerForAdmin();
+    hubAdminChatLabel.innerText = `Chat with ${peer.name}`;
+    hubAdminChatSub.innerText = "Private 1-on-1 conversation with this person";
+  } else {
+    hubAdminChatLabel.innerText = "Chat with admin";
+    hubAdminChatSub.innerText = "Private 1-on-1 conversation with admin only";
+  }
+
+  hubPhotoBox.classList.toggle("hidden", focusMode !== "photo");
+  hubNameBox.classList.toggle("hidden", focusMode !== "name");
+}
+window.syncProfileHubData = syncProfileHubData;
+
+window.openHubPhotoOptions = function () {
+  hubNameBox.classList.add("hidden");
+  hubPhotoBox.classList.toggle("hidden");
+};
+
+window.openHubNameEditor = function () {
+  hubPhotoBox.classList.add("hidden");
+  hubNameBox.classList.toggle("hidden");
+  if (!hubNameBox.classList.contains("hidden")) {
+    hubNameInput.focus();
+  }
+};
+
+hubCamBtn.addEventListener("click", () => {
+  hubPhotoBox.classList.add("hidden");
+  triggerPhotoPick("camera");
+});
+
+hubGalBtn.addEventListener("click", () => {
+  hubPhotoBox.classList.add("hidden");
+  triggerPhotoPick("gallery");
+});
+
+saveHubNameBtn.addEventListener("click", async () => {
+  const nextName = hubNameInput.value.trim();
+  if (!nextName) return toast("Enter a name first");
+  if (!activeSession) return;
+
+  activeSession.name = nextName;
+  localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(activeSession));
+  upsertSavedAccount(activeSession);
+  applyTierUI({ ...activeSession, tier: activeSession.tier || "classic" });
+  syncProfileHubData("");
+  hubNameBox.classList.add("hidden");
+  toast("Name updated ✓");
+
+  try {
+    await setDoc(
+      doc(db, "users", activeSession.id),
+      { name: nextName, updatedAt: serverTimestamp() },
+      { merge: true }
+    );
+  } catch {}
+});
+
+// APPLICATION SETTINGS (LANGUAGE & DARK / LIGHT / SYSTEM THEME)
+const langSelect = document.getElementById("langSelect");
+const themeSelect = document.getElementById("themeSelect");
+const saveSettingsBtn = document.getElementById("saveSettingsBtn");
+
+function getAppPrefs() {
+  try {
+    return JSON.parse(localStorage.getItem(APP_PREFS_KEY) || '{"lang":"en","theme":"dark"}');
+  } catch {
+    return { lang: "en", theme: "dark" };
+  }
+}
+
+function applyLanguageStrings(lang) {
+  const isFr = lang === "fr";
+  document.getElementById("heroFocusTag").innerText = isFr ? "✨ OBJECTIF DU JOUR" : "✨ TODAY'S FOCUS";
+  document.getElementById("heroTitle").innerHTML = isFr
+    ? "Apprenez la Pharmacie<br>Sans Peur."
+    : "Learn Pharmacy<br>Without Fear.";
+  document.getElementById("heroDesc").innerText = isFr
+    ? "Notes courtes, explications claires et IA calme pour étudier sans distraction."
+    : "Short notes, clear breakdowns, and smart AI that explains like a calm tutor. No noise—just focused study.";
+  document.getElementById("continueTitle").innerText = isFr ? "Continuer l'apprentissage" : "Continue Learning";
+  document.getElementById("subjectsTitle").innerText = isFr ? "Vos Matières" : "Your Subjects";
+  document.getElementById("dailyHeadingLabel").innerText = isFr ? "Délice du Jour" : "Delight of the Day";
+}
+
+function applyAppPrefs() {
+  const prefs = getAppPrefs();
+  let effectiveTheme = prefs.theme || "dark";
+  if (effectiveTheme === "system") {
+    effectiveTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+      ? "light"
+      : "dark";
+  }
+  document.body.classList.toggle("theme-light", effectiveTheme === "light");
+  applyLanguageStrings(prefs.lang || "en");
+}
+
+function syncSettingsControls() {
+  const prefs = getAppPrefs();
+  langSelect.value = prefs.lang || "en";
+  themeSelect.value = prefs.theme || "dark";
+}
+window.syncSettingsControls = syncSettingsControls;
+
+saveSettingsBtn.addEventListener("click", () => {
+  const nextPrefs = {
+    lang: langSelect.value || "en",
+    theme: themeSelect.value || "dark"
+  };
+  localStorage.setItem(APP_PREFS_KEY, JSON.stringify(nextPrefs));
+  applyAppPrefs();
+  toast("Settings saved ✓");
+  window.openProfileHub();
+});
+
+if (window.matchMedia) {
+  window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+    if (getAppPrefs().theme === "system") applyAppPrefs();
+  });
+}
+applyAppPrefs();
+
+// PRIVATE 1-ON-1 CHAT WITH ADMIN / PERSON
+const adminDmMessagesEl = document.getElementById("adminDmMessages");
+const adminDmInputEl = document.getElementById("adminDmInput");
+const adminDmTitleEl = document.getElementById("adminDmTitle");
+const adminDmSubEl = document.getElementById("adminDmSub");
+const adminDmUserBarEl = document.getElementById("adminDmUserBar");
+
+let unsubAdminDm = null;
+let adminDmList = [];
+let selectedDmPeerId = "";
+
+function getChatPeersForAdmin() {
+  const map = new Map();
+  allKnownMembers.forEach((m) => {
+    if (m && m.id && !isAdminEmail(m.email)) {
+      map.set(m.id, {
+        id: m.id,
+        name: m.name || (m.email ? m.email.split("@")[0] : m.id)
+      });
+    }
+  });
+  getSavedAccounts().forEach((a) => {
+    if (a && a.id && !isAdminEmail(a.email) && !map.has(a.id)) {
+      map.set(a.id, {
+        id: a.id,
+        name: a.name || (a.email ? a.email.split("@")[0] : a.id)
+      });
+    }
+  });
+  return Array.from(map.values());
+}
+
+function getDmThreadId() {
+  if (!activeSession) return "admin_dm_guest";
+  if (isAdminEmail(activeSession.email)) {
+    const peer = getSelectedPeerForAdmin();
+    selectedDmPeerId = peer.id;
+    return `admin_dm_${peer.id}`;
+  }
+  return `admin_dm_${activeSession.id}`;
+}
+
+async function sendPrivateMessageToAdminThread(messageText, senderName = "Delight's AI") {
+  const adminThreadId = `admin_dm_${ADMIN_DOC_ID}`;
+  const nowMs = Date.now();
+  const item = {
+    senderId: "delight_ai_bot",
+    senderName,
+    text: messageText,
+    createdAtMs: nowMs
+  };
+  let existing = [];
+  try {
+    existing = JSON.parse(localStorage.getItem(ADMIN_DM_LOCAL_PREFIX + adminThreadId) || "[]");
+  } catch {
+    existing = [];
+  }
+  existing.push(item);
+  localStorage.setItem(ADMIN_DM_LOCAL_PREFIX + adminThreadId, JSON.stringify(existing));
+
+  if (getDmThreadId() === adminThreadId) {
+    adminDmList = existing;
+    renderAdminDm();
+  }
+
+  try {
+    await addDoc(collection(db, "admin_chats", adminThreadId, "messages"), {
+      ...item,
+      createdAt: serverTimestamp()
+    });
+  } catch {}
+}
+
+function syncAdminDmHeader() {
+  const adminFlag = activeSession && isAdminEmail(activeSession.email);
+  if (adminFlag) {
+    const peers = getChatPeersForAdmin();
+    adminDmUserBarEl.classList.toggle("hidden", peers.length === 0);
+    if (peers.length > 0) {
+      const currentPeer = getSelectedPeerForAdmin();
+      adminDmTitleEl.innerText = `🛡️ Chat with ${currentPeer.name}`;
+      adminDmSubEl.innerText = `Private 1-on-1 conversation with ${currentPeer.name} only`;
+      adminDmUserBarEl.innerHTML = peers
+        .map(
+          (p) =>
+            `<button type="button" class="dmUserChip ${p.id === currentPeer.id ? "active" : ""}" data-peer-id="${escapeHtml(p.id)}">${escapeHtml(p.name)}</button>`
+        )
+        .join("");
+
+      adminDmUserBarEl.querySelectorAll(".dmUserChip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          selectedDmPeerId = chip.dataset.peerId;
+          syncProfileHubData("");
+          startAdminDmListener();
+        });
+      });
+    } else {
+      adminDmTitleEl.innerText = "🛡️ Chat with member";
+      adminDmSubEl.innerText = "No user threads yet";
+    }
+  } else {
+    adminDmUserBarEl.classList.add("hidden");
+    adminDmTitleEl.innerText = "🛡️ Chat with admin";
+    adminDmSubEl.innerText = "Private conversation with admin only";
+  }
+}
+
+function renderAdminDm() {
+  syncAdminDmHeader();
+  const myId = activeSession ? activeSession.id : "guest";
+  if (!adminDmList.length) {
+    adminDmMessagesEl.innerHTML = `<p style="font-size:12px;color:#94A3B8;padding:10px 0">Private conversation only. Send a message below.</p>`;
+    return;
+  }
+  const ordered = [...adminDmList].sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+  adminDmMessagesEl.innerHTML = ordered
+    .map((m) => {
+      const isMine = m.senderId === myId;
+      return `
+        <div class="forumPost ${isMine ? "mine" : ""}">
+          <div class="forumPostHead">
+            <span class="forumAuthor">${escapeHtml(m.senderName || "Member")}</span>
+            <span class="forumTierTag">${isMine ? "YOU" : (m.senderId === "delight_ai_bot" ? "AI" : (isAdminEmail(activeSession && activeSession.email) ? "MEMBER" : "ADMIN"))}</span>
+          </div>
+          <div class="forumBody">${escapeHtml(m.text || "").replace(/\n/g, "<br>")}</div>
+          <div class="forumTime">${formatSentDate(new Date(m.createdAtMs || Date.now()))}</div>
+        </div>
+      `;
+    })
+    .join("");
+  adminDmMessagesEl.scrollTop = adminDmMessagesEl.scrollHeight;
+}
+window.renderAdminDm = renderAdminDm;
+
+function startAdminDmListener() {
+  if (unsubAdminDm) { unsubAdminDm(); unsubAdminDm = null; }
+  const threadId = getDmThreadId();
+  try {
+    adminDmList = JSON.parse(localStorage.getItem(ADMIN_DM_LOCAL_PREFIX + threadId) || "[]");
+  } catch {
+    adminDmList = [];
+  }
+  renderAdminDm();
+
+  try {
+    unsubAdminDm = onSnapshot(
+      collection(db, "admin_chats", threadId, "messages"),
+      (snap) => {
+        const remote = [];
+        snap.forEach((d) => {
+          const data = d.data();
+          const ms = data.createdAt && data.createdAt.seconds
+            ? data.createdAt.seconds * 1000
+            : (data.createdAtMs || Date.now());
+          remote.push({ id: d.id, ...data, createdAtMs: ms });
+        });
+        if (remote.length > 0) {
+          adminDmList = remote;
+          localStorage.setItem(ADMIN_DM_LOCAL_PREFIX + threadId, JSON.stringify(adminDmList));
+        }
+        renderAdminDm();
+      },
+      () => renderAdminDm()
+    );
+  } catch {
+    renderAdminDm();
+  }
+}
+window.startAdminDmListener = startAdminDmListener;
+
+window.sendAdminDm = async function () {
+  const text = adminDmInputEl.value.trim();
+  if (!text || !activeSession) return;
+  const threadId = getDmThreadId();
+  const nowMs = Date.now();
+  const item = {
+    senderId: activeSession.id,
+    senderName: activeSession.name || activeSession.email || "Member",
+    text,
+    createdAtMs: nowMs
+  };
+  adminDmInputEl.value = "";
+  adminDmList.push(item);
+  localStorage.setItem(ADMIN_DM_LOCAL_PREFIX + threadId, JSON.stringify(adminDmList));
+  renderAdminDm();
+
+  try {
+    await addDoc(collection(db, "admin_chats", threadId, "messages"), {
+      ...item,
+      createdAt: serverTimestamp()
+    });
+  } catch {}
+};
+
+// PROPOSE AN UPDATE + VERSION / PROPOSED BY CREDIT (EDITABLE BY ADMIN)
+const faintVersionTextEl = document.getElementById("faintVersionText");
+const proposalTitleInput = document.getElementById("proposalTitleInput");
+const proposalByInput = document.getElementById("proposalByInput");
+const proposalDescInput = document.getElementById("proposalDescInput");
+const submitProposalBtn = document.getElementById("submitProposalBtn");
+const proposalsListEl = document.getElementById("proposalsList");
+const adminVersionEditorEl = document.getElementById("adminVersionEditor");
+const adminVersionNumInput = document.getElementById("adminVersionNumInput");
+const adminVersionDateInput = document.getElementById("adminVersionDateInput");
+const adminProposedByInput = document.getElementById("adminProposedByInput");
+const saveVersionMetaBtn = document.getElementById("saveVersionMetaBtn");
+
+const defaultVersionMeta = {
+  version: "version 1.0",
+  date: "30/11/2026",
+  proposedBy: DEFAULT_ADMIN_PROPOSER
+};
+
+let versionMeta = JSON.parse(localStorage.getItem(VERSION_META_KEY) || "null") || defaultVersionMeta;
+let proposalsList = JSON.parse(localStorage.getItem(PROPOSALS_LOCAL_KEY) || "[]");
+let unsubVersionMeta = null;
+let unsubProposals = null;
+
+function renderVersionCredit() {
+  const v = versionMeta.version || "version 1.0";
+  const d = versionMeta.date || "30/11/2026";
+  const p = versionMeta.proposedBy || DEFAULT_ADMIN_PROPOSER;
+  faintVersionTextEl.innerText = `${v} (${d}, proposed by ${p})`;
+}
+renderVersionCredit();
+
+function startVersionMetaListener() {
+  if (unsubVersionMeta) return;
+  try {
+    unsubVersionMeta = onSnapshot(doc(db, "app_meta", "version"), (snap) => {
+      if (snap.exists()) {
+        versionMeta = { ...defaultVersionMeta, ...snap.data() };
+        localStorage.setItem(VERSION_META_KEY, JSON.stringify(versionMeta));
+        renderVersionCredit();
+      }
+    });
+  } catch {}
+}
+
+function startProposalsListener() {
+  if (unsubProposals) return;
+  try {
+    unsubProposals = onSnapshot(collection(db, "update_proposals"), (snap) => {
+      const list = [];
+      snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+      if (list.length > 0) {
+        proposalsList = list;
+        localStorage.setItem(PROPOSALS_LOCAL_KEY, JSON.stringify(proposalsList));
+      }
+      renderProposals();
+    });
+  } catch {}
+}
+
+function renderProposals() {
+  const sorted = [...proposalsList].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+  if (!sorted.length) {
+    proposalsListEl.innerHTML = "";
+    return;
+  }
+  proposalsListEl.innerHTML = sorted
+    .map(
+      (pr) => `
+      <div class="notifItem">
+        <b>🚀 ${escapeHtml(pr.title || "Update Idea")}</b>
+        <small>${escapeHtml(pr.description || "")}</small>
+        <div class="forumTime">Proposed by ${escapeHtml(pr.proposedBy || DEFAULT_ADMIN_PROPOSER)} • ${formatSentDate(new Date(pr.createdAtMs || Date.now()))}</div>
+      </div>
+    `
+    )
+    .join("");
+}
+
+function syncProposeUpdateSheet() {
+  const adminFlag = activeSession && isAdminEmail(activeSession.email);
+  proposalByInput.value = activeSession && activeSession.name
+    ? activeSession.name
+    : DEFAULT_ADMIN_PROPOSER;
+  adminVersionEditorEl.classList.toggle("hidden", !adminFlag);
+  adminVersionNumInput.value = versionMeta.version || "version 1.0";
+  adminVersionDateInput.value = versionMeta.date || "30/11/2026";
+  adminProposedByInput.value = versionMeta.proposedBy || DEFAULT_ADMIN_PROPOSER;
+  renderProposals();
+}
+window.syncProposeUpdateSheet = syncProposeUpdateSheet;
+
+submitProposalBtn.addEventListener("click", async () => {
+  const title = proposalTitleInput.value.trim();
+  const description = proposalDescInput.value.trim();
+  const proposedBy = proposalByInput.value.trim() || DEFAULT_ADMIN_PROPOSER;
+  if (!title || !description) return toast("Fill update idea and details");
+
+  submitProposalBtn.disabled = true;
+  const nowMs = Date.now();
+  const entry = {
+    title,
+    description,
+    proposedBy,
+    createdAtMs: nowMs
+  };
+  proposalTitleInput.value = "";
+  proposalDescInput.value = "";
+  proposalsList.push(entry);
+  localStorage.setItem(PROPOSALS_LOCAL_KEY, JSON.stringify(proposalsList));
+  renderProposals();
+
+  try {
+    await addDoc(collection(db, "update_proposals"), {
+      ...entry,
+      createdAt: serverTimestamp()
+    });
+  } catch {}
+  submitProposalBtn.disabled = false;
+  toast("Update proposal submitted 🚀");
+});
+
+saveVersionMetaBtn.addEventListener("click", async () => {
+  if (!activeSession || !isAdminEmail(activeSession.email)) return;
+  versionMeta = {
+    version: adminVersionNumInput.value.trim() || "version 1.0",
+    date: adminVersionDateInput.value.trim() || "30/11/2026",
+    proposedBy: adminProposedByInput.value.trim() || DEFAULT_ADMIN_PROPOSER
+  };
+  localStorage.setItem(VERSION_META_KEY, JSON.stringify(versionMeta));
+  renderVersionCredit();
+  try {
+    await setDoc(doc(db, "app_meta", "version"), {
+      ...versionMeta,
+      updatedAt: serverTimestamp()
+    });
+  } catch {}
+  toast("Version credit updated ✓");
+});
+
+// MULTI-ACCOUNT STORAGE ("Add Account", "Switch Account" & Smart Logout)
+function getSavedAccounts() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVED_ACCOUNTS_KEY) || "[]");
+    return Array.isArray(raw) ? raw : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveAccountsList(list) {
+  localStorage.setItem(SAVED_ACCOUNTS_KEY, JSON.stringify(list));
+}
+
+function upsertSavedAccount(accountObj) {
+  if (!accountObj || !accountObj.id) return;
+  const list = getSavedAccounts();
+  const idx = list.findIndex((item) => item.id === accountObj.id);
+  const existing = idx >= 0 ? list[idx] : {};
+  const merged = {
+    ...existing,
+    ...accountObj,
+    photoURL: (accountObj.photoURL && accountObj.photoURL.startsWith("data:image/"))
+      ? accountObj.photoURL
+      : (existing.photoURL && existing.photoURL.startsWith("data:image/") ? existing.photoURL : "")
+  };
+  if (idx >= 0) {
+    list[idx] = merged;
+  } else {
+    list.push(merged);
+  }
+  saveAccountsList(list);
+  syncSwitchAccountVisibility();
+  syncLogoutSubtext();
+}
+
+const menuAddAccountBtn = document.getElementById("menuAddAccountBtn");
+const menuSwitchAccountBtn = document.getElementById("menuSwitchAccountBtn");
+const switchAccountSub = document.getElementById("switchAccountSub");
+const savedAccountsListEl = document.getElementById("savedAccountsList");
+const logoutSubTextEl = document.getElementById("logoutSubText");
+
+function syncSwitchAccountVisibility() {
+  const list = getSavedAccounts();
+  if (list.length > 1) {
+    menuSwitchAccountBtn.classList.remove("hidden");
+    switchAccountSub.innerText = `${list.length} saved accounts • Tap to switch`;
+  } else {
+    menuSwitchAccountBtn.classList.add("hidden");
+  }
+}
+window.syncSwitchAccountVisibility = syncSwitchAccountVisibility;
+
+function syncLogoutSubtext() {
+  const list = getSavedAccounts();
+  const currentId = activeSession ? activeSession.id : "";
+  const others = list.filter((a) => a.id !== currentId);
+  if (others.length > 0) {
+    logoutSubTextEl.innerText = "Removes this account & opens another saved account";
+  } else {
+    logoutSubTextEl.innerText = "Sign out of your study session";
+  }
+}
+
+function renderSavedAccounts() {
+  const list = getSavedAccounts();
+  const currentId = activeSession ? activeSession.id : "";
+  if (list.length === 0) {
+    savedAccountsListEl.innerHTML = `<p style="font-size:12px;color:#94A3B8;padding:10px 0">No saved accounts yet.</p>`;
+    return;
+  }
+  savedAccountsListEl.innerHTML = list
+    .map((acc) => {
+      const isCurrent = acc.id === currentId;
+      const label = escapeHtml(acc.name || (acc.email ? acc.email.split("@")[0] : "Account"));
+      const detail = escapeHtml(acc.email || (acc.phone ? acc.phone : "Member"));
+      const tier = escapeHtml((acc.tier || (isAdminEmail(acc.email) ? "PREMIUM" : "CLASSIC")).toUpperCase());
+      const av = escapeHtml((acc.photoURL && acc.photoURL.startsWith("data:image/")) ? acc.photoURL : BLANK_USER_AVATAR);
+      return `
+        <div class="acctCard ${isCurrent ? "activeAcct" : ""}" data-acct-id="${escapeHtml(acc.id)}">
+          <img src="${av}" alt="${label}">
+          <div class="acctCardInfo">
+            <b>${label}</b>
+            <small>${detail} • ${tier}</small>
+          </div>
+          <span class="acctTag">${isCurrent ? "ACTIVE" : "SWITCH"}</span>
+        </div>
+      `;
+    })
+    .join("");
+
+  savedAccountsListEl.querySelectorAll(".acctCard").forEach((cardEl) => {
+    cardEl.addEventListener("click", () => {
+      const targetId = cardEl.dataset.acctId;
+      const chosen = getSavedAccounts().find((a) => a.id === targetId);
+      if (!chosen) return;
+      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(chosen));
+      if (chosen.photoURL && chosen.photoURL.startsWith("data:image/")) {
+        selectedPhotoDataUrl = chosen.photoURL;
+        localStorage.setItem(PHOTO_STORAGE_KEY, chosen.photoURL);
+      }
+      applyUserPhotoOnly(chosen.photoURL || "");
+      closeSheets();
+      lastGreetedKey = null;
+      enterDashboard(chosen);
+    });
+  });
+}
+window.renderSavedAccounts = renderSavedAccounts;
+
+menuAddAccountBtn.addEventListener("click", () => window.openAddAccountSheet());
+menuSwitchAccountBtn.addEventListener("click", () => window.openSwitchAccountSheet());
+
+// ADD ACCOUNT FORM HANDLERS
+const addTabLogin = document.getElementById("addTabLogin");
+const addTabCreate = document.getElementById("addTabCreate");
+const addEmailForm = document.getElementById("addEmailForm");
+const addEmailInput = document.getElementById("addEmail");
+const addPassInput = document.getElementById("addPass");
+const addEmailBtn = document.getElementById("addEmailBtn");
+const addCreateForm = document.getElementById("addCreateForm");
+const addRegName = document.getElementById("addRegName");
+const addRegPhone = document.getElementById("addRegPhone");
+const addRegEmail = document.getElementById("addRegEmail");
+const addSendCodeBtn = document.getElementById("addSendCodeBtn");
+const addCodeStep = document.getElementById("addCodeStep");
+const addCodeHint = document.getElementById("addCodeHint");
+const addCodeInput = document.getElementById("addCodeInput");
+const addVerifyEnterBtn = document.getElementById("addVerifyEnterBtn");
+const addGoogleBtn = document.getElementById("addGoogleBtn");
+const addMsgEl = document.getElementById("addMsg");
+
+let addCodeValue = "";
+let addPendingUser = null;
+
+function setAddMsg(text, isError = false) {
+  addMsgEl.innerText = text;
+  addMsgEl.style.color = isError ? "#FF5252" : "#FFD700";
+}
+
+function resetAddAccountForm() {
+  addEmailInput.value = "";
+  addPassInput.value = "";
+  addRegName.value = "";
+  addRegPhone.value = "";
+  addRegEmail.value = "";
+  addCodeInput.value = "";
+  addCodeValue = "";
+  addPendingUser = null;
+  addCodeStep.classList.add("hidden");
+  addCodeHint.innerText = "";
+  setAddMsg("");
+}
+window.resetAddAccountForm = resetAddAccountForm;
+
+addTabLogin.addEventListener("click", () => {
+  addTabLogin.classList.add("active");
+  addTabCreate.classList.remove("active");
+  addEmailForm.classList.remove("hidden");
+  addCreateForm.classList.add("hidden");
+  setAddMsg("");
+});
+
+addTabCreate.addEventListener("click", () => {
+  addTabCreate.classList.add("active");
+  addTabLogin.classList.remove("active");
+  addEmailForm.classList.add("hidden");
+  addCreateForm.classList.remove("hidden");
+  setAddMsg("");
+});
+
+function activateAddedSession(sessionObj) {
+  if (activeSession) upsertSavedAccount(activeSession);
+  upsertSavedAccount(sessionObj);
+  localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessionObj));
+  resetAddAccountForm();
+  closeSheets();
+  lastGreetedKey = null;
+  enterDashboard(sessionObj);
+  toast(`Added & switched to ${sessionObj.name} ✨`);
+}
+
+addEmailForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const em = addEmailInput.value.trim();
+  const pw = addPassInput.value;
+  if (!em || !pw) return setAddMsg("❌ Fill Email & Password", true);
+  addEmailBtn.disabled = true;
+  setAddMsg("Signing in to account...");
+  try {
+    const cred = await signInWithEmailAndPassword(auth, em, pw);
+    const u = cred.user;
+    const cleanEmail = (u.email || em).toLowerCase();
+    activateAddedSession({
+      id: `email_${cleanEmail.replace(/[^a-z0-9]/g, "_")}`,
+      name: u.displayName || cleanEmail.split("@")[0],
+      email: u.email || em,
+      phone: "",
+      photoURL: selectedPhotoDataUrl || "",
+      accessType: "member"
+    });
+  } catch (err) {
+    setAddMsg("❌ " + formatFriendlyAuthError(err), true);
+  } finally {
+    addEmailBtn.disabled = false;
+  }
+});
+
+addSendCodeBtn.addEventListener("click", () => {
+  const name = addRegName.value.trim();
+  const phone = addRegPhone.value.trim();
+  const email = addRegEmail.value.trim();
+  if (!name || !phone || !email) {
+    return setAddMsg("❌ Enter Name, Phone Number & Email", true);
+  }
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  addCodeValue = code;
+  addPendingUser = { name, phone, email };
+  addCodeStep.classList.remove("hidden");
+  addCodeHint.innerText = `🔐 6-digit code for ${email}: ${code} — enter below to add.`;
+  setAddMsg("📩 Enter the 6-digit code below!");
+  addCodeInput.focus();
+});
+
+addVerifyEnterBtn.addEventListener("click", async () => {
+  const entered = addCodeInput.value.trim();
+  if (!addCodeValue || !addPendingUser) return setAddMsg("❌ Tap 'Send 6-Digit Code' first", true);
+  if (entered !== addCodeValue) return setAddMsg("❌ Incorrect 6-digit code", true);
+
+  addVerifyEnterBtn.disabled = true;
+  const cleanEmail = addPendingUser.email.toLowerCase();
+  const sessionObj = {
+    id: `email_${cleanEmail.replace(/[^a-z0-9]/g, "_")}`,
+    name: addPendingUser.name,
+    phone: addPendingUser.phone,
+    email: addPendingUser.email,
+    photoURL: selectedPhotoDataUrl || "",
+    accessType: "member"
+  };
+
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, addPendingUser.email, `Delight#${addCodeValue}`);
+    if (cred.user) await updateProfile(cred.user, { displayName: addPendingUser.name });
+  } catch {}
+
+  addVerifyEnterBtn.disabled = false;
+  activateAddedSession(sessionObj);
+});
+
+addGoogleBtn.addEventListener("click", async () => {
+  addGoogleBtn.disabled = true;
+  setAddMsg("Opening Google sign-in...");
+  try {
+    const cred = await signInWithPopup(auth, googleProvider);
+    const u = cred.user;
+    const cleanEmail = (u.email || "").toLowerCase();
+    activateAddedSession({
+      id: cleanEmail ? `email_${cleanEmail.replace(/[^a-z0-9]/g, "_")}` : u.uid,
+      name: u.displayName || (cleanEmail ? cleanEmail.split("@")[0] : "Google User"),
+      email: u.email || "",
+      phone: "",
+      photoURL: selectedPhotoDataUrl || "",
+      accessType: "member"
+    });
+  } catch (err) {
+    setAddMsg("❌ " + formatFriendlyAuthError(err, "Google sign-in could not be completed."), true);
+  } finally {
+    addGoogleBtn.disabled = false;
+  }
+});
+
+// ADMIN-ONLY NOTIFICATIONS (HEADING + BODY) WITH MANDATORY 🙏🏻 REACTION & BLUR LOCK
+const notifListEl = document.getElementById("notifList");
+const adminNotifCreator = document.getElementById("adminNotifCreator");
+const notifHeadingInput = document.getElementById("notifHeadingInput");
+const notifBodyInput = document.getElementById("notifBodyInput");
+const sendAdminNotifBtn = document.getElementById("sendAdminNotifBtn");
+const bellCountEl = document.getElementById("bellCount");
+const notifLockBanner = document.getElementById("notifLockBanner");
+const notifHelperSub = document.getElementById("notifHelperSub");
+
+let notificationsList = JSON.parse(localStorage.getItem(NOTIFS_LOCAL_KEY) || "[]");
+let unsubNotifs = null;
+
+function getReactedMap() {
+  try {
+    return JSON.parse(localStorage.getItem(REACTED_NOTIFS_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveReactedMap(map) {
+  localStorage.setItem(REACTED_NOTIFS_KEY, JSON.stringify(map));
+}
+
+function hasUnreactedNotifications() {
+  if (!activeSession || !notificationsList.length) return false;
+  const reacted = getReactedMap()[activeSession.id] || {};
+  return notificationsList.some((n) => n && n.id && !reacted[n.id]);
+}
+window.hasUnreactedNotifications = hasUnreactedNotifications;
+
+function syncNotificationBlurLock() {
+  const locked = hasUnreactedNotifications();
+  document.body.classList.toggle("notif-locked", locked);
+  notifLockBanner.classList.toggle("hidden", !locked);
+  const unreactedCount = !activeSession
+    ? 0
+    : notificationsList.filter((n) => n && n.id && !(getReactedMap()[activeSession.id] || {})[n.id]).length;
+  bellCountEl.innerText = String(unreactedCount > 0 ? unreactedCount : notificationsList.length);
+}
+
+function renderNotifications() {
+  const adminFlag = activeSession && isAdminEmail(activeSession.email);
+  adminNotifCreator.classList.toggle("hidden", !adminFlag);
+
+  const reacted = activeSession ? (getReactedMap()[activeSession.id] || {}) : {};
+  const hasAnyUnreacted = notificationsList.some((n) => n && n.id && !reacted[n.id]);
+
+  if (adminFlag) {
+    notifHelperSub.innerText = "Admin mode: Type HEADING & BODY to send to everyone";
+  } else if (hasAnyUnreacted) {
+    notifHelperSub.innerText = "Tap 🙏🏻 to react and return screen to normal";
+  } else {
+    notifHelperSub.innerText = "Waiting to receive a notification";
+  }
+
+  if (!notificationsList.length) {
+    notifListEl.innerHTML = `<p style="font-size:12px;color:#94A3B8;margin-top:12px">${
+      adminFlag ? "No notifications sent yet." : "Waiting to receive a notification..."
+    }</p>`;
+    syncNotificationBlurLock();
+    return;
+  }
+
+  const ordered = [...notificationsList].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+  notifListEl.innerHTML = ordered
+    .map((n) => {
+      const isReacted = Boolean(reacted[n.id]);
+      const prayCount = Number(n.prayCount || 0) + (isReacted ? 1 : 0);
+      return `
+        <div class="notifItem ${isReacted ? "" : "unreacted"}">
+          <b>${escapeHtml(n.heading || "HEADING")}</b>
+          <small>${escapeHtml(n.body || "").replace(/\n/g, "<br>")}</small>
+          <div class="notifFooter">
+            <span style="font-size:10.5px;color:${isReacted ? "#94A3B8" : "#FFD700"};font-weight:700">
+              ${isReacted ? "Reacted 🙏🏻" : "Required: Tap 🙏🏻 to restore screen"}
+            </span>
+            <button type="button" class="prayBtn ${isReacted ? "done" : ""}" data-nid="${escapeHtml(n.id)}">
+              🙏🏻 ${prayCount > 0 ? prayCount : ""}
+            </button>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  notifListEl.querySelectorAll(".prayBtn").forEach((btnEl) => {
+    btnEl.addEventListener("click", async () => {
+      if (!activeSession) return;
+      const nid = btnEl.dataset.nid;
+      const allMap = getReactedMap();
+      const userMap = allMap[activeSession.id] || {};
+      if (userMap[nid]) {
+        toast("Already reacted 🙏🏻");
+        return;
+      }
+      userMap[nid] = Date.now();
+      allMap[activeSession.id] = userMap;
+      saveReactedMap(allMap);
+      renderNotifications();
+      toast("Thank you for reacting 🙏🏻");
+
+      const target = notificationsList.find((item) => item.id === nid);
+      if (target) {
+        const nextCount = Number(target.prayCount || 0) + 1;
+        target.prayCount = nextCount;
+        localStorage.setItem(NOTIFS_LOCAL_KEY, JSON.stringify(notificationsList));
+        updateDoc(doc(db, "notifications", nid), { prayCount: nextCount }).catch(() => {});
+      }
+    });
+  });
+
+  syncNotificationBlurLock();
+}
+window.renderNotifications = renderNotifications;
+
+function startNotificationsListener() {
+  if (unsubNotifs) return;
+  try {
+    unsubNotifs = onSnapshot(
+      collection(db, "notifications"),
+      (snap) => {
+        const list = [];
+        snap.forEach((d) => {
+          const data = d.data();
+          const ms = data.createdAt && data.createdAt.seconds
+            ? data.createdAt.seconds * 1000
+            : (data.createdAtMs || Date.now());
+          list.push({ id: d.id, ...data, createdAtMs: ms });
+        });
+        notificationsList = list;
+        localStorage.setItem(NOTIFS_LOCAL_KEY, JSON.stringify(notificationsList));
+        renderNotifications();
+      },
+      () => {
+        renderNotifications();
+      }
+    );
+  } catch {
+    renderNotifications();
+  }
+}
+
+sendAdminNotifBtn.addEventListener("click", async () => {
+  if (!activeSession || !isAdminEmail(activeSession.email)) {
+    return toast("Only Admin can send notifications");
+  }
+  const heading = notifHeadingInput.value.trim();
+  const body = notifBodyInput.value.trim();
+  if (!heading || !body) {
+    return toast("Fill both HEADING and BODY");
+  }
+  sendAdminNotifBtn.disabled = true;
+  const nowMs = Date.now();
+  const localId = "notif_" + nowMs;
+  const newNotif = {
+    id: localId,
+    heading,
+    body,
+    prayCount: 0,
+    createdAtMs: nowMs
+  };
+
+  notifHeadingInput.value = "";
+  notifBodyInput.value = "";
+
+  try {
+    const docRef = await addDoc(collection(db, "notifications"), {
+      heading,
+      body,
+      prayCount: 0,
+      createdBy: ADMIN_EMAIL,
+      createdAtMs: nowMs,
+      createdAt: serverTimestamp()
+    });
+    newNotif.id = docRef.id;
+  } catch {
+    notificationsList.push(newNotif);
+    localStorage.setItem(NOTIFS_LOCAL_KEY, JSON.stringify(notificationsList));
+    renderNotifications();
+  }
+
+  sendAdminNotifBtn.disabled = false;
+  toast("Notification sent to everyone 📢");
+});
+
+// DELIGHT OF THE DAY (EXPIRES AFTER 48H + AUTO AI AFTER 48H EMPTY + PRIVATE ADMIN DM)
+const dailyQuoteTextEl = document.getElementById("dailyQuoteText");
+const dailyExpiryTextEl = document.getElementById("dailyExpiryText");
+const dailyAdminBoxEl = document.getElementById("dailyAdminBox");
+const dailyInputEl = document.getElementById("dailyInput");
+const publishDailyBtn = document.getElementById("publishDailyBtn");
+let unsubDaily = null;
+let currentDailyRecord = null;
+let isGeneratingAutoDaily = false;
+
+try {
+  currentDailyRecord = JSON.parse(localStorage.getItem(DAILY_DELIGHT_KEY) || "null");
+} catch {
+  currentDailyRecord = null;
+}
+
+const FALLBACK_DELIGHTS = [
+  "Master one mechanism at a time: understanding why a drug acts makes dosage and side effects click naturally.",
+  "Active recall beats passive re-reading—close your notes for 60 seconds and explain the concept out loud.",
+  "Clinical safety starts with calm checking: dose, route, patient, and clear reasoning every single time."
+];
+
+async function runAutoDailyDelightIfNeeded() {
+  if (!activeSession || isGeneratingAutoDaily) return;
+  const now = Date.now();
+  const hasActive =
+    currentDailyRecord &&
+    currentDailyRecord.message &&
+    Number(currentDailyRecord.expiresAtMs || 0) > now;
+  if (hasActive) return;
+
+  const emptySinceMs = Number(
+    (currentDailyRecord && currentDailyRecord.emptySinceMs) ||
+    (currentDailyRecord && currentDailyRecord.expiresAtMs) ||
+    now
+  );
+
+  if (!currentDailyRecord || !currentDailyRecord.emptySinceMs) {
+    currentDailyRecord = {
+      ...(currentDailyRecord || {}),
+      message: "",
+      expiresAtMs: 0,
+      emptySinceMs: now,
+      autoPostedForEmptyWindow: false
+    };
+    localStorage.setItem(DAILY_DELIGHT_KEY, JSON.stringify(currentDailyRecord));
+    return;
+  }
+
+  if (currentDailyRecord.autoPostedForEmptyWindow) return;
+  if (now - emptySinceMs < FORTY_EIGHT_HOURS_MS) return;
+
+  isGeneratingAutoDaily = true;
+  try {
+    const generated = await generateGeminiText(
+      "Write one short, encouraging, high-clarity study quote (1-2 sentences, under 35 words) for nursing, pharmacy, and biomedical students. No quotation marks.",
+      "You are Delight's AI writing a concise daily study inspiration note."
+    );
+    const finalQuote = generated || FALLBACK_DELIGHTS[Math.floor(Math.random() * FALLBACK_DELIGHTS.length)];
+    const expiresAtMs = now + FORTY_EIGHT_HOURS_MS;
+
+    currentDailyRecord = {
+      message: finalQuote,
+      createdAtMs: now,
+      expiresAtMs,
+      postedByAi: true,
+      autoPostedForEmptyWindow: true,
+      emptySinceMs: 0
+    };
+    localStorage.setItem(DAILY_DELIGHT_KEY, JSON.stringify(currentDailyRecord));
+    renderDailyDelight();
+
+    try {
+      await setDoc(
+        doc(db, "daily_delight", "current"),
+        {
+          message: finalQuote,
+          createdAtMs: now,
+          expiresAtMs,
+          postedByAi: true,
+          updatedBy: "Delight's AI",
+          updatedAt: serverTimestamp()
+        },
+        { merge: true }
+      );
+    } catch {}
+
+    await sendPrivateMessageToAdminThread(
+      `🌟 Delight of the Day had been empty for 48 hours, so I posted this automatically for the next 48 hours:\n"${finalQuote}"`,
+      "Delight's AI"
+    );
+  } finally {
+    isGeneratingAutoDaily = false;
+  }
+}
+
+function renderDailyDelight() {
+  const adminFlag = activeSession && isAdminEmail(activeSession.email);
+  dailyAdminBoxEl.classList.toggle("hidden", !adminFlag);
+
+  const now = Date.now();
+  const hasValidPost =
+    currentDailyRecord &&
+    currentDailyRecord.message &&
+    Number(currentDailyRecord.expiresAtMs || 0) > now;
+
+  if (hasValidPost) {
+    const cleanQuote = String(currentDailyRecord.message).replace(/^"|"$/g, "");
+    dailyQuoteTextEl.innerText = `"${cleanQuote}"`;
+    const hoursLeft = Math.max(
+      1,
+      Math.ceil((Number(currentDailyRecord.expiresAtMs) - now) / (60 * 60 * 1000))
+    );
+    const byTag = currentDailyRecord.postedByAi ? " • Auto-posted by Delight's AI" : "";
+    dailyExpiryTextEl.innerText = `Expires in ~${hoursLeft}h (48h window)${byTag}`;
+  } else {
+    if (currentDailyRecord && !currentDailyRecord.emptySinceMs) {
+      currentDailyRecord = {
+        message: "",
+        expiresAtMs: 0,
+        emptySinceMs: now,
+        autoPostedForEmptyWindow: false
+      };
+      localStorage.setItem(DAILY_DELIGHT_KEY, JSON.stringify(currentDailyRecord));
+    }
+    dailyQuoteTextEl.innerText = adminFlag
+      ? "input the delight of the day"
+      : "No active Delight of the Day right now (expired after 48 hours).";
+    dailyExpiryTextEl.innerText = "";
+  }
+}
+
+setInterval(() => {
+  if (activeSession) {
+    renderDailyDelight();
+    runAutoDailyDelightIfNeeded();
+  }
+}, 60000);
+
+function startDailyDelightListener() {
+  if (unsubDaily) return;
+  try {
+    unsubDaily = onSnapshot(
+      doc(db, "daily_delight", "current"),
+      (snap) => {
+        if (snap.exists() && snap.data().message) {
+          const data = snap.data();
+          const createdAtMs = data.createdAtMs || (data.updatedAt && data.updatedAt.seconds ? data.updatedAt.seconds * 1000 : Date.now());
+          const expiresAtMs = data.expiresAtMs || (createdAtMs + FORTY_EIGHT_HOURS_MS);
+          currentDailyRecord = {
+            message: String(data.message).replace(/^"|"$/g, ""),
+            createdAtMs,
+            expiresAtMs,
+            postedByAi: Boolean(data.postedByAi),
+            autoPostedForEmptyWindow: Boolean(data.postedByAi),
+            emptySinceMs: 0
+          };
+          localStorage.setItem(DAILY_DELIGHT_KEY, JSON.stringify(currentDailyRecord));
+        }
+        renderDailyDelight();
+        runAutoDailyDelightIfNeeded();
+      },
+      () => {
+        renderDailyDelight();
+        runAutoDailyDelightIfNeeded();
+      }
+    );
+  } catch {
+    renderDailyDelight();
+    runAutoDailyDelightIfNeeded();
+  }
+}
+
+publishDailyBtn.addEventListener("click", async () => {
+  if (!activeSession || !isAdminEmail(activeSession.email)) {
+    return toast("Only Admin can post Delight of the Day");
+  }
+  const raw = dailyInputEl.value.trim().replace(/^"|"$/g, "");
+  if (!raw) return toast("input the delight of the day first");
+
+  publishDailyBtn.disabled = true;
+  const nowMs = Date.now();
+  const expiresAtMs = nowMs + FORTY_EIGHT_HOURS_MS;
+
+  currentDailyRecord = {
+    message: raw,
+    createdAtMs: nowMs,
+    expiresAtMs,
+    postedByAi: false,
+    autoPostedForEmptyWindow: false,
+    emptySinceMs: 0
+  };
+  localStorage.setItem(DAILY_DELIGHT_KEY, JSON.stringify(currentDailyRecord));
+  dailyInputEl.value = "";
+  renderDailyDelight();
+
+  try {
+    await setDoc(
+      doc(db, "daily_delight", "current"),
+      {
+        message: raw,
+        createdAtMs: nowMs,
+        expiresAtMs,
+        postedByAi: false,
+        updatedBy: ADMIN_EMAIL,
+        updatedAt: serverTimestamp()
+      },
+      { merge: true }
+    );
+    toast("Delight of the Day posted for 48 hours 🌟");
+  } catch {
+    toast("Saved locally for 48 hours 🌟");
+  } finally {
+    publishDailyBtn.disabled = false;
+  }
+});
+
+// DELIGHT MEMBER FORUM (COMMUNITY CHAT + AUTO AI ANSWER AFTER 5 MINUTES UNANSWERED)
+const forumMessagesEl = document.getElementById("forumMessages");
+const forumReplyBanner = document.getElementById("forumReplyBanner");
+const forumReplyText = document.getElementById("forumReplyText");
+const cancelReplyBtn = document.getElementById("cancelReplyBtn");
+
+let replyTarget = null;
+let forumPosts = JSON.parse(localStorage.getItem(FORUM_LOCAL_KEY) || "null") || [
+  {
+    id: "welcome_1",
+    senderId: "system_desk",
+    author: "DELIGHT Study Desk",
+    tier: "VIP",
+    photoURL: FORUM_WHITE_CHAT_ICON,
+    text: "Welcome to DELIGHT Forum! Ask any study question—if nobody replies within 5 minutes, Delight's AI steps in automatically.",
+    createdAtMs: Date.now() - 3600000
+  }
+];
+let aiAnsweredForumIds = JSON.parse(localStorage.getItem(AI_ANSWERED_FORUM_KEY) || "[]");
+let unsubForum = null;
+let isAnsweringForumPost = false;
+
+function saveAiAnsweredForumIds() {
+  localStorage.setItem(AI_ANSWERED_FORUM_KEY, JSON.stringify(aiAnsweredForumIds));
+}
+
+function setReplyTarget(target) {
+  replyTarget = target;
+  if (target) {
+    const preview = String(target.text || "").slice(0, 55);
+    forumReplyText.innerText = `Replying to ${target.author}: "${preview}"`;
+    forumReplyBanner.classList.remove("hidden");
+    document.getElementById("forumInput").focus();
+  } else {
+    forumReplyBanner.classList.add("hidden");
+    forumReplyText.innerText = "";
+  }
+}
+
+cancelReplyBtn.addEventListener("click", () => setReplyTarget(null));
+
+function formatSentDate(dateObj = new Date()) {
+  return dateObj.toLocaleString([], {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function isPostAnswered(post, allPosts) {
+  if (!post || !post.id) return true;
+  if (post.senderId === "delight_ai_bot" || post.senderId === "system_desk") return true;
+  if (aiAnsweredForumIds.includes(post.id)) return true;
+
+  const postTime = Number(post.createdAtMs || 0);
+  return allPosts.some((other) => {
+    if (!other || other.id === post.id) return false;
+    const otherTime = Number(other.createdAtMs || 0);
+    if (otherTime <= postTime) return false;
+    const isExplicitReply = other.replyToAuthor && other.replyToAuthor === post.author;
+    const isHumanFollowUp = other.senderId && other.senderId !== post.senderId;
+    return Boolean(isExplicitReply || isHumanFollowUp);
+  });
+}
+
+async function checkAndAnswerUnansweredForumPosts() {
+  if (!activeSession || isAnsweringForumPost) return;
+  const now = Date.now();
+  const candidate = [...forumPosts]
+    .sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0))
+    .find((p) => {
+      if (!p || !p.id || !p.text) return false;
+      if (p.senderId === "delight_ai_bot" || p.senderId === "system_desk") return false;
+      if (aiAnsweredForumIds.includes(p.id)) return false;
+      const ageMs = now - Number(p.createdAtMs || now);
+      if (ageMs < FIVE_MINUTES_MS) return false;
+      return !isPostAnswered(p, forumPosts);
+    });
+
+  if (!candidate) return;
+
+  isAnsweringForumPost = true;
+  aiAnsweredForumIds.push(candidate.id);
+  saveAiAnsweredForumIds();
+
+  try {
+    const aiReplyText =
+      (await generateGeminiText(
+        `A student asked this in the study forum and 5 minutes passed without a reply:\n"${candidate.text}"\n\nGive a clear, accurate, concise study answer.`,
+        "You are Delight's AI stepping into a study forum after 5 minutes to answer an unanswered student question."
+      )) ||
+      `Here is a clear study breakdown on "${candidate.text}": break the concept down into its core definition, key mechanism/steps, and practical clinical or exam takeaway.`;
+
+    const nowMs = Date.now();
+    const botPost = {
+      id: "ai_forum_" + nowMs,
+      senderId: "delight_ai_bot",
+      author: "Delight's AI",
+      tier: "AUTO AI",
+      photoURL: RADIATING_YELLOW_EMBLEM,
+      text: aiReplyText,
+      replyToAuthor: candidate.author || "Member",
+      replyToSnippet: String(candidate.text || "").slice(0, 90),
+      createdAtMs: nowMs
+    };
+
+    forumPosts.push(botPost);
+    localStorage.setItem(FORUM_LOCAL_KEY, JSON.stringify(forumPosts));
+    renderForum();
+
+    try {
+      await addDoc(collection(db, "forum_messages"), {
+        ...botPost,
+        createdAt: serverTimestamp()
+      });
+    } catch {}
+  } finally {
+    isAnsweringForumPost = false;
+  }
+}
+
+setInterval(() => {
+  if (activeSession) checkAndAnswerUnansweredForumPosts();
+}, 15000);
+
+function renderForum() {
+  forumMyAvatar.src = FORUM_WHITE_CHAT_ICON;
+  const myId = activeSession ? activeSession.id : "";
+  const sorted = [...forumPosts].sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+  forumMessagesEl.innerHTML = sorted
+    .map((p) => {
+      const isMine = myId && p.senderId === myId;
+      const isAiAuto = p.senderId === "delight_ai_bot";
+      const avatar = escapeHtml((p.photoURL && (p.photoURL.startsWith("data:image/") || p.photoURL.endsWith(".png"))) ? p.photoURL : BLANK_USER_AVATAR);
+      const author = escapeHtml(p.author || "Member");
+      const tier = escapeHtml((p.tier || "CLASSIC").toUpperCase());
+      const body = escapeHtml(p.text || "").replace(/\n/g, "<br>");
+      const timeText = formatSentDate(new Date(p.createdAtMs || Date.now()));
+      const quoteHtml = p.replyToAuthor
+        ? `<div class="forumQuote"><b>↩ Reply to ${escapeHtml(p.replyToAuthor)}</b>${escapeHtml(p.replyToSnippet || "")}</div>`
+        : "";
+      return `
+        <div class="forumPost ${isMine ? "mine" : ""} ${isAiAuto ? "aiAuto" : ""}">
+          <div class="forumPostHead">
+            <img src="${avatar}" alt="${author}">
+            <span class="forumAuthor">${author}</span>
+            <span class="forumTierTag">${tier}</span>
+            <button type="button" class="forumReplyBtn" data-post-id="${escapeHtml(p.id || "")}">↩ Reply</button>
+          </div>
+          ${quoteHtml}
+          <div class="forumBody">${body}</div>
+          <div class="forumTime">${timeText}</div>
+        </div>
+      `;
+    })
+    .join("");
+
+  forumMessagesEl.querySelectorAll(".forumReplyBtn").forEach((btnEl) => {
+    btnEl.addEventListener("click", () => {
+      const pid = btnEl.dataset.postId;
+      const found = sorted.find((item) => String(item.id || "") === pid);
+      if (found) {
+        setReplyTarget({
+          author: found.author || "Member",
+          text: found.text || ""
+        });
+      }
+    });
+  });
+
+  forumMessagesEl.scrollTop = forumMessagesEl.scrollHeight;
+}
+window.renderForum = renderForum;
+
+function startForumListener() {
+  if (unsubForum) return;
+  try {
+    unsubForum = onSnapshot(
+      collection(db, "forum_messages"),
+      (snap) => {
+        const remote = [];
+        snap.forEach((d) => {
+          const data = d.data();
+          const ms = data.createdAt && data.createdAt.seconds
+            ? data.createdAt.seconds * 1000
+            : (data.createdAtMs || Date.now());
+          remote.push({ id: d.id, ...data, createdAtMs: ms });
+        });
+        if (remote.length > 0) {
+          forumPosts = remote;
+          localStorage.setItem(FORUM_LOCAL_KEY, JSON.stringify(forumPosts));
+        }
+        renderForum();
+        checkAndAnswerUnansweredForumPosts();
+      },
+      () => {
+        renderForum();
+        checkAndAnswerUnansweredForumPosts();
+      }
+    );
+  } catch {
+    renderForum();
+    checkAndAnswerUnansweredForumPosts();
+  }
+}
+
+window.sendForumMessage = async function () {
+  const input = document.getElementById("forumInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  const senderName = activeSession
+    ? (activeSession.name || (activeSession.email ? activeSession.email.split("@")[0] : "Member"))
+    : "Member";
+  const senderId = activeSession ? activeSession.id : "guest";
+  const tierLabel = activeSession && isAdminEmail(activeSession.email)
+    ? "ADMIN • PREMIUM"
+    : ((activeSession && activeSession.tier) || "CLASSIC").toUpperCase();
+  const photo = selectedPhotoDataUrl || BLANK_USER_AVATAR;
+  const nowMs = Date.now();
+  const replyToAuthor = replyTarget ? replyTarget.author : "";
+  const replyToSnippet = replyTarget ? String(replyTarget.text || "").slice(0, 90) : "";
+
+  input.value = "";
+  setReplyTarget(null);
+
+  const newPost = {
+    id: "local_" + nowMs,
+    senderId,
+    author: senderName,
+    tier: tierLabel,
+    photoURL: photo,
+    text,
+    replyToAuthor,
+    replyToSnippet,
+    createdAtMs: nowMs
+  };
+  forumPosts.push(newPost);
+  localStorage.setItem(FORUM_LOCAL_KEY, JSON.stringify(forumPosts));
+  renderForum();
+
+  try {
+    await addDoc(collection(db, "forum_messages"), {
+      senderId,
+      author: senderName,
+      tier: tierLabel,
+      photoURL: photo,
+      text,
+      replyToAuthor,
+      replyToSnippet,
+      createdAtMs: nowMs,
+      createdAt: serverTimestamp()
+    });
+  } catch (err) {
+    console.warn("Forum Firestore write note:", err);
+  }
+};
+
+// DELIGHT'S AI STREAMING CHAT WITH AUTO-FALLBACK & TIMESTAMPS
+const MODEL_CANDIDATES = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+const MODE_PROMPTS = {
+  teacher: "You are Delight's AI in Teacher mode. Explain pharmacy, anatomy, nursing, and study topics clearly, calmly, and accurately for a student.",
+  learner: "You are Delight's AI in Learner mode. Study alongside the student, ask 1-2 short check-for-understanding questions, and reinforce recall.",
+  helper: "You are Delight's AI in Homework Helper mode. Break questions and calculations down step by step with clear units."
+};
+
+let chatHistory = [];
+let activeMode = "teacher";
+
+function escapeAndFormat(text) {
+  return String(text || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")
+    .replace(/\n/g, "<br>");
+}
+
+function appendChatMessage(role, bodyHtml, sentDate = new Date()) {
+  const chatBoxEl = document.getElementById("chatBox");
+  const wrap = document.createElement("div");
+  wrap.className = role === "user" ? "aiMsg user" : "aiMsg";
+
+  const contentDiv = document.createElement("div");
+  contentDiv.innerHTML = bodyHtml;
+
+  const metaDiv = document.createElement("div");
+  metaDiv.style.cssText = "font-size:10px;opacity:.72;margin-top:5px;";
+  metaDiv.innerText = formatSentDate(sentDate);
+
+  wrap.appendChild(contentDiv);
+  wrap.appendChild(metaDiv);
+  chatBoxEl.appendChild(wrap);
+  chatBoxEl.scrollTop = chatBoxEl.scrollHeight;
+  return { wrap, contentDiv, metaDiv };
+}
+
+const chatBoxInit = document.getElementById("chatBox");
+if (chatBoxInit && chatBoxInit.children.length === 0) {
+  appendChatMessage(
+    "bot",
+    "Hi! 💡 I am <b>Delight's AI</b>. Ask me any Pharmacy, Anatomy, Nursing, or Calculation question—or try: <b>\"Explain Amikacin dosing\"</b>"
+  );
+}
+
+function withTimeout(promise, ms = 20000) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("Request timed out. Please check your connection and try again.")), ms)
+    )
+  ]);
+}
+
+window.sendAI = async function () {
+  const inputEl = document.getElementById("aiInput");
+  const promptText = inputEl.value.trim();
+  if (!promptText) return;
+
+  const mode = window.currentAiMode || "teacher";
+  if (mode !== activeMode) {
+    chatHistory = [];
+    activeMode = mode;
+  }
+
+  appendChatMessage("user", escapeAndFormat(promptText), new Date());
+  inputEl.value = "";
+
+  const botMsg = appendChatMessage("bot", "⏳ Delight's AI is typing...", new Date());
+  let lastError = null;
+
+  for (const modelName of MODEL_CANDIDATES) {
+    try {
+      const model = getGenerativeModel(ai, {
+        model: modelName,
+        systemInstruction: MODE_PROMPTS[mode] || MODE_PROMPTS.teacher
+      });
+      const chat = model.startChat({ history: chatHistory });
+      const streamResult = await withTimeout(chat.sendMessageStream(promptText), 20000);
+
+      let fullText = "";
+      for await (const chunk of streamResult.stream) {
+        const part = chunk.text();
+        if (part) {
+          fullText += part;
+          botMsg.contentDiv.innerHTML = escapeAndFormat(fullText);
+          document.getElementById("chatBox").scrollTop = document.getElementById("chatBox").scrollHeight;
+        }
+      }
+
+      if (!fullText) {
+        const finalRes = await streamResult.response;
+        fullText = finalRes.text() || "No reply returned.";
+        botMsg.contentDiv.innerHTML = escapeAndFormat(fullText);
+      }
+
+      chatHistory.push({ role: "user", parts: [{ text: promptText }] });
+      chatHistory.push({ role: "model", parts: [{ text: fullText }] });
+      botMsg.metaDiv.innerText = formatSentDate(new Date());
+      return;
+    } catch (err) {
+      console.warn(`Model ${modelName} failed:`, err);
+      lastError = err;
+    }
+  }
+
+  botMsg.contentDiv.innerHTML = `⚠️ <b>Delight's AI:</b> Unable to respond right now. Please try again.`;
+  botMsg.metaDiv.innerText = formatSentDate(new Date());
+};
+
+// AUTH & ADMIN TIER GRADUATION
+const loginPage = document.getElementById("loginPage");
+const dashPage = document.getElementById("dashPage");
+const tabLogin = document.getElementById("tabLogin");
+const tabCreateForgot = document.getElementById("tabCreateForgot");
+const authTitle = document.getElementById("authTitle");
+const authSub = document.getElementById("authSub");
+
+const emailForm = document.getElementById("emailForm");
+const emailInput = document.getElementById("email");
+const passInput = document.getElementById("pass");
+const togglePassBtn = document.getElementById("togglePassBtn");
+const emailBtn = document.getElementById("emailBtn");
+
+const createForgotForm = document.getElementById("createForgotForm");
+const regNameInput = document.getElementById("regName");
+const regPhoneInput = document.getElementById("regPhone");
+const regEmailInput = document.getElementById("regEmail");
+const sendCodeBtn = document.getElementById("sendCodeBtn");
+const codeStep = document.getElementById("codeStep");
+const codeHint = document.getElementById("codeHint");
+const codeInput = document.getElementById("codeInput");
+const verifyEnterBtn = document.getElementById("verifyEnterBtn");
+
+const googleBtn = document.getElementById("googleBtn");
+const menuLogoutBtn = document.getElementById("menuLogoutBtn");
+const msgEl = document.getElementById("msg");
+
+const adminPanel = document.getElementById("adminPanel");
+const memberListEl = document.getElementById("memberList");
+const memberCountEl = document.getElementById("memberCount");
+
+let active6DigitCode = "";
+let pendingUser = null;
+let lastGreetedKey = null;
+let unsubCurrentUser = null;
+let unsubAllMembers = null;
+
+togglePassBtn.addEventListener("click", () => {
+  const isHidden = passInput.type === "password";
+  passInput.type = isHidden ? "text" : "password";
+  togglePassBtn.innerText = isHidden ? "🙈" : "👁️";
+  togglePassBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+  togglePassBtn.setAttribute("title", isHidden ? "Hide password" : "Show password");
+});
+
+function toast(t) {
+  const el = document.getElementById("toast");
+  el.innerText = t;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2400);
+}
+window.toast = toast;
+
+function setMsg(text, isError = false) {
+  msgEl.innerText = text;
+  msgEl.style.color = isError ? "#FF5252" : "#FFD700";
+}
+
+function isAdminEmail(email) {
+  return (email || "").trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
+}
+
+function clearAllInputs() {
+  emailInput.value = "";
+  passInput.value = "";
+  passInput.type = "password";
+  togglePassBtn.innerText = "👁️";
+  regNameInput.value = "";
+  regPhoneInput.value = "";
+  regEmailInput.value = "";
+  codeInput.value = "";
+  active6DigitCode = "";
+  pendingUser = null;
+  codeStep.classList.add("hidden");
+  codeHint.innerText = "";
+}
+
+function cleanupListeners() {
+  if (unsubCurrentUser) { unsubCurrentUser(); unsubCurrentUser = null; }
+  if (unsubAllMembers) { unsubAllMembers(); unsubAllMembers = null; }
+  if (unsubAdminDm) { unsubAdminDm(); unsubAdminDm = null; }
+}
+
+function applyTierUI(member) {
+  const adminFlag = isAdminEmail(member.email);
+  const tier = adminFlag ? "premium" : (member.tier || "classic").toLowerCase();
+  const displayName = (member.name || (member.email ? member.email.split("@")[0] : "MEMBER")).toUpperCase();
+  const subtitleText = member.phone
+    ? `${member.phone} • ${tier.toUpperCase()}`
+    : (member.email ? `${member.email} • ${tier.toUpperCase()}` : `DELIGHT ${tier.toUpperCase()} • STUDY SPACE`);
+
+  adminNotifCreator.classList.toggle("hidden", !adminFlag);
+
+  if (activeSession) {
+    activeSession.tier = tier.toUpperCase();
+    upsertSavedAccount(activeSession);
+  }
+
+  if (member.photoURL && member.photoURL.startsWith("data:image/") && !selectedPhotoDataUrl) {
+    selectedPhotoDataUrl = member.photoURL;
+    localStorage.setItem(PHOTO_STORAGE_KEY, member.photoURL);
+    applyUserPhotoOnly(member.photoURL);
+  }
+
+  document.getElementById("helloName").innerText = displayName;
+  document.getElementById("menuUserName").innerText = displayName;
+  document.getElementById("topTierLabel").innerText = adminFlag
+    ? "ADMIN • PREMIUM STUDY SPACE"
+    : subtitleText;
+
+  if (adminFlag) {
+    document.getElementById("menuTierLabel").innerText = "🛡️ ADMIN • 💎 PREMIUM";
+    document.getElementById("menuPlanTitle").innerText = "💎 DELIGHT PREMIUM (ADMIN)";
+    document.getElementById("menuPlanSub").innerText = "Full Admin Access • All tools active";
+  } else if (tier === "premium") {
+    document.getElementById("menuTierLabel").innerText = "💎 PREMIUM MEMBER";
+    document.getElementById("menuPlanTitle").innerText = "💎 DELIGHT PREMIUM";
+    document.getElementById("menuPlanSub").innerText = "All study modules & AI unlocked";
+  } else if (tier === "vip") {
+    document.getElementById("menuTierLabel").innerText = "👑 VIP MEMBER";
+    document.getElementById("menuPlanTitle").innerText = "👑 DELIGHT VIP";
+    document.getElementById("menuPlanSub").innerText = "VIP study access active";
+  } else {
+    document.getElementById("menuTierLabel").innerText = "⭐ CLASSIC";
+    document.getElementById("menuPlanTitle").innerText = "⭐ DELIGHT CLASSIC";
+    document.getElementById("menuPlanSub").innerText = "Admin can graduate you to VIP/Premium";
+  }
+
+  renderDailyDelight();
+  renderNotifications();
+  syncProfileHubData("");
+}
+
+function startMembersDirectoryListener(showAdminPanel = false) {
+  adminPanel.classList.toggle("hidden", !showAdminPanel);
+  if (unsubAllMembers) unsubAllMembers();
+
+  unsubAllMembers = onSnapshot(collection(db, "users"), (snapshot) => {
+    const members = [];
+    snapshot.forEach((docSnap) => members.push({ id: docSnap.id, ...docSnap.data() }));
+    allKnownMembers = members;
+
+    if (activeSession && isAdminEmail(activeSession.email)) {
+      syncProfileHubData("");
+      renderAdminDm();
+    }
+
+    if (!showAdminPanel) return;
+
+    members.sort((a, b) => {
+      if (isAdminEmail(a.email)) return -1;
+      if (isAdminEmail(b.email)) return 1;
+      const tA = a.lastSeen && a.lastSeen.seconds ? a.lastSeen.seconds : 0;
+      const tB = b.lastSeen && b.lastSeen.seconds ? b.lastSeen.seconds : 0;
+      return tB - tA;
+    });
+
+    memberCountEl.innerText = `${members.length} Active`;
+    memberListEl.innerHTML = members.map((m) => {
+      const mAdmin = isAdminEmail(m.email);
+      const tier = mAdmin ? "premium" : (m.tier || "classic").toLowerCase();
+      const name = escapeHtml(m.name || "Unnamed");
+      const meta = m.email ? escapeHtml(m.email) : `Member: ${escapeHtml(m.id)}`;
+      const phone = m.phone ? ` • ${escapeHtml(m.phone)}` : "";
+
+      return `
+        <div class="memberCard">
+          <div class="memberTop">
+            <div>
+              <div class="memberName">${name} ${mAdmin ? '<span style="color:#FFD700">• ADMIN</span>' : ''}</div>
+              <div class="memberMeta">${meta}${phone}</div>
+            </div>
+            <span class="tierBadge tier-${tier}">${tier.toUpperCase()}</span>
+          </div>
+          ${
+            mAdmin
+              ? `<div style="font-size:11px;color:#FFD700;margin-top:6px;font-weight:700">👑 Admin is already in Premium</div>`
+              : `<div class="tierActions">
+                  <button type="button" class="tierBtn ${tier === "classic" ? "current" : ""}" data-uid="${escapeHtml(m.id)}" data-tier="classic">⭐ Classic</button>
+                  <button type="button" class="tierBtn ${tier === "vip" ? "current" : ""}" data-uid="${escapeHtml(m.id)}" data-tier="vip">👑 VIP</button>
+                  <button type="button" class="tierBtn ${tier === "premium" ? "current" : ""}" data-uid="${escapeHtml(m.id)}" data-tier="premium">💎 Premium</button>
+                </div>`
+          }
+        </div>
+      `;
+    }).join("");
+
+    memberListEl.querySelectorAll(".tierBtn").forEach((btnEl) => {
+      btnEl.addEventListener("click", async () => {
+        const targetId = btnEl.dataset.uid;
+        const newTier = btnEl.dataset.tier;
+        btnEl.disabled = true;
+        try {
+          await updateDoc(doc(db, "users", targetId), {
+            tier: newTier,
+            updatedByAdminAt: serverTimestamp()
+          });
+          toast(`Graduated to ${newTier.toUpperCase()} ✨`);
+        } catch {
+          toast("❌ Could not update tier right now.");
+        } finally {
+          btnEl.disabled = false;
+        }
+      });
+    });
+  }, () => {});
+}
+
+async function enterDashboard(sessionData) {
+  const customPhoto = (sessionData.photoURL && sessionData.photoURL.startsWith("data:image/"))
+    ? sessionData.photoURL
+    : ((selectedPhotoDataUrl && selectedPhotoDataUrl.startsWith("data:image/")) ? selectedPhotoDataUrl : "");
+
+  activeSession = {
+    ...sessionData,
+    photoURL: customPhoto
+  };
+  upsertSavedAccount(activeSession);
+  syncSwitchAccountVisibility();
+  syncLogoutSubtext();
+  applyAppPrefs();
+
+  cleanupListeners();
+  startForumListener();
+  startNotificationsListener();
+  startDailyDelightListener();
+  startVersionMetaListener();
+  startProposalsListener();
+
+  loginPage.style.display = "none";
+  dashPage.style.display = "block";
+  if (typeof placeBtn === "function") placeBtn();
+  applyUserPhotoOnly(customPhoto);
+  renderNotifications();
+  renderDailyDelight();
+  runAutoDailyDelightIfNeeded();
+  checkAndAnswerUnansweredForumPosts();
+
+  const docId = activeSession.id;
+  const adminFlag = isAdminEmail(activeSession.email);
+  const userRef = doc(db, "users", docId);
+
+  const initialRecord = {
+    name: activeSession.name || (activeSession.email ? activeSession.email.split("@")[0] : "Member"),
+    email: activeSession.email || "",
+    phone: activeSession.phone || "",
+    photoURL: customPhoto,
+    accessType: activeSession.accessType || "member",
+    role: adminFlag ? "admin" : "user",
+    lastSeen: serverTimestamp()
+  };
+  if (adminFlag) initialRecord.tier = "premium";
+
+  applyTierUI({ ...initialRecord, tier: adminFlag ? "premium" : "classic" });
+
+  try {
+    await setDoc(userRef, initialRecord, { merge: true });
+  } catch (err) {
+    console.warn("Profile sync note:", err);
+  }
+
+  unsubCurrentUser = onSnapshot(userRef, (snap) => {
+    if (snap.exists()) {
+      const data = snap.data();
+      if (adminFlag && data.tier !== "premium") {
+        updateDoc(userRef, { tier: "premium", role: "admin" }).catch(() => {});
+      }
+      applyTierUI({ ...initialRecord, ...data });
+    }
+  });
+
+  startMembersDirectoryListener(adminFlag);
+
+  if (lastGreetedKey !== docId) {
+    lastGreetedKey = docId;
+    toast(adminFlag ? `Welcome Admin ${initialRecord.name}! 🛡️💎` : `Welcome, ${initialRecord.name} 👋`);
+    window.scrollTo(0, 0);
+  }
+}
+
+function goLogin() {
+  activeSession = null;
+  loginLogoImg.src = LOGIN_LOGO_SRC;
+  forumMyAvatar.src = FORUM_WHITE_CHAT_ICON;
+  applyUserPhotoOnly(selectedPhotoDataUrl);
+  document.body.classList.remove("notif-locked");
+  notifLockBanner.classList.add("hidden");
+  setReplyTarget(null);
+  cleanupListeners();
+  adminPanel.classList.add("hidden");
+  dashPage.style.display = "none";
+  loginPage.style.display = "flex";
+  window.scrollTo(0, 0);
+}
+
+tabLogin.addEventListener("click", () => {
+  tabLogin.classList.add("active");
+  tabCreateForgot.classList.remove("active");
+  emailForm.classList.remove("hidden");
+  createForgotForm.classList.add("hidden");
+  authTitle.innerText = "Welcome back, Star 👋";
+  authSub.innerText = "Choose your photo (optional), then sign in with Email or Google.";
+  setMsg("");
+});
+
+tabCreateForgot.addEventListener("click", () => {
+  tabCreateForgot.classList.add("active");
+  tabLogin.classList.remove("active");
+  emailForm.classList.add("hidden");
+  createForgotForm.classList.remove("hidden");
+  authTitle.innerText = "Create Account / Recovery 🔐";
+  authSub.innerText = "Enter your name, phone number & email for a 6-digit code.";
+  setMsg("");
+});
+
+emailForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = emailInput.value.trim();
+  const pass = passInput.value;
+  if (!email || !pass) return setMsg("❌ Fill Email & Password", true);
+  emailBtn.disabled = true;
+  setMsg("Signing in...");
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    clearAllInputs();
+    setMsg("");
+  } catch (err) {
+    setMsg("❌ " + formatFriendlyAuthError(err), true);
+  } finally {
+    emailBtn.disabled = false;
+  }
+});
+
+sendCodeBtn.addEventListener("click", () => {
+  const name = regNameInput.value.trim();
+  const phone = regPhoneInput.value.trim();
+  const email = regEmailInput.value.trim();
+  if (!name || !phone || !email) {
+    return setMsg("❌ Enter Name, Phone Number & Email", true);
+  }
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  active6DigitCode = code;
+  pendingUser = { name, phone, email };
+  codeStep.classList.remove("hidden");
+  codeHint.innerText = `🔐 6-digit code for ${email}: ${code} — enter below to enter.`;
+  setMsg("📩 Enter the 6-digit code below!");
+  codeInput.focus();
+});
+
+verifyEnterBtn.addEventListener("click", async () => {
+  const entered = codeInput.value.trim();
+  if (!active6DigitCode || !pendingUser) return setMsg("❌ Tap 'Send 6-Digit Code' first", true);
+  if (entered !== active6DigitCode) return setMsg("❌ Incorrect 6-digit code", true);
+
+  verifyEnterBtn.disabled = true;
+  const cleanEmail = pendingUser.email.toLowerCase();
+  const sessionObj = {
+    id: `email_${cleanEmail.replace(/[^a-z0-9]/g, "_")}`,
+    name: pendingUser.name,
+    phone: pendingUser.phone,
+    email: pendingUser.email,
+    accessType: "member"
+  };
+  localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessionObj));
+
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, pendingUser.email, `Delight#${active6DigitCode}`);
+    if (cred.user) await updateProfile(cred.user, { displayName: pendingUser.name });
+  } catch {}
+
+  clearAllInputs();
+  setMsg("");
+  verifyEnterBtn.disabled = false;
+  enterDashboard(sessionObj);
+});
+
+googleBtn.addEventListener("click", async () => {
+  googleBtn.disabled = true;
+  setMsg("Opening Google sign-in...");
+  try {
+    await signInWithPopup(auth, googleProvider);
+    clearAllInputs();
+    setMsg("");
+  } catch (err) {
+    setMsg("❌ " + formatFriendlyAuthError(err, "Google sign-in could not be completed."), true);
+  } finally {
+    googleBtn.disabled = false;
+  }
+});
+
+menuLogoutBtn.addEventListener("click", async () => {
+  closeSheets();
+  const currentId = activeSession ? activeSession.id : "";
+  const remaining = getSavedAccounts().filter((a) => a.id !== currentId);
+  saveAccountsList(remaining);
+  lastGreetedKey = null;
+
+  if (remaining.length > 0) {
+    const nextAcct = remaining[0];
+    localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(nextAcct));
+    if (nextAcct.photoURL && nextAcct.photoURL.startsWith("data:image/")) {
+      selectedPhotoDataUrl = nextAcct.photoURL;
+      localStorage.setItem(PHOTO_STORAGE_KEY, nextAcct.photoURL);
+    }
+    applyUserPhotoOnly(nextAcct.photoURL || "");
+    toast(`Removed account • Opened ${nextAcct.name || "saved account"}`);
+    enterDashboard(nextAcct);
+    return;
+  }
+
+  localStorage.removeItem(SESSION_STORAGE_KEY);
+  try { if (auth.currentUser) await signOut(auth); } catch {}
+  goLogin();
+  toast("Logged out 💡");
+});
+
+onAuthStateChanged(auth, (user) => {
+  const savedSession = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
+  if (user) {
+    const cleanEmail = (user.email || "").toLowerCase();
+    const uid = cleanEmail ? `email_${cleanEmail.replace(/[^a-z0-9]/g, "_")}` : user.uid;
+    const matchedSaved = getSavedAccounts().find((a) => a.id === uid);
+    enterDashboard({
+      id: uid,
+      name: user.displayName || (matchedSaved && matchedSaved.name) || (savedSession && savedSession.name) || (user.email ? user.email.split("@")[0] : "Student"),
+      email: user.email || "",
+      phone: (matchedSaved && matchedSaved.phone) || (savedSession && savedSession.phone) || "",
+      photoURL: (matchedSaved && matchedSaved.photoURL) || selectedPhotoDataUrl || "",
+      accessType: "member"
+    });
+  } else if (savedSession) {
+    const matchedSaved = getSavedAccounts().find((a) => a.id === savedSession.id);
+    enterDashboard({ ...savedSession, ...(matchedSaved || {}) });
+  } else {
+    goLogin();
+  }
+});
+</script>
 </body>
 </html>
