@@ -4,20 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
   <title>DELIGHT • Study Companion</title>
-  <link rel="icon" href="20261129_131632.png" />
+  <link id="appFavicon" rel="icon" href="20261129_131632.png" />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    /* Fallback safety styles so layout always renders even if external CSS is delayed */
-    body { background: #0F1115; color: #FFFFFF; min-height: 100vh; font-family: "Segoe UI", Arial, sans-serif; }
-    #loginPage { display: flex !important; flex-direction: column; justify-content: center; max-width: 420px; margin: 0 auto; min-height: 100vh; padding: 24px 20px; }
-    #dashPage { display: none; max-width: 520px; margin: 0 auto; }
-  </style>
 </head>
 <body>
+  <!-- LOGIN PAGE -->
   <section id="loginPage">
     <div class="logo">
       <div class="logoCircle">
-        <img src="20261129_131632.png" alt="DELIGHT Logo" onerror="this.style.display='none'" />
+        <img src="20261129_131632.png" alt="DELIGHT Logo" />
       </div>
       <div class="brandTitle">D<span>E</span>LIGHT</div>
       <p>STUDY COMPANION</p>
@@ -25,69 +20,167 @@
     </div>
 
     <div class="card">
-      <h3>Sign In</h3>
-      <p>Enter your phone number to continue.</p>
+      <h3>Welcome Back</h3>
+      <p>Sign in with your phone number to open your DELIGHT study companion.</p>
+
       <form id="loginForm">
         <div class="input">
           <span>📱</span>
-          <input id="loginPhone" type="text" placeholder="Phone number (e.g. 695046761)" required />
+          <input
+            id="loginPhone"
+            type="text"
+            placeholder="Phone number (e.g. 695046761)"
+            autocomplete="tel"
+            required
+          />
         </div>
+
         <div class="input">
           <span>🔒</span>
-          <input id="loginPassword" type="password" placeholder="Password" required />
-          <button type="button" id="togglePassBtn" class="eyeToggleBtn">👁️</button>
+          <input
+            id="loginPassword"
+            type="password"
+            placeholder="Password or passkey"
+            required
+          />
+          <button type="button" id="togglePassBtn" class="eyeToggleBtn" aria-label="Toggle password">👁️</button>
         </div>
-        <button type="submit" class="btn btnGold">Continue to DELIGHT</button>
-        <div id="msg" class="msg"></div>
+
+        <button type="submit" class="btn btnGold">Enter DELIGHT</button>
+        <div id="msg" class="msg" role="status" aria-live="polite"></div>
       </form>
     </div>
   </section>
 
+  <!-- DASHBOARD PAGE -->
   <section id="dashPage">
     <div id="dashContent">
       <header class="topbar">
-        <div class="topAvatar">
-          <img src="20261129_131632.png" alt="Avatar" onerror="this.style.display='none'" />
+        <div class="topAvatar" id="topAvatarBtn">
+          <img src="20261129_131632.png" alt="Avatar" />
         </div>
-        <div class="topText">
-          <h2 id="dashUserTitle">DELIGHT Member</h2>
+        <div class="topText" id="topTextBtn">
+          <h2>DELIGHT Member</h2>
           <small id="roleSubLabel">Standard Member</small>
         </div>
         <div class="topActions">
+          <button type="button" id="themeToggleBtn" class="iconPill" title="Toggle Theme">🌗</button>
           <button type="button" id="openMenuTopBtn" class="iconPill" title="Menu">☰</button>
           <button type="button" id="logoutTopBtn" class="iconPill" title="Sign Out">⎋</button>
         </div>
       </header>
 
       <div class="hero">
-        <small>DELIGHT WORKSPACE</small>
-        <h1>Stay Focused &amp; Keep Moving</h1>
-        <p>Tap the golden button for AI chat or long-press it to open the menu.</p>
-        <button type="button" id="heroAiBtn" class="heroBtn">Ask DELIGHT AI</button>
+        <small>DELIGHT • STUDY COMPANION</small>
+        <h1>Sharp Focus, Clearer Notes</h1>
+        <p>Tap the golden button to chat with DELIGHT AI, or long-press it to open your slide-out menu.</p>
+        <button type="button" id="heroAiBtn" class="heroBtn">Chat with AI</button>
         <button type="button" id="heroMenuBtn" class="heroBtn2">Open Menu</button>
       </div>
 
+      <div class="sec">
+        <div class="secTitle">
+          <b>Continue Studying</b>
+          <span id="resetProgressSpan">Reset</span>
+        </div>
+        <div class="continueCard" id="continueStudyCard">
+          <div class="thumb">📘</div>
+          <div style="flex:1;min-width:0;">
+            <b>Core Revision &amp; Concepts</b>
+            <small id="continueSubText">Pick up where you left off today</small>
+            <div class="bar"><i id="continueBarFill"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec" style="margin-top:12px;">
+        <div class="secTitle">
+          <b>Quick Modules</b>
+          <span>DELIGHT</span>
+        </div>
+        <div class="grid">
+          <div class="subj" data-ai-prompt="Give me a clear study summary and 3 practice questions on key concepts.">
+            <span>🧠</span>
+            <b>Concept Drill</b>
+            <small>Summaries &amp; rapid recall</small>
+            <span class="count">Tap for AI</span>
+          </div>
+          <div class="subj" data-ai-prompt="Help me break down a complex topic step by step.">
+            <span>⚡</span>
+            <b>Step-by-Step</b>
+            <small>Break down tough topics</small>
+            <span class="count">Tap for AI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="daily">
+        <span>✨</span>
+        <div style="flex:1;min-width:0;">
+          <b>Daily Study Note</b>
+          <small id="dailyNoteText">Consistent 25-minute focused blocks beat cramming every time.</small>
+          <span class="dailyExpiry" id="dailyNoteMeta">Updated for today</span>
+
+          <div id="dailyAdminEditor" class="dailyAdminBox hidden">
+            <textarea id="dailyNoteInput" placeholder="Update daily study note (Admin)..."></textarea>
+            <button type="button" id="saveDailyNoteBtn">Save Daily Note</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN ONLY PANEL (Visible when logged in with 695046761) -->
       <section id="adminPanel" class="adminSection adminOnly hidden">
         <div class="adminHeader">
-          <h3>Admin Controls</h3>
+          <h3>Admin Control Center</h3>
           <span class="countPill">ADMIN • 695046761</span>
         </div>
-        <p class="adminSub">Administrative controls active for number 695046761.</p>
+        <p class="adminSub">Admin privileges active for phone number 695046761.</p>
+        <div class="memberCard">
+          <div class="memberTop">
+            <div>
+              <div class="memberName">Primary Administrator</div>
+              <div class="memberMeta">Verified Admin Number: 695046761</div>
+            </div>
+            <span class="tierBadge tier-premium">Admin</span>
+          </div>
+        </div>
       </section>
     </div>
   </section>
 
+  <!-- OVERLAY & SLIDE MENU -->
   <div id="overlay" class="overlay"></div>
-  <aside id="menu" class="menu">
+  <aside id="menu" class="menu" aria-label="DELIGHT Menu">
     <div class="menuHead">
-      <img src="20261129_131632.png" alt="Logo" onerror="this.style.display='none'" />
+      <img src="20261129_131632.png" alt="Logo" />
       <div>
         <b id="menuUserTitle">DELIGHT</b>
         <small id="menuRoleBadge">Member</small>
-        <p id="menuPhoneText">Signed in</p>
+        <p id="menuPhoneText">Not signed in</p>
       </div>
       <button type="button" id="closeMenuBtn" class="closeBtn">✕</button>
     </div>
+
+    <div class="menuSec">
+      <small>WORKSPACE</small>
+      <div class="opt" id="menuOpenAiOpt">
+        <div class="ic">🤖</div>
+        <div>
+          <b>DELIGHT AI Chat</b>
+          <small>Ask study or general questions</small>
+        </div>
+        <span class="arrow">›</span>
+      </div>
+      <div class="opt" id="menuThemeOpt">
+        <div class="ic">🌗</div>
+        <div>
+          <b>Switch Theme</b>
+          <small>Toggle dark gold &amp; light mode</small>
+        </div>
+        <span class="arrow">›</span>
+      </div>
+    </div>
+
     <div class="menuSec">
       <small>ACCOUNT</small>
       <div class="opt logoutOpt" id="menuLogoutOpt">
@@ -101,188 +194,35 @@
     </div>
   </aside>
 
+  <!-- FLOATING AI & MENU BUTTON + LABELS -->
   <div id="aiBadge" class="aiBadge">DELIGHT AI</div>
   <div id="longHint" class="longHint">Hold for Menu</div>
   <button type="button" id="magicBtn" class="magicBtn pulse" aria-label="DELIGHT AI and Menu">
-    <img src="20261129_131632.png" alt="DELIGHT Magic Button" onerror="this.style.display='none'" />
+    <img src="20261129_131632.png" alt="DELIGHT Magic Button" />
   </button>
 
-  <section id="aiChat" class="aiChat">
+  <!-- TEXT AI CHAT WINDOW -->
+  <section id="aiChat" class="aiChat" aria-label="DELIGHT AI Chat">
     <div class="aiChatHead">
-      <img src="20261129_131632.png" alt="AI" onerror="this.style.display='none'" />
+      <img src="20261129_131632.png" alt="AI" />
       <div>
         <b>DELIGHT AI</b>
-        <small>Study Assistant</small>
+        <small>Study &amp; Chat Assistant</small>
       </div>
       <button type="button" id="closeAiBtn">✕</button>
     </div>
+
     <div id="aiMsgs" class="aiMsgs">
-      <div class="aiMsg bot">Hi! Ask me a question and I will help you out.</div>
+      <div class="aiMsg bot">Hello! Type a question below and I will reply.</div>
     </div>
+
     <div class="aiInput">
-      <input id="aiInput" type="text" placeholder="Ask a question..." />
+      <input id="aiInput" type="text" placeholder="Ask DELIGHT AI anything..." />
       <button type="button" id="aiSend">Send</button>
     </div>
   </section>
 
   <div id="toast" class="toast"></div>
-
-  <script>
-    (function () {
-      const ADMIN_PHONE = "695046761";
-      const normalize = (v = "") => {
-        const d = String(v).replace(/\D/g, "");
-        return d.startsWith("237") && d.length > 9 ? d.slice(3) : d;
-      };
-      const isAdmin = (v = "") => normalize(v) === ADMIN_PHONE;
-
-      const loginPage = document.getElementById("loginPage");
-      const dashPage = document.getElementById("dashPage");
-      const loginForm = document.getElementById("loginForm");
-      const loginPhone = document.getElementById("loginPhone");
-      const loginPassword = document.getElementById("loginPassword");
-      const togglePassBtn = document.getElementById("togglePassBtn");
-      const menu = document.getElementById("menu");
-      const overlay = document.getElementById("overlay");
-      const aiChat = document.getElementById("aiChat");
-      const magicBtn = document.getElementById("magicBtn");
-      const longHint = document.getElementById("longHint");
-      const aiMsgs = document.getElementById("aiMsgs");
-      const aiInput = document.getElementById("aiInput");
-      const toastEl = document.getElementById("toast");
-
-      function toast(t) {
-        if (!toastEl) return;
-        toastEl.textContent = t;
-        toastEl.classList.add("show");
-        setTimeout(() => toastEl.classList.remove("show"), 2200);
-      }
-
-      function showDash(phone) {
-        const clean = normalize(phone) || phone.trim();
-        const admin = isAdmin(phone);
-        localStorage.setItem("delight_user", clean);
-
-        loginPage.style.setProperty("display", "none", "important");
-        dashPage.style.setProperty("display", "block", "important");
-
-        document.getElementById("dashUserTitle").textContent = admin ? `${clean} (Admin)` : clean;
-        document.getElementById("roleSubLabel").textContent = admin ? "Administrator • Full Access" : "Standard Member";
-        document.getElementById("menuUserTitle").textContent = admin ? "DELIGHT Admin" : "DELIGHT Member";
-        document.getElementById("menuRoleBadge").textContent = admin ? "ADMIN (695046761)" : "MEMBER";
-        document.getElementById("menuPhoneText").textContent = clean;
-        document.getElementById("adminPanel")?.classList.toggle("hidden", !admin);
-        toast(admin ? "Admin access granted (695046761)" : "Signed in");
-      }
-
-      togglePassBtn?.addEventListener("click", () => {
-        loginPassword.type = loginPassword.type === "password" ? "text" : "password";
-      });
-
-      loginForm?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (!loginPhone.value.trim()) return;
-        showDash(loginPhone.value.trim());
-      });
-
-      function signOut() {
-        localStorage.removeItem("delight_user");
-        menu.classList.remove("open");
-        aiChat.classList.remove("open");
-        overlay.classList.remove("open");
-        dashPage.style.setProperty("display", "none", "important");
-        loginPage.style.setProperty("display", "flex", "important");
-      }
-
-      document.getElementById("logoutTopBtn")?.addEventListener("click", signOut);
-      document.getElementById("menuLogoutOpt")?.addEventListener("click", signOut);
-
-      function openMenu() {
-        menu.classList.add("open");
-        overlay.classList.add("open");
-        aiChat.classList.remove("open");
-      }
-
-      function toggleAi(force) {
-        const open = typeof force === "boolean" ? force : !aiChat.classList.contains("open");
-        aiChat.classList.toggle("open", open);
-        if (open) {
-          menu.classList.remove("open");
-          overlay.classList.add("open");
-          aiInput?.focus();
-        } else if (!menu.classList.contains("open")) {
-          overlay.classList.remove("open");
-        }
-      }
-
-      document.getElementById("openMenuTopBtn")?.addEventListener("click", openMenu);
-      document.getElementById("heroMenuBtn")?.addEventListener("click", openMenu);
-      document.getElementById("closeMenuBtn")?.addEventListener("click", () => {
-        menu.classList.remove("open");
-        if (!aiChat.classList.contains("open")) overlay.classList.remove("open");
-      });
-      document.getElementById("heroAiBtn")?.addEventListener("click", () => toggleAi(true));
-      document.getElementById("closeAiBtn")?.addEventListener("click", () => toggleAi(false));
-      overlay?.addEventListener("click", () => {
-        menu.classList.remove("open");
-        aiChat.classList.remove("open");
-        overlay.classList.remove("open");
-      });
-
-      let timer = null;
-      let didLong = false;
-      magicBtn?.addEventListener("pointerdown", () => {
-        didLong = false;
-        longHint?.classList.add("show");
-        timer = setTimeout(() => {
-          didLong = true;
-          longHint?.classList.remove("show");
-          openMenu();
-        }, 600);
-      });
-      const stopHold = () => {
-        clearTimeout(timer);
-        longHint?.classList.remove("show");
-      };
-      magicBtn?.addEventListener("pointerup", stopHold);
-      magicBtn?.addEventListener("pointercancel", stopHold);
-      magicBtn?.addEventListener("click", () => {
-        if (didLong) { didLong = false; return; }
-        toggleAi();
-      });
-
-      function sendChat() {
-        const txt = (aiInput?.value || "").trim();
-        if (!txt) return;
-        const me = document.createElement("div");
-        me.className = "aiMsg me";
-        me.textContent = txt;
-        aiMsgs.appendChild(me);
-        aiInput.value = "";
-
-        const bot = document.createElement("div");
-        bot.className = "aiMsg bot";
-        bot.textContent = typeof window.delightAskAI === "function"
-          ? "Thinking..."
-          : `Got it: "${txt}". Connect window.delightAskAI for live answers.`;
-        aiMsgs.appendChild(bot);
-        aiMsgs.scrollTop = aiMsgs.scrollHeight;
-
-        if (typeof window.delightAskAI === "function") {
-          Promise.resolve(window.delightAskAI(txt)).then((res) => {
-            bot.textContent = res || "No response.";
-          });
-        }
-      }
-
-      document.getElementById("aiSend")?.addEventListener("click", sendChat);
-      aiInput?.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") { e.preventDefault(); sendChat(); }
-      });
-
-      const saved = localStorage.getItem("delight_user");
-      if (saved) showDash(saved);
-    })();
-  </script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
