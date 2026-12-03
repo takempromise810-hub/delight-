@@ -3,8 +3,10 @@ const $ = (id) => document.getElementById(id);
 const ADMIN_PHONE_NUMBER = "695046761";
 const SESSION_USER_KEY = "delight_active_user";
 const SESSION_ADMIN_KEY = "delight_is_admin";
+const SESSION_PROGRESS_KEY = "delight_study_progress";
+const SESSION_DAILY_NOTE_KEY = "delight_daily_note";
+const SESSION_THEME_KEY = "delight_theme";
 
-// Strips spaces, dashes, plus signs, and optional Cameroon code (237) if entered
 function normalizePhone(rawPhone = "") {
   const digits = String(rawPhone).replace(/\D/g, "");
   if (digits.startsWith("237") && digits.length > 9) {
@@ -38,17 +40,30 @@ function showToast(text) {
   showToast._timer = setTimeout(() => toastEl.classList.remove("show"), 2200);
 }
 
+function applyTheme(themeName) {
+  const isLight = themeName === "light";
+  document.body.classList.toggle("theme-light", isLight);
+  localStorage.setItem(SESSION_THEME_KEY, isLight ? "light" : "dark");
+}
+
+function toggleTheme() {
+  const isLight = document.body.classList.contains("theme-light");
+  applyTheme(isLight ? "dark" : "light");
+  showToast(isLight ? "Dark gold theme active" : "Light theme active");
+}
+
 function applyAdminState(isAdmin, displayIdentifier = "") {
   document.body.classList.toggle("is-admin", Boolean(isAdmin));
   localStorage.setItem(SESSION_ADMIN_KEY, isAdmin ? "true" : "false");
 
-  const adminPanels = document.querySelectorAll(".adminOnly, .adminSection, #adminPanel, #adminSection");
-  adminPanels.forEach((el) => {
+  document.querySelectorAll(".adminOnly, .adminSection, #adminPanel, #adminSection").forEach((el) => {
     el.classList.toggle("hidden", !isAdmin);
     if (el.style) {
       el.style.display = isAdmin ? "" : "none";
     }
   });
+
+  $("dailyAdminEditor")?.classList.toggle("hidden", !isAdmin);
 
   const topTitle = document.querySelector(".topText h2");
   if (topTitle && displayIdentifier) {
@@ -146,29 +161,71 @@ function appendAiMsg(text, sender = "bot") {
   aiMsgs.scrollTop = aiMsgs.scrollHeight;
 }
 
-// Login form handler
+// Study progress & daily note helpers
+function renderProgress() {
+  const pct = Number(localStorage.getItem(SESSION_PROGRESS_KEY) || "65");
+  const clamped = Math.max(10, Math.min(100, pct));
+  const bar = $("continueBarFill");
+  const sub = $("continueSubText");
+  if (bar) bar.style.width = `${clamped}%`;
+  if (sub) sub.textContent = `Session progress: ${clamped}% complete`;
+}
+
+function renderDailyNote() {
+  const savedNote = localStorage.getItem(SESSION_DAILY_NOTE_KEY);
+  const noteEl = $("dailyNoteText");
+  const inputEl = $("dailyNoteInput");
+  if (savedNote && noteEl) noteEl.textContent = savedNote;
+  if (savedNote && inputEl) inputEl.value = savedNote;
+}
+
+$("saveDailyNoteBtn")?.addEventListener("click", () => {
+  const val = ($("dailyNoteInput")?.value || "").trim();
+  if (!val) return;
+  localStorage.setItem(SESSION_DAILY_NOTE_KEY, val);
+  renderDailyNote();
+  showToast("Daily note updated");
+});
+
+$("continueStudyCard")?.addEventListener("click", () => {
+  const current = Number(localStorage.getItem(SESSION_PROGRESS_KEY) || "65");
+  const next = current >= 100 ? 25 : Math.min(100, current + 15);
+  localStorage.setItem(SESSION_PROGRESS_KEY, String(next));
+  renderProgress();
+  showToast(`Progress updated to ${next}%`);
+});
+
+$("resetProgressSpan")?.addEventListener("click", () => {
+  localStorage.setItem(SESSION_PROGRESS_KEY, "25");
+  renderProgress();
+  showToast("Progress reset");
+});
+
+document.querySelectorAll(".subj[data-ai-prompt]").forEach((card) => {
+  card.addEventListener("click", () => {
+    const prompt = card.getAttribute("data-ai-prompt") || "";
+    toggleAiChat(true);
+    if (aiInput && prompt) {
+      aiInput.value = prompt;
+      aiInput.focus();
+    }
+  });
+});
+
+// Login form & controls
 $("loginForm")?.addEventListener("submit", (e) => {
   e.preventDefault();
-  const phoneOrId = (
-    $("loginPhone")?.value ||
-    $("phoneInput")?.value ||
-    $("loginEmail")?.value ||
-    $("emailInput")?.value ||
-    ""
-  ).trim();
-
+  const phoneOrId = ($("loginPhone")?.value || "").trim();
   if (!phoneOrId) {
-    const msgEl = $("msg") || $("loginStatusMsg");
-    if (msgEl) msgEl.textContent = "Please enter your number or login ID.";
+    if ($("msg")) $("msg").textContent = "Please enter a phone number.";
     return;
   }
-
+  if ($("msg")) $("msg").textContent = "";
   handleLoginWithIdentifier(phoneOrId);
 });
 
-// Password visibility toggle
 $("togglePassBtn")?.addEventListener("click", () => {
-  const passInput = $("loginPassword") || $("passInput");
+  const passInput = $("loginPassword");
   if (!passInput) return;
   passInput.type = passInput.type === "password" ? "text" : "password";
 });
@@ -179,19 +236,22 @@ $("openMenuTopBtn")?.addEventListener("click", openMenu);
 $("heroMenuBtn")?.addEventListener("click", openMenu);
 $("closeMenuBtn")?.addEventListener("click", closeMenu);
 $("heroAiBtn")?.addEventListener("click", () => toggleAiChat(true));
+$("menuOpenAiOpt")?.addEventListener("click", () => toggleAiChat(true));
 $("closeAiBtn")?.addEventListener("click", () => toggleAiChat(false));
+$("themeToggleBtn")?.addEventListener("click", toggleTheme);
+$("menuThemeOpt")?.addEventListener("click", toggleTheme);
 
 overlay?.addEventListener("click", () => {
   closeMenu();
   toggleAiChat(false);
 });
 
-// Text-only AI request hook
+// AI request hook: connect window.delightAskAI(prompt) or your backend endpoint here
 async function askTextAI(promptText) {
   if (typeof window.delightAskAI === "function") {
     return await window.delightAskAI(promptText);
   }
-  return `Got it — "${promptText}". Connect window.delightAskAI(prompt) in your app to return live replies.`;
+  return `No live AI model is connected yet. Define window.delightAskAI = async (prompt) => ... in your script to answer "${promptText}".`;
 }
 
 async function sendAiMessage() {
@@ -210,7 +270,7 @@ async function sendAiMessage() {
     appendAiMsg(reply, "bot");
   } catch (err) {
     loadingBubble?.remove();
-    appendAiMsg(err.message || "Could not get a response right now.", "bot");
+    appendAiMsg(err.message || "Could not reach AI right now.", "bot");
   }
 }
 
@@ -285,7 +345,11 @@ window.addEventListener("pointerup", () => {
   }
 });
 
-// Restore saved session & admin role on page load
+// Restore saved theme, notes, progress, and session
+applyTheme(localStorage.getItem(SESSION_THEME_KEY) || "dark");
+renderProgress();
+renderDailyNote();
+
 const savedUser = localStorage.getItem(SESSION_USER_KEY);
 if (savedUser) {
   const admin = isAdminNumber(savedUser);
